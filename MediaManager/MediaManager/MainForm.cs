@@ -1,15 +1,12 @@
 ﻿using log4net;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Media.Imaging;
 
@@ -41,11 +38,7 @@ namespace PhotoManagerNET
             txtSrcFolder.Text = folderBrowserDialog1.SelectedPath;
         }
 
-        private void btnMove_Click(object sender, EventArgs e)
-        {
         
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
             folderBrowserDialog1.ShowDialog();
@@ -54,66 +47,87 @@ namespace PhotoManagerNET
 
         private void myBGWorker_DoWork(object sender, DoWorkEventArgs e)
         {
+            ProcessFiles();
+        }
 
+        private void ProcessFiles()
+        {
             int i = 0;
-            DirectoryInfo d = new DirectoryInfo(txtSrcFolder.Text);
-            var subFolders = d.GetDirectories();
-            FileInfo[] Files = d.GetFiles(string.Format("*.{0}", ext), SearchOption.AllDirectories);
-            foreach (FileInfo file in Files)
+            var files = GetFileInfos();
+            foreach (FileInfo file in files)
             {
-                int percentage = (i + 1) * 100 / Files.Length;
+                int percentage = (i + 1)*100/files.Length;
                 myBGWorker.ReportProgress(percentage);
                 i++;
                 myBGWorker.ReportProgress(percentage);
                 string spath = file.DirectoryName + "\\";
                 string newName = string.Empty;
-                string lastName = string.Empty;
                 string pathMonth = string.Empty;
 
-                using (FileStream fs = new FileStream(spath + file.Name, FileMode.Open, FileAccess.Read))
+                using (var fs = new FileStream(spath + file.Name, FileMode.Open, FileAccess.Read))
                 {
                     BitmapMetadata md = null;
                     try
                     {
                         BitmapSource img = BitmapFrame.Create(fs);
-                         md = (BitmapMetadata)img.Metadata;
+                        md = (BitmapMetadata) img.Metadata;
                     }
                     catch
                     {
-
                     }
                     newName = file.Name;
+                    DateTime dt;
                     if (md != null && md.DateTaken != null)
                     {
-                        var dt = DateTime.Parse(md.DateTaken);
-                        string pathYear = Path.Combine(txtDestFolder.Text, dt.Year.ToString("D4"));
-                        Directory.CreateDirectory(pathYear);
-                        pathMonth = Path.Combine(pathYear, dt.Month.ToString("D2"));
-                        Directory.CreateDirectory(pathMonth);
-                        if (chkRename.Checked)
-                        {
-                            newName = string.Format(filenameFormat, dt.Year.ToString("D4"), dt.Month.ToString("D2"), dt.Day.ToString("D2"), dt.Hour.ToString("D2"), dt.Minute.ToString("D2"), dt.Second.ToString("D2"), ext);
-                        }
-                    }
-                    else if (file.LastWriteTime != null)
-                    {
-                        string pathYear = Path.Combine(txtDestFolder.Text, file.LastWriteTime.Year.ToString("D4"));
-                        Directory.CreateDirectory(pathYear);
-                        pathMonth = Path.Combine(pathYear, file.LastWriteTime.Month.ToString("D2"));
-                        Directory.CreateDirectory(pathMonth);
-                        if (chkRename.Checked)
-                        {
-                            newName = string.Format(filenameFormat, file.LastWriteTime.Year.ToString("D4"), file.LastWriteTime.Month.ToString("D2"), file.LastWriteTime.Day.ToString("D2"), file.LastWriteTime.Hour.ToString("D2"), file.LastWriteTime.Minute.ToString("D2"), file.LastWriteTime.Second.ToString("D2"), ext);
-                        }
+                        dt = DateTime.Parse(md.DateTaken);
                     }
                     else
                     {
-                        pathMonth = Path.Combine(txtDestFolder.Text, "unknown");
-                        Directory.CreateDirectory(pathMonth);
+                        dt = file.LastWriteTime;
                     }
-                    log.Info(newName);
+                    string pathYear = Path.Combine(txtDestFolder.Text, dt.Year.ToString("D4"));
+                    Directory.CreateDirectory(pathYear);
+                    pathMonth = Path.Combine(pathYear, dt.Month.ToString("D2"));
+                    Directory.CreateDirectory(pathMonth);
+                    if (chkRename.Checked)
+                    {
+                        newName = string.Format(filenameFormat, dt.Year.ToString("D4"), dt.Month.ToString("D2"),
+                            dt.Day.ToString("D2"), dt.Hour.ToString("D2"), dt.Minute.ToString("D2"),
+                            dt.Second.ToString("D2"), ext);
+                    }
 
+                    log.Info(newName);
                 }
+                CopyOrMoveFile(spath, file, pathMonth, newName, i);
+            }
+        }
+
+        private void CopyOrMoveFile(string spath, FileInfo file, string pathMonth, string newName, int i)
+        {
+            try
+            {
+                if (chkCopyFiles.Checked)
+                {
+                    File.Copy(spath + file.Name, pathMonth + "\\" + newName);
+                }
+                else
+                {
+                    File.Move(spath + file.Name, pathMonth + "\\" + newName);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (chkRename.Checked)
+                {
+                    string extension = newName.Substring(newName.Length - 4, 4);
+                    newName = newName.Substring(0, newName.Length - 4) + i.ToString("D2") + extension;
+                }
+                else
+                {
+                    newName = file.Name;
+                }
+                log.Error(ex.Message);
+                Debug.Print(ex.Message);
                 try
                 {
                     if (chkCopyFiles.Checked)
@@ -125,38 +139,21 @@ namespace PhotoManagerNET
                         File.Move(spath + file.Name, pathMonth + "\\" + newName);
                     }
                 }
-                catch (Exception ex)
+                catch (Exception ex2)
                 {
-                    if (chkRename.Checked)
-                    {
-                        string ext = newName.Substring(newName.Length - 4, 4);
-                        newName = newName.Substring(0, newName.Length - 4) + i.ToString("D2") + ext;
-                    }
-                    else
-                    {
-                        newName = file.Name;
-                    }
-                    log.Error(ex.Message);
-                    Debug.Print(ex.Message);
-                    try
-                    {
-                        if (chkCopyFiles.Checked)
-                        {
-                            File.Copy(spath + file.Name, pathMonth + "\\" + newName);
-                        }
-                        else
-                        {
-                            File.Move(spath + file.Name, pathMonth + "\\" + newName);
-                        }
-                    }
-                    catch (Exception ex2)
-                    {
-                        log.Error(ex2.Message);
-                    }
-
-
+                    log.Error(ex2.Message);
                 }
             }
+        }
+
+        private FileInfo[] GetFileInfos()
+        {
+            DirectoryInfo d = new DirectoryInfo(txtSrcFolder.Text);
+            var searchOption = chkIncludeSubdirectories.Checked
+                ? SearchOption.AllDirectories
+                : SearchOption.TopDirectoryOnly;
+            var files = d.GetFiles(string.Format("*.{0}", ext), searchOption);
+            return files;
         }
 
         private void myBGWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
