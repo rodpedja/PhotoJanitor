@@ -20,7 +20,7 @@ namespace PhotoManagerNET
 
         private static readonly ILog log = LogManager.GetLogger(typeof(MainForm));
         private static string ext = "jpg";
-
+        const string filenameFormat = "{0}{1}{2}_{3}{4}{5}.{6}";
         public MainForm()
         {
             InitializeComponent();
@@ -67,6 +67,7 @@ namespace PhotoManagerNET
                 myBGWorker.ReportProgress(percentage);
                 string spath = file.DirectoryName + "\\";
                 string newName = string.Empty;
+                string lastName = string.Empty;
                 string pathMonth = string.Empty;
 
                 using (FileStream fs = new FileStream(spath + file.Name, FileMode.Open, FileAccess.Read))
@@ -82,27 +83,27 @@ namespace PhotoManagerNET
 
                     }
                     newName = file.Name;
-                    if (md!=null && md.DateTaken != null)
+                    if (md != null && md.DateTaken != null)
                     {
                         var dt = DateTime.Parse(md.DateTaken);
-                        string pathYear = Path.Combine(txtDestFolder.Text, dt.Year.ToString());
+                        string pathYear = Path.Combine(txtDestFolder.Text, dt.Year.ToString("D4"));
                         Directory.CreateDirectory(pathYear);
-                        pathMonth = Path.Combine(pathYear, dt.Month.ToString());
+                        pathMonth = Path.Combine(pathYear, dt.Month.ToString("D2"));
                         Directory.CreateDirectory(pathMonth);
                         if (chkRename.Checked)
                         {
-                            newName = string.Format("{0}-{1}-{2} {3}.{4}.{5}.{6}.{7}", dt.Year, dt.Month, dt.Day, dt.Hour, dt.Minute, dt.Second, i, ext);
+                            newName = string.Format(filenameFormat, dt.Year.ToString("D4"), dt.Month.ToString("D2"), dt.Day.ToString("D2"), dt.Hour.ToString("D2"), dt.Minute.ToString("D2"), dt.Second.ToString("D2"), ext);
                         }
                     }
                     else if (file.LastWriteTime != null)
                     {
-                        string pathYear = Path.Combine(txtDestFolder.Text, file.LastWriteTime.Year.ToString());
+                        string pathYear = Path.Combine(txtDestFolder.Text, file.LastWriteTime.Year.ToString("D4"));
                         Directory.CreateDirectory(pathYear);
-                        pathMonth = Path.Combine(pathYear, file.LastWriteTime.Month.ToString());
+                        pathMonth = Path.Combine(pathYear, file.LastWriteTime.Month.ToString("D2"));
                         Directory.CreateDirectory(pathMonth);
                         if (chkRename.Checked)
                         {
-                            newName = string.Format("{0}-{1}-{2} {3}.{4}.{5}.{6}.{7}", file.LastWriteTime.Year, file.LastWriteTime.Month, file.LastWriteTime.Day, file.LastWriteTime.Hour, file.LastWriteTime.Minute, file.LastWriteTime.Second, i, ext);
+                            newName = string.Format(filenameFormat, file.LastWriteTime.Year.ToString("D4"), file.LastWriteTime.Month.ToString("D2"), file.LastWriteTime.Day.ToString("D2"), file.LastWriteTime.Hour.ToString("D2"), file.LastWriteTime.Minute.ToString("D2"), file.LastWriteTime.Second.ToString("D2"), ext);
                         }
                     }
                     else
@@ -128,7 +129,8 @@ namespace PhotoManagerNET
                 {
                     if (chkRename.Checked)
                     {
-                        newName = string.Format("{0}-{1}-{2} {3}.{4}.{5}.{6}.{7}", file.LastWriteTime.Year, file.LastWriteTime.Month, file.LastWriteTime.Day, file.LastWriteTime.Hour, file.LastWriteTime.Minute, file.LastWriteTime.Second, DateTime.Now.Ticks, ext);
+                        string ext = newName.Substring(newName.Length - 4, 4);
+                        newName = newName.Substring(0, newName.Length - 4) + i.ToString("D2") + ext;
                     }
                     else
                     {
