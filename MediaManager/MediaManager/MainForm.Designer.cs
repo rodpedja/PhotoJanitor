@@ -1,4 +1,4 @@
-﻿namespace PhotoManagerNET
+﻿namespace MediaManager
 {
     partial class MainForm
     {
@@ -30,7 +30,7 @@
         {
             this.btnSelectFolderSrc = new System.Windows.Forms.Button();
             this.txtSrcFolder = new System.Windows.Forms.TextBox();
-            this.btnClasify = new System.Windows.Forms.Button();
+            this.btnStart = new System.Windows.Forms.Button();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
             this.txtDestFolder = new System.Windows.Forms.TextBox();
             this.btnSelectFolderDest = new System.Windows.Forms.Button();
@@ -38,10 +38,10 @@
             this.chkCopyFiles = new System.Windows.Forms.CheckBox();
             this.myBGWorker = new System.ComponentModel.BackgroundWorker();
             this.myProgressBar = new System.Windows.Forms.ProgressBar();
-            this.cbExtension = new System.Windows.Forms.ComboBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.chkIncludeSubdirectories = new System.Windows.Forms.CheckBox();
+            this.tabExifDateChange = new System.Windows.Forms.TabPage();
             this.label3 = new System.Windows.Forms.Label();
             this.nudDay = new System.Windows.Forms.NumericUpDown();
             this.label2 = new System.Windows.Forms.Label();
@@ -51,23 +51,25 @@
             this.nudMinutes = new System.Windows.Forms.NumericUpDown();
             this.nudHours = new System.Windows.Forms.NumericUpDown();
             this.btnAdjustTime = new System.Windows.Forms.Button();
-            this.txtSrcmages = new System.Windows.Forms.TextBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.chkIncludeSubdirectories = new System.Windows.Forms.CheckBox();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.chkFoldersYearMonth = new System.Windows.Forms.CheckBox();
+            this.rdbPictures = new System.Windows.Forms.RadioButton();
+            this.rdbVideos = new System.Windows.Forms.RadioButton();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
-            this.tabPage2.SuspendLayout();
+            this.tabExifDateChange.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDay)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMonth)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudYear)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMinutes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudHours)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnSelectFolderSrc
             // 
-            this.btnSelectFolderSrc.Location = new System.Drawing.Point(385, 9);
-            this.btnSelectFolderSrc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnSelectFolderSrc.Location = new System.Drawing.Point(368, 4);
+            this.btnSelectFolderSrc.Margin = new System.Windows.Forms.Padding(2);
             this.btnSelectFolderSrc.Name = "btnSelectFolderSrc";
             this.btnSelectFolderSrc.Size = new System.Drawing.Size(181, 27);
             this.btnSelectFolderSrc.TabIndex = 0;
@@ -77,28 +79,28 @@
             // 
             // txtSrcFolder
             // 
-            this.txtSrcFolder.Location = new System.Drawing.Point(21, 13);
-            this.txtSrcFolder.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtSrcFolder.Location = new System.Drawing.Point(4, 8);
+            this.txtSrcFolder.Margin = new System.Windows.Forms.Padding(2);
             this.txtSrcFolder.Name = "txtSrcFolder";
             this.txtSrcFolder.Size = new System.Drawing.Size(361, 20);
             this.txtSrcFolder.TabIndex = 1;
             this.txtSrcFolder.Text = "\\\\DISKSTATION\\oneDrive\\Backup\\Imágenes\\Álbum de cámara";
             // 
-            // btnClasify
+            // btnStart
             // 
-            this.btnClasify.Location = new System.Drawing.Point(21, 125);
-            this.btnClasify.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.btnClasify.Name = "btnClasify";
-            this.btnClasify.Size = new System.Drawing.Size(113, 25);
-            this.btnClasify.TabIndex = 2;
-            this.btnClasify.Text = "GO";
-            this.btnClasify.UseVisualStyleBackColor = true;
-            this.btnClasify.Click += new System.EventHandler(this.btnClasify_Click);
+            this.btnStart.Location = new System.Drawing.Point(13, 159);
+            this.btnStart.Margin = new System.Windows.Forms.Padding(2);
+            this.btnStart.Name = "btnStart";
+            this.btnStart.Size = new System.Drawing.Size(113, 25);
+            this.btnStart.TabIndex = 2;
+            this.btnStart.Text = "Start";
+            this.btnStart.UseVisualStyleBackColor = true;
+            this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
             // 
             // txtDestFolder
             // 
-            this.txtDestFolder.Location = new System.Drawing.Point(21, 57);
-            this.txtDestFolder.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDestFolder.Location = new System.Drawing.Point(13, 16);
+            this.txtDestFolder.Margin = new System.Windows.Forms.Padding(2);
             this.txtDestFolder.Name = "txtDestFolder";
             this.txtDestFolder.Size = new System.Drawing.Size(361, 20);
             this.txtDestFolder.TabIndex = 4;
@@ -106,8 +108,8 @@
             // 
             // btnSelectFolderDest
             // 
-            this.btnSelectFolderDest.Location = new System.Drawing.Point(385, 52);
-            this.btnSelectFolderDest.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnSelectFolderDest.Location = new System.Drawing.Point(377, 11);
+            this.btnSelectFolderDest.Margin = new System.Windows.Forms.Padding(2);
             this.btnSelectFolderDest.Name = "btnSelectFolderDest";
             this.btnSelectFolderDest.Size = new System.Drawing.Size(181, 27);
             this.btnSelectFolderDest.TabIndex = 3;
@@ -118,8 +120,10 @@
             // chkRename
             // 
             this.chkRename.AutoSize = true;
-            this.chkRename.Location = new System.Drawing.Point(143, 97);
-            this.chkRename.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.chkRename.Checked = true;
+            this.chkRename.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkRename.Location = new System.Drawing.Point(13, 57);
+            this.chkRename.Margin = new System.Windows.Forms.Padding(2);
             this.chkRename.Name = "chkRename";
             this.chkRename.Size = new System.Drawing.Size(156, 17);
             this.chkRename.TabIndex = 6;
@@ -129,12 +133,12 @@
             // chkCopyFiles
             // 
             this.chkCopyFiles.AutoSize = true;
-            this.chkCopyFiles.Location = new System.Drawing.Point(318, 97);
-            this.chkCopyFiles.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.chkCopyFiles.Location = new System.Drawing.Point(13, 78);
+            this.chkCopyFiles.Margin = new System.Windows.Forms.Padding(2);
             this.chkCopyFiles.Name = "chkCopyFiles";
-            this.chkCopyFiles.Size = new System.Drawing.Size(74, 17);
+            this.chkCopyFiles.Size = new System.Drawing.Size(267, 17);
             this.chkCopyFiles.TabIndex = 7;
-            this.chkCopyFiles.Text = "Copy Files";
+            this.chkCopyFiles.Text = "Copy Files (a new copy of each file will be created))";
             this.chkCopyFiles.UseVisualStyleBackColor = true;
             // 
             // myBGWorker
@@ -146,84 +150,79 @@
             // 
             // myProgressBar
             // 
-            this.myProgressBar.Location = new System.Drawing.Point(21, 172);
-            this.myProgressBar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.myProgressBar.Location = new System.Drawing.Point(33, 322);
+            this.myProgressBar.Margin = new System.Windows.Forms.Padding(2);
             this.myProgressBar.Name = "myProgressBar";
             this.myProgressBar.Size = new System.Drawing.Size(553, 42);
             this.myProgressBar.TabIndex = 8;
             // 
-            // cbExtension
-            // 
-            this.cbExtension.FormattingEnabled = true;
-            this.cbExtension.Items.AddRange(new object[] {
-            "jpg",
-            "mov"});
-            this.cbExtension.Location = new System.Drawing.Point(21, 94);
-            this.cbExtension.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cbExtension.Name = "cbExtension";
-            this.cbExtension.Size = new System.Drawing.Size(82, 21);
-            this.cbExtension.TabIndex = 9;
-            this.cbExtension.Text = "jpg";
-            this.cbExtension.SelectedIndexChanged += new System.EventHandler(this.cbExtension_SelectedIndexChanged);
-            // 
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Location = new System.Drawing.Point(8, 8);
-            this.tabControl1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabControl1.Controls.Add(this.tabExifDateChange);
+            this.tabControl1.Location = new System.Drawing.Point(8, 66);
+            this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(635, 484);
+            this.tabControl1.Size = new System.Drawing.Size(635, 426);
             this.tabControl1.TabIndex = 10;
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.chkFoldersYearMonth);
             this.tabPage1.Controls.Add(this.chkIncludeSubdirectories);
-            this.tabPage1.Controls.Add(this.txtSrcFolder);
             this.tabPage1.Controls.Add(this.myProgressBar);
-            this.tabPage1.Controls.Add(this.cbExtension);
-            this.tabPage1.Controls.Add(this.btnSelectFolderSrc);
-            this.tabPage1.Controls.Add(this.btnClasify);
+            this.tabPage1.Controls.Add(this.btnStart);
             this.tabPage1.Controls.Add(this.chkCopyFiles);
             this.tabPage1.Controls.Add(this.btnSelectFolderDest);
             this.tabPage1.Controls.Add(this.chkRename);
             this.tabPage1.Controls.Add(this.txtDestFolder);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
-            this.tabPage1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPage1.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tabPage1.Size = new System.Drawing.Size(627, 458);
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(2);
+            this.tabPage1.Size = new System.Drawing.Size(627, 400);
             this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "tabPage1";
+            this.tabPage1.Text = "Media Manager";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
-            // tabPage2
+            // chkIncludeSubdirectories
             // 
-            this.tabPage2.Controls.Add(this.label3);
-            this.tabPage2.Controls.Add(this.nudDay);
-            this.tabPage2.Controls.Add(this.label2);
-            this.tabPage2.Controls.Add(this.nudMonth);
-            this.tabPage2.Controls.Add(this.nudYear);
-            this.tabPage2.Controls.Add(this.label1);
-            this.tabPage2.Controls.Add(this.nudMinutes);
-            this.tabPage2.Controls.Add(this.nudHours);
-            this.tabPage2.Controls.Add(this.btnAdjustTime);
-            this.tabPage2.Controls.Add(this.txtSrcmages);
-            this.tabPage2.Controls.Add(this.button1);
-            this.tabPage2.Location = new System.Drawing.Point(4, 22);
-            this.tabPage2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tabPage2.Size = new System.Drawing.Size(627, 458);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "tabPage2";
-            this.tabPage2.UseVisualStyleBackColor = true;
+            this.chkIncludeSubdirectories.AutoSize = true;
+            this.chkIncludeSubdirectories.Checked = true;
+            this.chkIncludeSubdirectories.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkIncludeSubdirectories.Location = new System.Drawing.Point(13, 99);
+            this.chkIncludeSubdirectories.Margin = new System.Windows.Forms.Padding(2);
+            this.chkIncludeSubdirectories.Name = "chkIncludeSubdirectories";
+            this.chkIncludeSubdirectories.Size = new System.Drawing.Size(302, 17);
+            this.chkIncludeSubdirectories.TabIndex = 10;
+            this.chkIncludeSubdirectories.Text = "Include Subdirectories when searching in the source folder";
+            this.chkIncludeSubdirectories.UseVisualStyleBackColor = true;
+            // 
+            // tabExifDateChange
+            // 
+            this.tabExifDateChange.Controls.Add(this.label3);
+            this.tabExifDateChange.Controls.Add(this.nudDay);
+            this.tabExifDateChange.Controls.Add(this.label2);
+            this.tabExifDateChange.Controls.Add(this.nudMonth);
+            this.tabExifDateChange.Controls.Add(this.nudYear);
+            this.tabExifDateChange.Controls.Add(this.label1);
+            this.tabExifDateChange.Controls.Add(this.nudMinutes);
+            this.tabExifDateChange.Controls.Add(this.nudHours);
+            this.tabExifDateChange.Controls.Add(this.btnAdjustTime);
+            this.tabExifDateChange.Location = new System.Drawing.Point(4, 22);
+            this.tabExifDateChange.Margin = new System.Windows.Forms.Padding(2);
+            this.tabExifDateChange.Name = "tabExifDateChange";
+            this.tabExifDateChange.Padding = new System.Windows.Forms.Padding(2);
+            this.tabExifDateChange.Size = new System.Drawing.Size(627, 416);
+            this.tabExifDateChange.TabIndex = 1;
+            this.tabExifDateChange.Text = "Exif Date Edition";
+            this.tabExifDateChange.UseVisualStyleBackColor = true;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(225, 97);
+            this.label3.Location = new System.Drawing.Point(207, 17);
             this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(26, 13);
@@ -232,8 +231,8 @@
             // 
             // nudDay
             // 
-            this.nudDay.Location = new System.Drawing.Point(227, 125);
-            this.nudDay.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudDay.Location = new System.Drawing.Point(209, 45);
+            this.nudDay.Margin = new System.Windows.Forms.Padding(2);
             this.nudDay.Maximum = new decimal(new int[] {
             31,
             0,
@@ -256,7 +255,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(127, 97);
+            this.label2.Location = new System.Drawing.Point(109, 17);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(37, 13);
@@ -265,8 +264,8 @@
             // 
             // nudMonth
             // 
-            this.nudMonth.Location = new System.Drawing.Point(130, 125);
-            this.nudMonth.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudMonth.Location = new System.Drawing.Point(112, 45);
+            this.nudMonth.Margin = new System.Windows.Forms.Padding(2);
             this.nudMonth.Maximum = new decimal(new int[] {
             12,
             0,
@@ -288,8 +287,8 @@
             // 
             // nudYear
             // 
-            this.nudYear.Location = new System.Drawing.Point(33, 123);
-            this.nudYear.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudYear.Location = new System.Drawing.Point(15, 43);
+            this.nudYear.Margin = new System.Windows.Forms.Padding(2);
             this.nudYear.Maximum = new decimal(new int[] {
             2100,
             0,
@@ -312,7 +311,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(31, 97);
+            this.label1.Location = new System.Drawing.Point(13, 17);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(29, 13);
@@ -321,8 +320,8 @@
             // 
             // nudMinutes
             // 
-            this.nudMinutes.Location = new System.Drawing.Point(444, 125);
-            this.nudMinutes.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudMinutes.Location = new System.Drawing.Point(426, 45);
+            this.nudMinutes.Margin = new System.Windows.Forms.Padding(2);
             this.nudMinutes.Maximum = new decimal(new int[] {
             59,
             0,
@@ -334,8 +333,8 @@
             // 
             // nudHours
             // 
-            this.nudHours.Location = new System.Drawing.Point(344, 125);
-            this.nudHours.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudHours.Location = new System.Drawing.Point(326, 45);
+            this.nudHours.Margin = new System.Windows.Forms.Padding(2);
             this.nudHours.Maximum = new decimal(new int[] {
             23,
             0,
@@ -347,8 +346,8 @@
             // 
             // btnAdjustTime
             // 
-            this.btnAdjustTime.Location = new System.Drawing.Point(451, 60);
-            this.btnAdjustTime.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAdjustTime.Location = new System.Drawing.Point(15, 82);
+            this.btnAdjustTime.Margin = new System.Windows.Forms.Padding(2);
             this.btnAdjustTime.Name = "btnAdjustTime";
             this.btnAdjustTime.Size = new System.Drawing.Size(113, 25);
             this.btnAdjustTime.TabIndex = 4;
@@ -356,57 +355,74 @@
             this.btnAdjustTime.UseVisualStyleBackColor = true;
             this.btnAdjustTime.Click += new System.EventHandler(this.btnAdjustTime_Click);
             // 
-            // txtSrcmages
+            // panel1
             // 
-            this.txtSrcmages.Location = new System.Drawing.Point(19, 16);
-            this.txtSrcmages.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.txtSrcmages.Name = "txtSrcmages";
-            this.txtSrcmages.Size = new System.Drawing.Size(361, 20);
-            this.txtSrcmages.TabIndex = 3;
-            this.txtSrcmages.Text = "C:\\Users\\Rodrigo\\Desktop\\Bautizo Bosco";
+            this.panel1.Controls.Add(this.rdbVideos);
+            this.panel1.Controls.Add(this.rdbPictures);
+            this.panel1.Controls.Add(this.txtSrcFolder);
+            this.panel1.Controls.Add(this.btnSelectFolderSrc);
+            this.panel1.Location = new System.Drawing.Point(8, 3);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(635, 58);
+            this.panel1.TabIndex = 11;
             // 
-            // button1
+            // chkFoldersYearMonth
             // 
-            this.button1.Location = new System.Drawing.Point(383, 12);
-            this.button1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(181, 27);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "Select Source Folder...";
-            this.button1.UseVisualStyleBackColor = true;
+            this.chkFoldersYearMonth.AutoSize = true;
+            this.chkFoldersYearMonth.Checked = true;
+            this.chkFoldersYearMonth.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkFoldersYearMonth.Location = new System.Drawing.Point(13, 120);
+            this.chkFoldersYearMonth.Margin = new System.Windows.Forms.Padding(2);
+            this.chkFoldersYearMonth.Name = "chkFoldersYearMonth";
+            this.chkFoldersYearMonth.Size = new System.Drawing.Size(219, 17);
+            this.chkFoldersYearMonth.TabIndex = 11;
+            this.chkFoldersYearMonth.Text = "Put the files in folders by Year and Month";
+            this.chkFoldersYearMonth.UseVisualStyleBackColor = true;
             // 
-            // chkIncludeSubdirectories
+            // rdbPictures
             // 
-            this.chkIncludeSubdirectories.AutoSize = true;
-            this.chkIncludeSubdirectories.Checked = true;
-            this.chkIncludeSubdirectories.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkIncludeSubdirectories.Location = new System.Drawing.Point(396, 98);
-            this.chkIncludeSubdirectories.Margin = new System.Windows.Forms.Padding(2);
-            this.chkIncludeSubdirectories.Name = "chkIncludeSubdirectories";
-            this.chkIncludeSubdirectories.Size = new System.Drawing.Size(131, 17);
-            this.chkIncludeSubdirectories.TabIndex = 10;
-            this.chkIncludeSubdirectories.Text = "Include Subdirectories";
-            this.chkIncludeSubdirectories.UseVisualStyleBackColor = true;
+            this.rdbPictures.AutoSize = true;
+            this.rdbPictures.Checked = true;
+            this.rdbPictures.Location = new System.Drawing.Point(17, 34);
+            this.rdbPictures.Name = "rdbPictures";
+            this.rdbPictures.Size = new System.Drawing.Size(63, 17);
+            this.rdbPictures.TabIndex = 2;
+            this.rdbPictures.TabStop = true;
+            this.rdbPictures.Text = "Pictures";
+            this.rdbPictures.UseVisualStyleBackColor = true;
+            // 
+            // rdbVideos
+            // 
+            this.rdbVideos.AutoSize = true;
+            this.rdbVideos.Location = new System.Drawing.Point(86, 34);
+            this.rdbVideos.Name = "rdbVideos";
+            this.rdbVideos.Size = new System.Drawing.Size(57, 17);
+            this.rdbVideos.TabIndex = 3;
+            this.rdbVideos.Text = "Videos";
+            this.rdbVideos.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(651, 500);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.tabControl1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "MainForm";
             this.Text = "Media Manager";
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
-            this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
+            this.tabExifDateChange.ResumeLayout(false);
+            this.tabExifDateChange.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDay)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMonth)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudYear)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMinutes)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudHours)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -415,7 +431,7 @@
 
         private System.Windows.Forms.Button btnSelectFolderSrc;
         private System.Windows.Forms.TextBox txtSrcFolder;
-        private System.Windows.Forms.Button btnClasify;
+        private System.Windows.Forms.Button btnStart;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
         private System.Windows.Forms.TextBox txtDestFolder;
         private System.Windows.Forms.Button btnSelectFolderDest;
@@ -423,15 +439,12 @@
         private System.Windows.Forms.CheckBox chkCopyFiles;
         private System.ComponentModel.BackgroundWorker myBGWorker;
         private System.Windows.Forms.ProgressBar myProgressBar;
-        private System.Windows.Forms.ComboBox cbExtension;
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.TabPage tabExifDateChange;
         private System.Windows.Forms.NumericUpDown nudMinutes;
         private System.Windows.Forms.NumericUpDown nudHours;
         private System.Windows.Forms.Button btnAdjustTime;
-        private System.Windows.Forms.TextBox txtSrcmages;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.NumericUpDown nudDay;
         private System.Windows.Forms.Label label2;
@@ -439,6 +452,10 @@
         private System.Windows.Forms.NumericUpDown nudYear;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.CheckBox chkIncludeSubdirectories;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.CheckBox chkFoldersYearMonth;
+        private System.Windows.Forms.RadioButton rdbVideos;
+        private System.Windows.Forms.RadioButton rdbPictures;
     }
 }
 
