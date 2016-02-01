@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
 using System.Diagnostics;
@@ -6,6 +7,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
 using System.Windows.Media.Imaging;
@@ -20,7 +22,7 @@ namespace MediaManager
 
         const string FilenameFormat = "{0}{1}{2}_{3}{4}{5}.{6}";
 
-      
+        List<String> CheckedNodes = new List<String>();
         public MainForm()
         {
             InitializeComponent();
@@ -200,20 +202,41 @@ namespace MediaManager
         {
             var dInfo = new DirectoryInfo(txtSrcFolder.Text);           
             FileInfo[] files = dInfo.GetFiles(string.Format("*.jpg"), SearchOption.AllDirectories);
-             var firstFileInfo = files.First();
-            Image theImage = new Bitmap(firstFileInfo.DirectoryName + "\\" + firstFileInfo.Name);
-            PropertyItem[] propItems = theImage.PropertyItems;
-            Encoding _Encoding = Encoding.UTF8;
-            var DataTakenProperty1 = propItems.Where(a => a.Id.ToString("x") == "9004").FirstOrDefault();
-            var DataTakenProperty2 = propItems.Where(a => a.Id.ToString("x") == "9003").FirstOrDefault();
-            string originalDateString = _Encoding.GetString(DataTakenProperty1.Value);
-            originalDateString = originalDateString.Remove(originalDateString.Length - 1);
-            DateTime originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
-            DateTime destDate = new DateTime((int)nudYear.Value, (int)nudMonth.Value, (int)nudDay.Value, (int)nudHours.Value, (int)nudMinutes.Value, originalDate.Second);           
-            TimeSpan duration = destDate - originalDate;
-            foreach (FileInfo file in files)
+            if (files.Length > 0)
             {
-                ChangeDateTaken(file.DirectoryName + "\\" + file.Name,duration.TotalMinutes);
+                var firstFileInfo = files.First();
+                Image theImage = new Bitmap(firstFileInfo.DirectoryName + "\\" + firstFileInfo.Name);
+                PropertyItem[] propItems = theImage.PropertyItems;
+                Encoding _Encoding = Encoding.UTF8;
+                var DataTakenProperty1 = propItems.Where(a => a.Id.ToString("x") == "9004").FirstOrDefault();
+                var DataTakenProperty2 = propItems.Where(a => a.Id.ToString("x") == "9003").FirstOrDefault();
+                string originalDateString = _Encoding.GetString(DataTakenProperty1.Value);
+                originalDateString = originalDateString.Remove(originalDateString.Length - 1);
+                DateTime originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
+                DateTime destDate = new DateTime((int) nudYear.Value, (int) nudMonth.Value, (int) nudDay.Value,
+                    (int) nudHours.Value, (int) nudMinutes.Value, originalDate.Second);
+                TimeSpan duration = destDate - originalDate;
+
+                var dResult =
+                    MessageBox.Show(
+                        string.Format(
+                            "A time span of {0} will be applied to all the pcitures in the source folder. Do you want to continue ?",
+                            duration), "Exif Date Change Confirmation", MessageBoxButtons.YesNo);
+                if (dResult == DialogResult.Yes)
+                {
+                    foreach (FileInfo file in files)
+                    {
+                        ChangeDateTaken(file.DirectoryName + "\\" + file.Name, duration.TotalMinutes);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show(
+                    string.Format(
+                        "No files with the extension jpg found on the folder ",
+                        txtSrcFolder.Text));
+
             }
         }
 
@@ -238,6 +261,88 @@ namespace MediaManager
             string new_path = Path.GetDirectoryName(path) + "\\_" + Path.GetFileName(path);
             theImage.Save(new_path);
             theImage.Dispose();
+        }
+
+        private void nudMinutes_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnFindDuplicates_Click(object sender, EventArgs e)
+        {
+            var dInfo = new DirectoryInfo(txtSrcFolder.Text);
+            FileInfo[] files = dInfo.GetFiles("*.*", SearchOption.AllDirectories);
+           
+            var dupFiles = files.Select(
+                f => new
+                {
+                    FileName = f,
+                    FileHash = GetFileHash(f.Directory + "\\" + f.Name)
+                   
+                })
+                .GroupBy(f => f.FileHash)
+                .Select(g => new DupFile { HashSha1 = g.Key, FilesInfos = g.Select(z => z.FileName).ToList() })
+                .Where(z=> z.FilesInfos.Count >1)
+                .ToList();
+            for(int i=0;i<dupFiles.Count;i++)
+            {
+                tvDups.Nodes.Add(i.ToString(), dupFiles[i].FilesInfos.FirstOrDefault().Name);
+                foreach (var item in dupFiles[i].FilesInfos)
+                {
+                    tvDups.Nodes[i.ToString()].Nodes.Add(item.DirectoryName+"\\"+item.Name);
+                }
+            }
+        }
+
+        public string GetFileHash(string fullPath)
+        {
+            string sHash;
+            using (var fs = new FileStream(fullPath,FileMode.Open, FileAccess.Read, FileShare.Delete))
+            {
+                using (var sha1 = new SHA1Managed())
+                {
+                    sHash = Encoding.UTF8.GetString(sha1.ComputeHash(fs));
+                }
+                fs.Close();
+            }
+            return sHash;
+        }
+        public class DupFile
+        {
+
+            public string HashSha1 { get; set; }
+            public List<FileInfo> FilesInfos { get; set; }
+        }
+
+        private void btnDeleteDups_Click(object sender, EventArgs e)
+        {
+            if (CheckedNodes.Count > 0)
+            {
+                foreach (var chkItem in CheckedNodes)
+                {
+                    File.Delete(chkItem);
+                }
+                CheckedNodes.Clear();
+                tvDups.Nodes.Clear();
+                btnFindDuplicates_Click(null, null);
+            }
+        }
+
+        private void tvDups_AfterCheck(object sender, TreeViewEventArgs e)
+        {
+            if (e.Node.Checked)
+            {
+                CheckedNodes.Add(e.Node.Text);
+            }
+            else
+            {
+                CheckedNodes.Remove(e.Node.Text);
+            }
         }
         
     }
