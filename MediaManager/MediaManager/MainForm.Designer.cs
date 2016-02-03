@@ -36,8 +36,7 @@
             this.btnSelectFolderDest = new System.Windows.Forms.Button();
             this.chkRename = new System.Windows.Forms.CheckBox();
             this.chkCopyFiles = new System.Windows.Forms.CheckBox();
-            this.myBGWorker = new System.ComponentModel.BackgroundWorker();
-            this.myProgressBar = new System.Windows.Forms.ProgressBar();
+            this.backGroundWorkerFileProcessing = new System.ComponentModel.BackgroundWorker();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.chkFoldersYearMonth = new System.Windows.Forms.CheckBox();
@@ -57,6 +56,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.btnAdjustTime = new System.Windows.Forms.Button();
             this.tabDupFinder = new System.Windows.Forms.TabPage();
+            this.btnDeleteDups = new System.Windows.Forms.Button();
             this.tvDups = new System.Windows.Forms.TreeView();
             this.btnFindDuplicates = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -70,7 +70,7 @@
             this.espaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnDeleteDups = new System.Windows.Forms.Button();
+            this.backGroundWDupFiles = new System.ComponentModel.BackgroundWorker();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
@@ -141,7 +141,7 @@
             this.chkRename.AutoSize = true;
             this.chkRename.Checked = true;
             this.chkRename.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkRename.Location = new System.Drawing.Point(13, 57);
+            this.chkRename.Location = new System.Drawing.Point(13, 67);
             this.chkRename.Margin = new System.Windows.Forms.Padding(2);
             this.chkRename.Name = "chkRename";
             this.chkRename.Size = new System.Drawing.Size(156, 17);
@@ -152,7 +152,7 @@
             // chkCopyFiles
             // 
             this.chkCopyFiles.AutoSize = true;
-            this.chkCopyFiles.Location = new System.Drawing.Point(13, 78);
+            this.chkCopyFiles.Location = new System.Drawing.Point(13, 88);
             this.chkCopyFiles.Margin = new System.Windows.Forms.Padding(2);
             this.chkCopyFiles.Name = "chkCopyFiles";
             this.chkCopyFiles.Size = new System.Drawing.Size(267, 17);
@@ -160,38 +160,31 @@
             this.chkCopyFiles.Text = "Copy Files (a new copy of each file will be created))";
             this.chkCopyFiles.UseVisualStyleBackColor = true;
             // 
-            // myBGWorker
+            // backGroundWorkerFileProcessing
             // 
-            this.myBGWorker.WorkerReportsProgress = true;
-            this.myBGWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.myBGWorker_DoWork);
-            this.myBGWorker.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.myBGWorker_ProgressChanged);
-            this.myBGWorker.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.myBGWorker_RunWorkerCompleted);
-            // 
-            // myProgressBar
-            // 
-            this.myProgressBar.Location = new System.Drawing.Point(33, 322);
-            this.myProgressBar.Margin = new System.Windows.Forms.Padding(2);
-            this.myProgressBar.Name = "myProgressBar";
-            this.myProgressBar.Size = new System.Drawing.Size(553, 42);
-            this.myProgressBar.TabIndex = 8;
+            this.backGroundWorkerFileProcessing.WorkerReportsProgress = true;
+            this.backGroundWorkerFileProcessing.DoWork += new System.ComponentModel.DoWorkEventHandler(this.myBGWorker_DoWork);
+            this.backGroundWorkerFileProcessing.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.myBGWorker_ProgressChanged);
+            this.backGroundWorkerFileProcessing.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.myBGWorker_RunWorkerCompleted);
             // 
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabExifDateChange);
             this.tabControl1.Controls.Add(this.tabDupFinder);
-            this.tabControl1.Location = new System.Drawing.Point(8, 87);
+            this.tabControl1.Location = new System.Drawing.Point(8, 68);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(635, 405);
+            this.tabControl1.Size = new System.Drawing.Size(635, 424);
             this.tabControl1.TabIndex = 10;
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.rdbVideos);
             this.tabPage1.Controls.Add(this.chkFoldersYearMonth);
+            this.tabPage1.Controls.Add(this.rdbPictures);
             this.tabPage1.Controls.Add(this.chkIncludeSubdirectories);
-            this.tabPage1.Controls.Add(this.myProgressBar);
             this.tabPage1.Controls.Add(this.btnStart);
             this.tabPage1.Controls.Add(this.chkCopyFiles);
             this.tabPage1.Controls.Add(this.btnSelectFolderDest);
@@ -201,7 +194,7 @@
             this.tabPage1.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(2);
-            this.tabPage1.Size = new System.Drawing.Size(627, 379);
+            this.tabPage1.Size = new System.Drawing.Size(627, 398);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Media Manager";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -211,7 +204,7 @@
             this.chkFoldersYearMonth.AutoSize = true;
             this.chkFoldersYearMonth.Checked = true;
             this.chkFoldersYearMonth.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkFoldersYearMonth.Location = new System.Drawing.Point(13, 120);
+            this.chkFoldersYearMonth.Location = new System.Drawing.Point(13, 130);
             this.chkFoldersYearMonth.Margin = new System.Windows.Forms.Padding(2);
             this.chkFoldersYearMonth.Name = "chkFoldersYearMonth";
             this.chkFoldersYearMonth.Size = new System.Drawing.Size(219, 17);
@@ -224,7 +217,7 @@
             this.chkIncludeSubdirectories.AutoSize = true;
             this.chkIncludeSubdirectories.Checked = true;
             this.chkIncludeSubdirectories.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkIncludeSubdirectories.Location = new System.Drawing.Point(13, 99);
+            this.chkIncludeSubdirectories.Location = new System.Drawing.Point(13, 109);
             this.chkIncludeSubdirectories.Margin = new System.Windows.Forms.Padding(2);
             this.chkIncludeSubdirectories.Name = "chkIncludeSubdirectories";
             this.chkIncludeSubdirectories.Size = new System.Drawing.Size(302, 17);
@@ -241,7 +234,7 @@
             this.tabExifDateChange.Margin = new System.Windows.Forms.Padding(2);
             this.tabExifDateChange.Name = "tabExifDateChange";
             this.tabExifDateChange.Padding = new System.Windows.Forms.Padding(2);
-            this.tabExifDateChange.Size = new System.Drawing.Size(627, 379);
+            this.tabExifDateChange.Size = new System.Drawing.Size(627, 398);
             this.tabExifDateChange.TabIndex = 1;
             this.tabExifDateChange.Text = "Exif Date Edition";
             this.tabExifDateChange.UseVisualStyleBackColor = true;
@@ -439,10 +432,22 @@
             this.tabDupFinder.Location = new System.Drawing.Point(4, 22);
             this.tabDupFinder.Name = "tabDupFinder";
             this.tabDupFinder.Padding = new System.Windows.Forms.Padding(3);
-            this.tabDupFinder.Size = new System.Drawing.Size(627, 379);
+            this.tabDupFinder.Size = new System.Drawing.Size(627, 398);
             this.tabDupFinder.TabIndex = 2;
             this.tabDupFinder.Text = "Duplicate Finder";
             this.tabDupFinder.UseVisualStyleBackColor = true;
+            // 
+            // btnDeleteDups
+            // 
+            this.btnDeleteDups.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnDeleteDups.Location = new System.Drawing.Point(13, 349);
+            this.btnDeleteDups.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDeleteDups.Name = "btnDeleteDups";
+            this.btnDeleteDups.Size = new System.Drawing.Size(162, 25);
+            this.btnDeleteDups.TabIndex = 8;
+            this.btnDeleteDups.Text = "Delete Selected Files";
+            this.btnDeleteDups.UseVisualStyleBackColor = true;
+            this.btnDeleteDups.Click += new System.EventHandler(this.btnDeleteDups_Click);
             // 
             // tvDups
             // 
@@ -467,19 +472,17 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.rdbVideos);
-            this.panel1.Controls.Add(this.rdbPictures);
             this.panel1.Controls.Add(this.txtSrcFolder);
             this.panel1.Controls.Add(this.btnSelectFolderSrc);
             this.panel1.Location = new System.Drawing.Point(8, 24);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(635, 58);
+            this.panel1.Size = new System.Drawing.Size(635, 39);
             this.panel1.TabIndex = 11;
             // 
             // rdbVideos
             // 
             this.rdbVideos.AutoSize = true;
-            this.rdbVideos.Location = new System.Drawing.Point(86, 34);
+            this.rdbVideos.Location = new System.Drawing.Point(82, 41);
             this.rdbVideos.Name = "rdbVideos";
             this.rdbVideos.Size = new System.Drawing.Size(57, 17);
             this.rdbVideos.TabIndex = 3;
@@ -490,7 +493,7 @@
             // 
             this.rdbPictures.AutoSize = true;
             this.rdbPictures.Checked = true;
-            this.rdbPictures.Location = new System.Drawing.Point(17, 34);
+            this.rdbPictures.Location = new System.Drawing.Point(13, 41);
             this.rdbPictures.Name = "rdbPictures";
             this.rdbPictures.Size = new System.Drawing.Size(63, 17);
             this.rdbPictures.TabIndex = 2;
@@ -560,17 +563,12 @@
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
-            // btnDeleteDups
+            // backGroundWDupFiles
             // 
-            this.btnDeleteDups.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnDeleteDups.Location = new System.Drawing.Point(13, 349);
-            this.btnDeleteDups.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDeleteDups.Name = "btnDeleteDups";
-            this.btnDeleteDups.Size = new System.Drawing.Size(162, 25);
-            this.btnDeleteDups.TabIndex = 8;
-            this.btnDeleteDups.Text = "Delete Selected Files";
-            this.btnDeleteDups.UseVisualStyleBackColor = true;
-            this.btnDeleteDups.Click += new System.EventHandler(this.btnDeleteDups_Click);
+            this.backGroundWDupFiles.WorkerReportsProgress = true;
+            this.backGroundWDupFiles.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWDupFiles_DoWork);
+            this.backGroundWDupFiles.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWDupFiles_ProgressChanged);
+            this.backGroundWDupFiles.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWDupFiles_RunWorkerCompleted);
             // 
             // MainForm
             // 
@@ -616,8 +614,7 @@
         private System.Windows.Forms.Button btnSelectFolderDest;
         private System.Windows.Forms.CheckBox chkRename;
         private System.Windows.Forms.CheckBox chkCopyFiles;
-        private System.ComponentModel.BackgroundWorker myBGWorker;
-        private System.Windows.Forms.ProgressBar myProgressBar;
+        private System.ComponentModel.BackgroundWorker backGroundWorkerFileProcessing;
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabExifDateChange;
@@ -651,6 +648,7 @@
         private System.Windows.Forms.Button btnFindDuplicates;
         private System.Windows.Forms.TreeView tvDups;
         private System.Windows.Forms.Button btnDeleteDups;
+        private System.ComponentModel.BackgroundWorker backGroundWDupFiles;
     }
 }
 
