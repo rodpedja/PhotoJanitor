@@ -4,36 +4,42 @@ using System.ComponentModel;
 using System.Configuration;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 using System.Windows.Media.Imaging;
 using log4net;
+using MediaManager.Properties;
 
 namespace MediaManager
 {
-    public partial class MainForm : Form
+    public partial class MainForm : LocalizedForm
     {
         private const string FilenameFormat = "{0}{1}{2}_{3}{4}{5}.{6}";
 
         private static readonly ILog Log = LogManager.GetLogger(typeof (MainForm));
 
-        private readonly List<string> CheckedNodes = new List<string>();
-        private List<DupFile> dupFiles = new List<DupFile>();
-        private readonly ProgressBarForm frmProgBar = new ProgressBarForm();
-
-        public MainForm()
+        private readonly List<string> _checkedNodes = new List<string>();
+        private List<DupFile> _dupFiles = new List<DupFile>();
+        private readonly ProgressBarForm _frmProgBar = new ProgressBarForm();
+        public TimeSpan Duration { get; set; }
+       public MainForm()
         {
             InitializeComponent();
+            txtSrcFolder.Text = ConfigurationManager.AppSettings["DefaultSrcFolder"];
+            txtDestFolder.Text = ConfigurationManager.AppSettings["DefaultDestFolder"];
+           
         }
 
         private void btnStart_Click(object sender, EventArgs e)
         {
             btnStart.Enabled = false;
             backGroundWorkerFileProcessing.RunWorkerAsync();
-            frmProgBar.ShowDialog();
+            _frmProgBar.ShowDialog();
         }
 
         private void btnSelectFolder_Click(object sender, EventArgs e)
@@ -184,37 +190,24 @@ namespace MediaManager
             var files = dInfo.GetFiles("*.jpg", SearchOption.AllDirectories);
             if (files.Length > 0)
             {
-                var firstFileInfo = files.First();
-                Image theImage = new Bitmap(firstFileInfo.DirectoryName + "\\" + firstFileInfo.Name);
-                var propItems = theImage.PropertyItems;
-                var _Encoding = Encoding.UTF8;
-                var DataTakenProperty1 = propItems.Where(a => a.Id.ToString("x") == "9004").FirstOrDefault();
-                var DataTakenProperty2 = propItems.Where(a => a.Id.ToString("x") == "9003").FirstOrDefault();
-                var originalDateString = _Encoding.GetString(DataTakenProperty1.Value);
-                originalDateString = originalDateString.Remove(originalDateString.Length - 1);
-                var originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
-                var destDate = new DateTime((int) nudYear.Value, (int) nudMonth.Value, (int) nudDay.Value,
-                    (int) nudHours.Value, (int) nudMinutes.Value, originalDate.Second);
-                var duration = destDate - originalDate;
-
+               
                 var dResult =
                     MessageBox.Show(
-                        string.Format(
-                            "A time span of {0} will be applied to all the pcitures in the source folder. Do you want to continue ?",
-                            duration), "Exif Date Change Confirmation", MessageBoxButtons.YesNo);
+                        // ReSharper disable once AssignNullToNotNullAttribute
+                        string.Format(Resources.ResourceManager.GetString("MesDialogExifDateModification", GlobalUICulture), Duration), Resources.ResourceManager.GetString("TitleExifDateConfirmation", GlobalUICulture), MessageBoxButtons.YesNo);
                 if (dResult == DialogResult.Yes)
                 {
                     foreach (var file in files)
                     {
-                        ChangeDateTaken(file.DirectoryName + "\\" + file.Name, duration.TotalMinutes);
+                        ChangeDateTaken(file.DirectoryName + "\\" + file.Name, Duration.TotalMinutes);
                     }
                 }
             }
             else
             {
                 MessageBox.Show(
-                    string.Format(
-                        "No files with the extension jpg found on the folder ",
+                    // ReSharper disable once AssignNullToNotNullAttribute
+                    string.Format(Resources.ResourceManager.GetString("MesDialogNoFiles", GlobalUICulture),
                         txtSrcFolder.Text));
             }
         }
@@ -223,22 +216,26 @@ namespace MediaManager
         {
             Image theImage = new Bitmap(path);
             var propItems = theImage.PropertyItems;
-            var _Encoding = Encoding.UTF8;
-            var DataTakenProperty1 = propItems.Where(a => a.Id.ToString("x") == "9004").FirstOrDefault();
-            var DataTakenProperty2 = propItems.Where(a => a.Id.ToString("x") == "9003").FirstOrDefault();
-            var originalDateString = _Encoding.GetString(DataTakenProperty1.Value);
-            originalDateString = originalDateString.Remove(originalDateString.Length - 1);
-            var originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
+            var encoding = Encoding.UTF8;
+            var dataTakenProperty1 = propItems.FirstOrDefault(a => a.Id.ToString("x") == "9004");
+            var dataTakenProperty2 = propItems.FirstOrDefault(a => a.Id.ToString("x") == "9003");
+            if (dataTakenProperty1 != null)
+            {
+                var originalDateString = encoding.GetString(dataTakenProperty1.Value);
+                originalDateString = originalDateString.Remove(originalDateString.Length - 1);
+                var originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
 
-            originalDate = originalDate.AddMinutes(totalMinutes);
+                originalDate = originalDate.AddMinutes(totalMinutes);
 
 
-            DataTakenProperty1.Value = _Encoding.GetBytes(originalDate.ToString("yyyy:MM:dd HH:mm:ss") + '\0');
-            DataTakenProperty2.Value = _Encoding.GetBytes(originalDate.ToString("yyyy:MM:dd HH:mm:ss") + '\0');
-            theImage.SetPropertyItem(DataTakenProperty1);
-            theImage.SetPropertyItem(DataTakenProperty2);
-            var new_path = Path.GetDirectoryName(path) + "\\_" + Path.GetFileName(path);
-            theImage.Save(new_path);
+                dataTakenProperty1.Value = encoding.GetBytes(originalDate.ToString("yyyy:MM:dd HH:mm:ss") + '\0');
+                if (dataTakenProperty2 != null)
+                    dataTakenProperty2.Value = encoding.GetBytes(originalDate.ToString("yyyy:MM:dd HH:mm:ss") + '\0');
+            }
+            if (dataTakenProperty1 != null) theImage.SetPropertyItem(dataTakenProperty1);
+            if (dataTakenProperty2 != null) theImage.SetPropertyItem(dataTakenProperty2);
+            var newPath = Path.GetDirectoryName(path) + "\\_" +DateTime.Now.Ticks+ Path.GetFileName(path);
+            theImage.Save(newPath);
             theImage.Dispose();
         }
 
@@ -255,7 +252,7 @@ namespace MediaManager
         {
             tvDups.Nodes.Clear();
             backGroundWDupFiles.RunWorkerAsync();
-            frmProgBar.ShowDialog();
+            _frmProgBar.ShowDialog();
         }
 
         public string GetFileHash(string fullPath)
@@ -274,16 +271,15 @@ namespace MediaManager
 
         private void btnDeleteDups_Click(object sender, EventArgs e)
         {
-            if (CheckedNodes.Count > 0)
+            if (_checkedNodes.Count > 0)
             {
-                foreach (var chkItem in CheckedNodes)
+                foreach (var chkItem in _checkedNodes)
                 {
                     File.Delete(chkItem);
-                    //var tn = tvDups.Nodes.Cast<TreeNode>().Where(r => r.Text == chkItem).ToArray();
                     var tn = tvDups.FlattenTree().Where(r => r.Text == chkItem).ToArray();
                     tvDups.Nodes.Remove(tn.FirstOrDefault());
                 }
-                CheckedNodes.Clear();
+                _checkedNodes.Clear();
                
             }
         }
@@ -294,25 +290,25 @@ namespace MediaManager
             {
                 if (e.Node.Checked)
                 {
-                    CheckedNodes.Add(e.Node.Text);
+                    _checkedNodes.Add(e.Node.Text);
                 }
                 else
                 {
-                    CheckedNodes.Remove(e.Node.Text);
+                    _checkedNodes.Remove(e.Node.Text);
                 }
             }
         }
 
         private void myBGWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-            frmProgBar.SetProgressBarValue(e.ProgressPercentage);
+            _frmProgBar.SetProgressBarValue(e.ProgressPercentage);
         }
 
         private void myBGWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             btnStart.Enabled = true;
-            frmProgBar.SetProgressBarValue(0);
-            frmProgBar.Close();
+            _frmProgBar.SetProgressBarValue(0);
+            _frmProgBar.Close();
         }
 
         private void myBGWorker_DoWork(object sender, DoWorkEventArgs e)
@@ -345,7 +341,7 @@ namespace MediaManager
                 });
             }
 
-            dupFiles = lFileHashes.GroupBy(f => f.HashSha1)
+            _dupFiles = lFileHashes.GroupBy(f => f.HashSha1)
                 .Select(g => new DupFile {HashSha1 = g.Key, FilesInfos = g.Select(z => z.FileInfo).ToList()})
                 .Where(z => z.FilesInfos.Count > 1)
                 .ToList();
@@ -353,22 +349,78 @@ namespace MediaManager
 
         private void backGroundWDupFiles_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-            frmProgBar.SetProgressBarValue(e.ProgressPercentage);
+            _frmProgBar.SetProgressBarValue(e.ProgressPercentage);
         }
 
         private void backGroundWDupFiles_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            frmProgBar.SetProgressBarValue(0);
-            frmProgBar.Close();
-            for (var i = 0; i < dupFiles.Count; i++)
+            _frmProgBar.SetProgressBarValue(0);
+            _frmProgBar.Close();
+            for (var i = 0; i < _dupFiles.Count; i++)
             {
                 tvDups.Nodes.Add(i.ToString(), i.ToString());
-                foreach (var item in dupFiles[i].FilesInfos)
+                foreach (var item in _dupFiles[i].FilesInfos)
                 {
                     tvDups.Nodes[i.ToString()].Nodes.Add(item.DirectoryName + "\\" + item.Name);
                 }
             }
         }
+
+        private void btnSelectFile_Click(object sender, EventArgs e)
+        {
+            var dr=opFileDialog.ShowDialog();
+            if (dr == DialogResult.OK)
+            {
+                Image theImage = new Bitmap(opFileDialog.FileName);
+                var propItems = theImage.PropertyItems;
+                var _Encoding = Encoding.UTF8;
+                var dataTakenProperty1 = propItems.Where(a => a.Id.ToString("x") == "9004").FirstOrDefault();
+                if (dataTakenProperty1 != null)
+                {
+                    var originalDateString = _Encoding.GetString(dataTakenProperty1.Value);
+                    originalDateString = originalDateString.Remove(originalDateString.Length - 1);
+                    var originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
+                    var destDate = new DateTime((int) nudYear.Value, (int) nudMonth.Value, (int) nudDay.Value,
+                        (int) nudHours.Value, (int) nudMinutes.Value, originalDate.Second);
+                    Duration = destDate - originalDate;
+                }
+                lblTimeSpan.Text = string.Format("Days: {0} Hours:{1} Minutes:{2} Seconds:{3}", Duration.Days,
+                    Duration.Hours, Duration.Minutes, Duration.Seconds);
+            }
+        }
+
+        private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new AboutForm().ShowDialog();
+        }
+
+        public CultureInfo GlobalUICulture
+        {
+            get { return Thread.CurrentThread.CurrentUICulture; }
+            set
+            {
+                if (GlobalUICulture.Equals(value) == false)
+                {
+                    foreach (var form in Application.OpenForms.OfType<LocalizedForm>())
+                    {
+                        form.Culture = value;
+                    }
+                    Culture = value;
+                    Thread.CurrentThread.CurrentUICulture = value;
+                }
+            }
+        }
+
+        private void espaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            GlobalUICulture = new CultureInfo("es-ES");
+        }
+
+        private void englishToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            GlobalUICulture = new CultureInfo("en-US");
+        }
+
 
     }
 

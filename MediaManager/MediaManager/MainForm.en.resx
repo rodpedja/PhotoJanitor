@@ -182,4 +182,64 @@
   <data name="fileToolStripMenuItem.Text" xml:space="preserve">
     <value>Menu</value>
   </data>
+  <data name="btnDeleteDups.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="btnSelectFolderDest.Text" xml:space="preserve">
+    <value>Select Destination Folder...</value>
+  </data>
+  <data name="btnSelectFolderSrc.Text" xml:space="preserve">
+    <value>Select Source Folder...</value>
+  </data>
+  <data name="btnStart.Text" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="chkCopyFiles.Text" xml:space="preserve">
+    <value>Copy Files (a new copy of each file will be created)</value>
+  </data>
+  <data name="chkFoldersYearMonth.Text" xml:space="preserve">
+    <value>Put the files in folders by Year and Month</value>
+  </data>
+  <data name="chkIncludeSubdirectories.Text" xml:space="preserve">
+    <value>Include Subdirectories when searching in the source folder</value>
+  </data>
+  <data name="chkRename.Text" xml:space="preserve">
+    <value>Rename Files with date info</value>
+  </data>
+  <data name="rdbPictures.Text" xml:space="preserve">
+    <value>Pictures</value>
+  </data>
+  <data name="rdbVideos.Text" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="tabExifDateChange.Text" xml:space="preserve">
+    <value>Exif Date Taken Edition</value>
+  </data>
+  <data name="tabSortRenaming.Text" xml:space="preserve">
+    <value>Sort and Renaming</value>
+  </data>
+  <data name="btnAdjustTime.Text" xml:space="preserve">
+    <value>Adjust Date Time</value>
+  </data>
+  <data name="btnSelectFile.Text" xml:space="preserve">
+    <value>Select File...</value>
+  </data>
+  <data name="gbDesiredDate.Text" xml:space="preserve">
+    <value>Target Date</value>
+  </data>
+  <data name="lblDay.Text" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="lblHour.Text" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="lblMinute.Text" xml:space="preserve">
+    <value>Minute</value>
+  </data>
+  <data name="lblMonth.Text" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="lblYear.Text" xml:space="preserve">
+    <value>Year</value>
+  </data>
 </root>

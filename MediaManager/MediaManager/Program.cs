@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Configuration;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace MediaManager
@@ -13,7 +15,10 @@ namespace MediaManager
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
+            var mainFrm = new MainForm();
+            mainFrm.GlobalUICulture = new CultureInfo(ConfigurationManager.AppSettings["DefaultCultureInfo"]);
+            Application.Run(mainFrm);
+
         }
     }
 }
