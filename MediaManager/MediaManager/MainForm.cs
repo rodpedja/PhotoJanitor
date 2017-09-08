@@ -326,7 +326,7 @@ namespace MediaManager
         private void backGroundWDupFiles_DoWork(object sender, DoWorkEventArgs e)
         {
             var dInfo = new DirectoryInfo(txtSrcFolder.Text);
-            var files = dInfo.GetFiles("*.*", SearchOption.AllDirectories);
+            var files = dInfo.GetFiles(txtSearchPattern.Text, SearchOption.AllDirectories);
             var lFileHashes = new List<FileHash>();
             var j = 0;
             foreach (var f in files)

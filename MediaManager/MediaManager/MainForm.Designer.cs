@@ -59,6 +59,8 @@
             this.lblMonth = new System.Windows.Forms.Label();
             this.btnAdjustTime = new System.Windows.Forms.Button();
             this.tabDupFinder = new System.Windows.Forms.TabPage();
+            this.label1 = new System.Windows.Forms.Label();
+            this.txtSearchPattern = new System.Windows.Forms.TextBox();
             this.btnDeleteDups = new System.Windows.Forms.Button();
             this.tvDups = new System.Windows.Forms.TreeView();
             this.btnFindDuplicates = new System.Windows.Forms.Button();
@@ -462,6 +464,8 @@
             // 
             // tabDupFinder
             // 
+            this.tabDupFinder.Controls.Add(this.label1);
+            this.tabDupFinder.Controls.Add(this.txtSearchPattern);
             this.tabDupFinder.Controls.Add(this.btnDeleteDups);
             this.tabDupFinder.Controls.Add(this.tvDups);
             this.tabDupFinder.Controls.Add(this.btnFindDuplicates);
@@ -472,6 +476,24 @@
             this.tabDupFinder.TabIndex = 2;
             this.tabDupFinder.Text = "Duplicate Finder";
             this.tabDupFinder.UseVisualStyleBackColor = true;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(140, 30);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(78, 13);
+            this.label1.TabIndex = 20;
+            this.label1.Text = "Search Pattern";
+            // 
+            // txtSearchPattern
+            // 
+            this.txtSearchPattern.Location = new System.Drawing.Point(223, 27);
+            this.txtSearchPattern.Margin = new System.Windows.Forms.Padding(2);
+            this.txtSearchPattern.Name = "txtSearchPattern";
+            this.txtSearchPattern.Size = new System.Drawing.Size(336, 20);
+            this.txtSearchPattern.TabIndex = 9;
+            this.txtSearchPattern.Text = "*.*";
             // 
             // btnDeleteDups
             // 
@@ -617,6 +639,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.nudDay)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudMonth)).EndInit();
             this.tabDupFinder.ResumeLayout(false);
+            this.tabDupFinder.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.menuStrip2.ResumeLayout(false);
@@ -673,6 +696,8 @@
         private System.Windows.Forms.Button btnSelectFile;
         private System.Windows.Forms.OpenFileDialog opFileDialog;
         private System.Windows.Forms.Label lblTimeSpan;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.TextBox txtSearchPattern;
     }
 }
 
