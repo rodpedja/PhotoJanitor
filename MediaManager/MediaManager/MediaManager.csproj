@@ -58,6 +58,7 @@
       <DependentUpon>AboutForm.cs</DependentUpon>
     </Compile>
     <Compile Include="DupFile.cs" />
+    <Compile Include="Extensions.cs" />
     <Compile Include="FileHash.cs" />
     <Compile Include="LocalizedForm.cs">
       <SubType>Form</SubType>

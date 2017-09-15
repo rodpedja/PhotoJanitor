@@ -16,7 +16,7 @@ namespace MediaManager
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var mainFrm = new MainForm();
-            mainFrm.GlobalUICulture = new CultureInfo(ConfigurationManager.AppSettings["DefaultCultureInfo"]);
+            mainFrm.GlobalUiCulture = new CultureInfo(ConfigurationManager.AppSettings["DefaultCultureInfo"]);
             Application.Run(mainFrm);
 
         }

@@ -69,15 +69,7 @@ namespace MediaManager
                 Log.Info(fs.Name);
                 Log.ErrorFormat(ex.Message);
             }
-            DateTime dt;
-            if (md != null && md.DateTaken != null)
-            {
-                dt = DateTime.Parse(md.DateTaken);
-            }
-            else
-            {
-                dt = file.LastWriteTime;
-            }
+            var dt = md?.DateTaken != null ? DateTime.Parse(md.DateTaken) : file.LastWriteTime;
             return dt;
         }
 
@@ -138,7 +130,7 @@ namespace MediaManager
             var searchOption = chkIncludeSubdirectories.Checked
                 ? SearchOption.AllDirectories
                 : SearchOption.TopDirectoryOnly;
-            var files = d.GetFiles(string.Format("*.{0}", extension), searchOption);
+            var files = d.GetFiles($"*.{extension}", searchOption);
             return files;
         }
 
@@ -194,7 +186,7 @@ namespace MediaManager
                 var dResult =
                     MessageBox.Show(
                         // ReSharper disable once AssignNullToNotNullAttribute
-                        string.Format(Resources.ResourceManager.GetString("MesDialogExifDateModification", GlobalUICulture), Duration), Resources.ResourceManager.GetString("TitleExifDateConfirmation", GlobalUICulture), MessageBoxButtons.YesNo);
+                        string.Format(Resources.ResourceManager.GetString("MesDialogExifDateModification", GlobalUiCulture), Duration), Resources.ResourceManager.GetString("TitleExifDateConfirmation", GlobalUiCulture), MessageBoxButtons.YesNo);
                 if (dResult == DialogResult.Yes)
                 {
                     foreach (var file in files)
@@ -207,7 +199,7 @@ namespace MediaManager
             {
                 MessageBox.Show(
                     // ReSharper disable once AssignNullToNotNullAttribute
-                    string.Format(Resources.ResourceManager.GetString("MesDialogNoFiles", GlobalUICulture),
+                    string.Format(Resources.ResourceManager.GetString("MesDialogNoFiles", GlobalUiCulture),
                         txtSrcFolder.Text));
             }
         }
@@ -277,7 +269,13 @@ namespace MediaManager
                 {
                     File.Delete(chkItem);
                     var tn = tvDups.FlattenTree().Where(r => r.Text == chkItem).ToArray();
-                    tvDups.Nodes.Remove(tn.FirstOrDefault());
+                    TreeNode first = null;
+                    foreach (var node in tn)
+                    {
+                        first = node;
+                        break;
+                    }
+                    if (first != null) tvDups.Nodes.Remove(first);
                 }
                 _checkedNodes.Clear();
                
@@ -362,6 +360,7 @@ namespace MediaManager
                 foreach (var item in _dupFiles[i].FilesInfos)
                 {
                     tvDups.Nodes[i.ToString()].Nodes.Add(item.DirectoryName + "\\" + item.Name);
+                 
                 }
             }
         }
@@ -373,19 +372,19 @@ namespace MediaManager
             {
                 Image theImage = new Bitmap(opFileDialog.FileName);
                 var propItems = theImage.PropertyItems;
-                var _Encoding = Encoding.UTF8;
-                var dataTakenProperty1 = propItems.Where(a => a.Id.ToString("x") == "9004").FirstOrDefault();
+                var encoding = Encoding.UTF8;
+                var dataTakenProperty1 = propItems.FirstOrDefault(a => a.Id.ToString("x") == "9004");
                 if (dataTakenProperty1 != null)
                 {
-                    var originalDateString = _Encoding.GetString(dataTakenProperty1.Value);
+                    var originalDateString = encoding.GetString(dataTakenProperty1.Value);
                     originalDateString = originalDateString.Remove(originalDateString.Length - 1);
                     var originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
                     var destDate = new DateTime((int) nudYear.Value, (int) nudMonth.Value, (int) nudDay.Value,
                         (int) nudHours.Value, (int) nudMinutes.Value, originalDate.Second);
                     Duration = destDate - originalDate;
                 }
-                lblTimeSpan.Text = string.Format("Days: {0} Hours:{1} Minutes:{2} Seconds:{3}", Duration.Days,
-                    Duration.Hours, Duration.Minutes, Duration.Seconds);
+                lblTimeSpan.Text =
+                    $@"Days: {Duration.Days} Hours:{Duration.Hours} Minutes:{Duration.Minutes} Seconds:{Duration.Seconds}";
             }
         }
 
@@ -394,12 +393,12 @@ namespace MediaManager
             new AboutForm().ShowDialog();
         }
 
-        public CultureInfo GlobalUICulture
+        public CultureInfo GlobalUiCulture
         {
-            get { return Thread.CurrentThread.CurrentUICulture; }
+            get => Thread.CurrentThread.CurrentUICulture;
             set
             {
-                if (GlobalUICulture.Equals(value) == false)
+                if (GlobalUiCulture.Equals(value) == false)
                 {
                     foreach (var form in Application.OpenForms.OfType<LocalizedForm>())
                     {
@@ -413,29 +412,36 @@ namespace MediaManager
 
         private void espaToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            GlobalUICulture = new CultureInfo("es-ES");
+            GlobalUiCulture = new CultureInfo("es-ES");
         }
 
         private void englishToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            GlobalUICulture = new CultureInfo("en-US");
+            GlobalUiCulture = new CultureInfo("en-US");
         }
 
-
-    }
-
-    public static class Extensions
-    {
-        public static IEnumerable<TreeNode> FlattenTree(this TreeView tv)
+        private void btnSelectAll_Click(object sender, EventArgs e)
         {
-            return FlattenTree(tv.Nodes);
+            foreach (TreeNode tnc in tvDups.Nodes)
+            {
+                foreach (TreeNode tnh in tnc.Nodes)
+                {
+                    MarkAsCheckedNode(tnh.NextNode);
+                }
+            }
         }
 
-        public static IEnumerable<TreeNode> FlattenTree(this TreeNodeCollection coll)
+        private void MarkAsCheckedNode(TreeNode tn)
         {
-            return coll.Cast<TreeNode>()
-                        .Concat(coll.Cast<TreeNode>()
-                                    .SelectMany(x => FlattenTree(x.Nodes)));
+            if (tn != null)
+            {
+                if (tn.NextNode != null)
+                {
+                    MarkAsCheckedNode(tn.NextNode);
+                }
+                tn.Checked = true;
+            }
+          
         }
     }
 }

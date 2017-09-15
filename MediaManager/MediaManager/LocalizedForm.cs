@@ -1,20 +1,44 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace MediaManager
 {
     public partial class LocalizedForm : Form
     {
+        protected CultureInfo culture;
+        protected ComponentResourceManager resManager;
+
+        public LocalizedForm()
+        {
+            resManager = new ComponentResourceManager(GetType());
+            culture = CultureInfo.CurrentUICulture;
+        }
+
         /// <summary>
-        /// Occurs when current UI culture is changed
+        ///     Current culture of this form
+        /// </summary>
+        [Browsable(false)]
+        [Description("Current culture of this form")]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public CultureInfo Culture
+        {
+            get => culture;
+            set
+            {
+                if (culture != value)
+                {
+                    ApplyResources(this, value);
+
+                    culture = value;
+                    OnCultureChanged();
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Occurs when current UI culture is changed
         /// </summary>
         [Browsable(true)]
         [Description("Occurs when current UI culture is changed")]
@@ -22,51 +46,18 @@ namespace MediaManager
         [Category("Property Changed")]
         public event EventHandler CultureChanged;
 
-        protected CultureInfo culture;
-        protected ComponentResourceManager resManager;
-
-        /// <summary>
-        /// Current culture of this form
-        /// </summary>
-        [Browsable(false)]
-        [Description("Current culture of this form")]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public CultureInfo Culture
-        {
-            get { return this.culture; }
-            set
-            {
-                if (this.culture != value)
-                {
-                    this.ApplyResources(this, value);
-
-                    this.culture = value;
-                    this.OnCultureChanged();
-                }
-            }
-        }
-
-        public LocalizedForm()
-        {
-            this.resManager = new ComponentResourceManager(this.GetType());
-            this.culture = CultureInfo.CurrentUICulture;
-        }
-
         private void ApplyResources(Control parent, CultureInfo culture)
         {
-            this.resManager.ApplyResources(parent, parent.Name, culture);
+            resManager.ApplyResources(parent, parent.Name, culture);
 
             foreach (Control ctl in parent.Controls)
-            {
-                this.ApplyResources(ctl, culture);
-            }
+                ApplyResources(ctl, culture);
         }
 
         protected void OnCultureChanged()
         {
-            var temp = this.CultureChanged;
-            if (temp != null)
-                temp(this, EventArgs.Empty);
+            var temp = CultureChanged;
+            temp?.Invoke(this, EventArgs.Empty);
         }
     }
 }

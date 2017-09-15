@@ -75,6 +75,7 @@
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backGroundWDupFiles = new System.ComponentModel.BackgroundWorker();
             this.opFileDialog = new System.Windows.Forms.OpenFileDialog();
+            this.btnSelectAll = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabSortRenaming.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
@@ -173,6 +174,8 @@
             // 
             // tabControl1
             // 
+            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.tabControl1.Controls.Add(this.tabSortRenaming);
             this.tabControl1.Controls.Add(this.tabExifDateChange);
             this.tabControl1.Controls.Add(this.tabDupFinder);
@@ -464,6 +467,7 @@
             // 
             // tabDupFinder
             // 
+            this.tabDupFinder.Controls.Add(this.btnSelectAll);
             this.tabDupFinder.Controls.Add(this.label1);
             this.tabDupFinder.Controls.Add(this.txtSearchPattern);
             this.tabDupFinder.Controls.Add(this.btnDeleteDups);
@@ -488,6 +492,8 @@
             // 
             // txtSearchPattern
             // 
+            this.txtSearchPattern.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSearchPattern.Location = new System.Drawing.Point(223, 27);
             this.txtSearchPattern.Margin = new System.Windows.Forms.Padding(2);
             this.txtSearchPattern.Name = "txtSearchPattern";
@@ -509,6 +515,8 @@
             // 
             // tvDups
             // 
+            this.tvDups.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.tvDups.CheckBoxes = true;
             this.tvDups.Location = new System.Drawing.Point(13, 54);
             this.tvDups.Name = "tvDups";
@@ -614,6 +622,18 @@
             this.opFileDialog.FileName = "openFileDialog";
             this.opFileDialog.Filter = "Jpg files (*.jpg)|*.jpg";
             // 
+            // btnSelectAll
+            // 
+            this.btnSelectAll.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnSelectAll.Location = new System.Drawing.Point(179, 349);
+            this.btnSelectAll.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSelectAll.Name = "btnSelectAll";
+            this.btnSelectAll.Size = new System.Drawing.Size(162, 25);
+            this.btnSelectAll.TabIndex = 21;
+            this.btnSelectAll.Text = "Select All";
+            this.btnSelectAll.UseVisualStyleBackColor = true;
+            this.btnSelectAll.Click += new System.EventHandler(this.btnSelectAll_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -698,6 +718,7 @@
         private System.Windows.Forms.Label lblTimeSpan;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtSearchPattern;
+        private System.Windows.Forms.Button btnSelectAll;
     }
 }
 

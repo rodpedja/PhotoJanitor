@@ -33,7 +33,7 @@
             // 
             // btnDonate
             // 
-            this.btnDonate.Location = new System.Drawing.Point(129, 175);
+            this.btnDonate.Location = new System.Drawing.Point(197, 226);
             this.btnDonate.Name = "btnDonate";
             this.btnDonate.Size = new System.Drawing.Size(75, 23);
             this.btnDonate.TabIndex = 0;
