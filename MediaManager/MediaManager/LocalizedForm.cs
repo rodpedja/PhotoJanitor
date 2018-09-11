@@ -24,15 +24,15 @@ namespace MediaManager
         [EditorBrowsable(EditorBrowsableState.Never)]
         public CultureInfo Culture
         {
-            get => culture;
+            get { return this.culture; }
             set
             {
-                if (culture != value)
+                if (this.culture != value)
                 {
-                    ApplyResources(this, value);
+                    this.ApplyResources(this, value);
 
-                    culture = value;
-                    OnCultureChanged();
+                    this.culture = value;
+                    this.OnCultureChanged();
                 }
             }
         }

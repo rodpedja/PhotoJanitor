@@ -186,7 +186,7 @@ namespace MediaManager
                 var dResult =
                     MessageBox.Show(
                         // ReSharper disable once AssignNullToNotNullAttribute
-                        string.Format(Resources.ResourceManager.GetString("MesDialogExifDateModification", GlobalUiCulture), Duration), Resources.ResourceManager.GetString("TitleExifDateConfirmation", GlobalUiCulture), MessageBoxButtons.YesNo);
+                        string.Format(Resources.ResourceManager.GetString("MesDialogExifDateModification", GlobalUICulture), Duration), Resources.ResourceManager.GetString("TitleExifDateConfirmation", GlobalUICulture), MessageBoxButtons.YesNo);
                 if (dResult == DialogResult.Yes)
                 {
                     foreach (var file in files)
@@ -199,7 +199,7 @@ namespace MediaManager
             {
                 MessageBox.Show(
                     // ReSharper disable once AssignNullToNotNullAttribute
-                    string.Format(Resources.ResourceManager.GetString("MesDialogNoFiles", GlobalUiCulture),
+                    string.Format(Resources.ResourceManager.GetString("MesDialogNoFiles", GlobalUICulture),
                         txtSrcFolder.Text));
             }
         }
@@ -393,12 +393,12 @@ namespace MediaManager
             new AboutForm().ShowDialog();
         }
 
-        public CultureInfo GlobalUiCulture
+        public CultureInfo GlobalUICulture
         {
-            get => Thread.CurrentThread.CurrentUICulture;
+            get { return Thread.CurrentThread.CurrentUICulture; }
             set
             {
-                if (GlobalUiCulture.Equals(value) == false)
+                if (GlobalUICulture.Equals(value) == false)
                 {
                     foreach (var form in Application.OpenForms.OfType<LocalizedForm>())
                     {
@@ -412,12 +412,12 @@ namespace MediaManager
 
         private void espaToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            GlobalUiCulture = new CultureInfo("es-ES");
+            GlobalUICulture = new CultureInfo("es-ES");
         }
 
         private void englishToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            GlobalUiCulture = new CultureInfo("en-US");
+            GlobalUICulture = new CultureInfo("en-US");
         }
 
         private void btnSelectAll_Click(object sender, EventArgs e)
