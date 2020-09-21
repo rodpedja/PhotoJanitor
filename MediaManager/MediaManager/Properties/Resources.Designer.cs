@@ -19,7 +19,7 @@ namespace MediaManager.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -57,6 +57,19 @@ namespace MediaManager.Properties {
             }
             set {
                 resourceCulture = value;
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Media Manager is a free (really free, i.e. the source code is available) program made to manage your pictures and small videos.
+        ///
+        ///The tool was first released by Rodrigo Garcia in 2015, and since then has received small improvements.
+        ///
+        ///It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken. It also allows you to modify the date taken EXIF info and to detect duplicates.
+        /// </summary>
+        internal static string AboutMessage {
+            get {
+                return ResourceManager.GetString("AboutMessage", resourceCulture);
             }
         }
         

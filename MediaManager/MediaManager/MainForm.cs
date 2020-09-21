@@ -26,7 +26,7 @@ namespace MediaManager
         private readonly List<string> _checkedNodes = new List<string>();
         private List<DupFile> _dupFiles = new List<DupFile>();
         private readonly ProgressBarForm _frmProgBar = new ProgressBarForm();
-        public TimeSpan Duration { get; set; }
+
        public MainForm()
         {
             InitializeComponent();
@@ -179,21 +179,16 @@ namespace MediaManager
         private void btnAdjustTime_Click(object sender, EventArgs e)
         {
             var dInfo = new DirectoryInfo(txtSrcFolder.Text);
-            var files = dInfo.GetFiles("*.jpg", SearchOption.AllDirectories);
+            var files = dInfo.GetFiles("*.jpg", SearchOption.TopDirectoryOnly);
             if (files.Length > 0)
             {
-               
-                var dResult =
-                    MessageBox.Show(
-                        // ReSharper disable once AssignNullToNotNullAttribute
-                        string.Format(Resources.ResourceManager.GetString("MesDialogExifDateModification", GlobalUICulture), Duration), Resources.ResourceManager.GetString("TitleExifDateConfirmation", GlobalUICulture), MessageBoxButtons.YesNo);
-                if (dResult == DialogResult.Yes)
+                int count = 0;
+                foreach (var file in files)
                 {
-                    foreach (var file in files)
-                    {
-                        ChangeDateTaken(file.DirectoryName + "\\" + file.Name, Duration.TotalMinutes);
-                    }
+                    ChangeDateTaken(file.DirectoryName + "\\" + file.Name,count);
+                    count++;
                 }
+
             }
             else
             {
@@ -204,8 +199,10 @@ namespace MediaManager
             }
         }
 
-        public void ChangeDateTaken(string path, double totalMinutes)
+        public void ChangeDateTaken(string path, int counter)
         {
+
+            var targetDate = new DateTime((int)nudYear.Value, (int)nudMonth.Value, (int)nudDay.Value, (int)nudHours.Value, (int)nudMinutes.Value, 0);
             Image theImage = new Bitmap(path);
             var propItems = theImage.PropertyItems;
             var encoding = Encoding.UTF8;
@@ -216,7 +213,7 @@ namespace MediaManager
                 var originalDateString = encoding.GetString(dataTakenProperty1.Value);
                 originalDateString = originalDateString.Remove(originalDateString.Length - 1);
                 var originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
-
+                var totalMinutes = (targetDate - originalDate).TotalMinutes;
                 originalDate = originalDate.AddMinutes(totalMinutes);
 
 
@@ -226,7 +223,7 @@ namespace MediaManager
             }
             if (dataTakenProperty1 != null) theImage.SetPropertyItem(dataTakenProperty1);
             if (dataTakenProperty2 != null) theImage.SetPropertyItem(dataTakenProperty2);
-            var newPath = Path.GetDirectoryName(path) + "\\_" +DateTime.Now.Ticks+ Path.GetFileName(path);
+            var newPath = Path.GetDirectoryName(path) + "\\" + targetDate.ToString("yyyyMMddHHmm")+counter+ "_datechanged"+path.Substring(path.Length-4,4);
             theImage.Save(newPath);
             theImage.Dispose();
         }
@@ -365,29 +362,7 @@ namespace MediaManager
             }
         }
 
-        private void btnSelectFile_Click(object sender, EventArgs e)
-        {
-            var dr=opFileDialog.ShowDialog();
-            if (dr == DialogResult.OK)
-            {
-                Image theImage = new Bitmap(opFileDialog.FileName);
-                var propItems = theImage.PropertyItems;
-                var encoding = Encoding.UTF8;
-                var dataTakenProperty1 = propItems.FirstOrDefault(a => a.Id.ToString("x") == "9004");
-                if (dataTakenProperty1 != null)
-                {
-                    var originalDateString = encoding.GetString(dataTakenProperty1.Value);
-                    originalDateString = originalDateString.Remove(originalDateString.Length - 1);
-                    var originalDate = DateTime.ParseExact(originalDateString, "yyyy:MM:dd HH:mm:ss", null);
-                    var destDate = new DateTime((int) nudYear.Value, (int) nudMonth.Value, (int) nudDay.Value,
-                        (int) nudHours.Value, (int) nudMinutes.Value, originalDate.Second);
-                    Duration = destDate - originalDate;
-                }
-                lblTimeSpan.Text =
-                    $@"Days: {Duration.Days} Hours:{Duration.Hours} Minutes:{Duration.Minutes} Seconds:{Duration.Seconds}";
-            }
-        }
-
+       
         private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
         {
             new AboutForm().ShowDialog();

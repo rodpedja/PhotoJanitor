@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.btnSelectFolderSrc = new System.Windows.Forms.Button();
             this.txtSrcFolder = new System.Windows.Forms.TextBox();
             this.btnStart = new System.Windows.Forms.Button();
@@ -44,8 +45,6 @@
             this.rdbPictures = new System.Windows.Forms.RadioButton();
             this.chkIncludeSubdirectories = new System.Windows.Forms.CheckBox();
             this.tabExifDateChange = new System.Windows.Forms.TabPage();
-            this.lblTimeSpan = new System.Windows.Forms.Label();
-            this.btnSelectFile = new System.Windows.Forms.Button();
             this.gbDesiredDate = new System.Windows.Forms.GroupBox();
             this.nudYear = new System.Windows.Forms.NumericUpDown();
             this.lblMinute = new System.Windows.Forms.Label();
@@ -59,6 +58,7 @@
             this.lblMonth = new System.Windows.Forms.Label();
             this.btnAdjustTime = new System.Windows.Forms.Button();
             this.tabDupFinder = new System.Windows.Forms.TabPage();
+            this.btnSelectAll = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.txtSearchPattern = new System.Windows.Forms.TextBox();
             this.btnDeleteDups = new System.Windows.Forms.Button();
@@ -75,7 +75,6 @@
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backGroundWDupFiles = new System.ComponentModel.BackgroundWorker();
             this.opFileDialog = new System.Windows.Forms.OpenFileDialog();
-            this.btnSelectAll = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabSortRenaming.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
@@ -108,7 +107,7 @@
             this.txtSrcFolder.Name = "txtSrcFolder";
             this.txtSrcFolder.Size = new System.Drawing.Size(361, 20);
             this.txtSrcFolder.TabIndex = 1;
-            this.txtSrcFolder.Text = "C:\\Users\\rjs\\Desktop\\Focus2";
+            this.txtSrcFolder.Text = "c:\\temp";
             // 
             // btnStart
             // 
@@ -256,8 +255,6 @@
             // 
             // tabExifDateChange
             // 
-            this.tabExifDateChange.Controls.Add(this.lblTimeSpan);
-            this.tabExifDateChange.Controls.Add(this.btnSelectFile);
             this.tabExifDateChange.Controls.Add(this.gbDesiredDate);
             this.tabExifDateChange.Controls.Add(this.btnAdjustTime);
             this.tabExifDateChange.Location = new System.Drawing.Point(4, 22);
@@ -268,26 +265,6 @@
             this.tabExifDateChange.TabIndex = 1;
             this.tabExifDateChange.Text = "Exif Date Edition";
             this.tabExifDateChange.UseVisualStyleBackColor = true;
-            // 
-            // lblTimeSpan
-            // 
-            this.lblTimeSpan.AutoSize = true;
-            this.lblTimeSpan.Location = new System.Drawing.Point(131, 192);
-            this.lblTimeSpan.Name = "lblTimeSpan";
-            this.lblTimeSpan.Size = new System.Drawing.Size(55, 13);
-            this.lblTimeSpan.TabIndex = 18;
-            this.lblTimeSpan.Text = "TimeSpan";
-            // 
-            // btnSelectFile
-            // 
-            this.btnSelectFile.Location = new System.Drawing.Point(13, 180);
-            this.btnSelectFile.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSelectFile.Name = "btnSelectFile";
-            this.btnSelectFile.Size = new System.Drawing.Size(113, 25);
-            this.btnSelectFile.TabIndex = 17;
-            this.btnSelectFile.Text = "Select File...";
-            this.btnSelectFile.UseVisualStyleBackColor = true;
-            this.btnSelectFile.Click += new System.EventHandler(this.btnSelectFile_Click);
             // 
             // gbDesiredDate
             // 
@@ -326,7 +303,7 @@
             this.nudYear.Size = new System.Drawing.Size(80, 20);
             this.nudYear.TabIndex = 9;
             this.nudYear.Value = new decimal(new int[] {
-            2016,
+            2020,
             0,
             0,
             0});
@@ -456,10 +433,10 @@
             // 
             // btnAdjustTime
             // 
-            this.btnAdjustTime.Location = new System.Drawing.Point(13, 209);
+            this.btnAdjustTime.Location = new System.Drawing.Point(13, 180);
             this.btnAdjustTime.Margin = new System.Windows.Forms.Padding(2);
             this.btnAdjustTime.Name = "btnAdjustTime";
-            this.btnAdjustTime.Size = new System.Drawing.Size(113, 25);
+            this.btnAdjustTime.Size = new System.Drawing.Size(175, 25);
             this.btnAdjustTime.TabIndex = 4;
             this.btnAdjustTime.Text = "Adjust DateTime";
             this.btnAdjustTime.UseVisualStyleBackColor = true;
@@ -480,6 +457,18 @@
             this.tabDupFinder.TabIndex = 2;
             this.tabDupFinder.Text = "Duplicate Finder";
             this.tabDupFinder.UseVisualStyleBackColor = true;
+            // 
+            // btnSelectAll
+            // 
+            this.btnSelectAll.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnSelectAll.Location = new System.Drawing.Point(179, 349);
+            this.btnSelectAll.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSelectAll.Name = "btnSelectAll";
+            this.btnSelectAll.Size = new System.Drawing.Size(162, 25);
+            this.btnSelectAll.TabIndex = 21;
+            this.btnSelectAll.Text = "Select All";
+            this.btnSelectAll.UseVisualStyleBackColor = true;
+            this.btnSelectAll.Click += new System.EventHandler(this.btnSelectAll_Click);
             // 
             // label1
             // 
@@ -579,7 +568,7 @@
             this.englishToolStripMenuItem,
             this.espaToolStripMenuItem});
             this.languageToolStripMenuItem.Name = "languageToolStripMenuItem";
-            this.languageToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
+            this.languageToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.languageToolStripMenuItem.Text = "Language";
             // 
             // englishToolStripMenuItem
@@ -599,14 +588,14 @@
             // aboutToolStripMenuItem
             // 
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.aboutToolStripMenuItem.Text = "About";
             this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -622,18 +611,6 @@
             this.opFileDialog.FileName = "openFileDialog";
             this.opFileDialog.Filter = "Jpg files (*.jpg)|*.jpg";
             // 
-            // btnSelectAll
-            // 
-            this.btnSelectAll.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnSelectAll.Location = new System.Drawing.Point(179, 349);
-            this.btnSelectAll.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSelectAll.Name = "btnSelectAll";
-            this.btnSelectAll.Size = new System.Drawing.Size(162, 25);
-            this.btnSelectAll.TabIndex = 21;
-            this.btnSelectAll.Text = "Select All";
-            this.btnSelectAll.UseVisualStyleBackColor = true;
-            this.btnSelectAll.Click += new System.EventHandler(this.btnSelectAll_Click);
-            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -643,6 +620,7 @@
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.menuStrip2);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "MainForm";
             this.Text = "Media Manager";
@@ -650,7 +628,6 @@
             this.tabSortRenaming.ResumeLayout(false);
             this.tabSortRenaming.PerformLayout();
             this.tabExifDateChange.ResumeLayout(false);
-            this.tabExifDateChange.PerformLayout();
             this.gbDesiredDate.ResumeLayout(false);
             this.gbDesiredDate.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudYear)).EndInit();
@@ -713,9 +690,7 @@
         private System.Windows.Forms.TreeView tvDups;
         private System.Windows.Forms.Button btnDeleteDups;
         private System.ComponentModel.BackgroundWorker backGroundWDupFiles;
-        private System.Windows.Forms.Button btnSelectFile;
         private System.Windows.Forms.OpenFileDialog opFileDialog;
-        private System.Windows.Forms.Label lblTimeSpan;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtSearchPattern;
         private System.Windows.Forms.Button btnSelectAll;

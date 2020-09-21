@@ -117,4 +117,11 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="txtAbout.Text" xml:space="preserve">
+    <value>Media Manager is a free (really free, i.e. the source code is available) program made to manage your pictures and small videos.
+
+The tool was first released by Rodrigo Garcia in 2015, and since then has received small improvements.
+
+It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken. It also allows you to modify the date taken EXIF info and to detect duplicates</value>
+  </data>
 </root>
