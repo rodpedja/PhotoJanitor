@@ -240,8 +240,15 @@ namespace MediaManager
         private void btnFindDuplicates_Click(object sender, EventArgs e)
         {
             tvDups.Nodes.Clear();
-            backGroundWDupFiles.RunWorkerAsync();
-            _frmProgBar.ShowDialog();
+            if (Directory.Exists(txtSrcFolder.Text))
+            {
+                backGroundWDupFiles.RunWorkerAsync();
+                _frmProgBar.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show(Resources.ResourceManager.GetString("PathNotExist", GlobalUICulture));
+            }
         }
 
         public string GetFileHash(string fullPath)
@@ -321,12 +328,13 @@ namespace MediaManager
         private void backGroundWDupFiles_DoWork(object sender, DoWorkEventArgs e)
         {
             var dInfo = new DirectoryInfo(txtSrcFolder.Text);
+
             var files = dInfo.GetFiles(txtSearchPattern.Text, SearchOption.AllDirectories);
             var lFileHashes = new List<FileHash>();
             var j = 0;
             foreach (var f in files)
             {
-                var percentage = (j + 1)*100/files.Length;
+                var percentage = (j + 1) * 100 / files.Length;
                 j++;
                 backGroundWDupFiles.ReportProgress(percentage);
                 lFileHashes.Add(new FileHash
@@ -337,7 +345,7 @@ namespace MediaManager
             }
 
             _dupFiles = lFileHashes.GroupBy(f => f.HashSha1)
-                .Select(g => new DupFile {HashSha1 = g.Key, FilesInfos = g.Select(z => z.FileInfo).ToList()})
+                .Select(g => new DupFile { HashSha1 = g.Key, FilesInfos = g.Select(z => z.FileInfo).ToList() })
                 .Where(z => z.FilesInfos.Count > 1)
                 .ToList();
         }

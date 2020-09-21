@@ -130,6 +130,9 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="MesDialogNoFiles" xml:space="preserve">
     <value>No se encontraron ficheros con la extension .jpg en la carpeta {0}</value>
   </data>
+  <data name="PathNotExist" xml:space="preserve">
+    <value>La ruta especificada no existe</value>
+  </data>
   <data name="TitleExifDateConfirmation" xml:space="preserve">
     <value>Confirmacion Cambio de Fecha Exif</value>
   </data>

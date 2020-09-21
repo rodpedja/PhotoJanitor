@@ -92,6 +92,15 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The path does not exist.
+        /// </summary>
+        internal static string PathNotExist {
+            get {
+                return ResourceManager.GetString("PathNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exif Date Change Confirmation.
         /// </summary>
         internal static string TitleExifDateConfirmation {

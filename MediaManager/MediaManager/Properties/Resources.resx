@@ -130,6 +130,9 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="MesDialogNoFiles" xml:space="preserve">
     <value>No files with the extension jpg found on the folder {0}</value>
   </data>
+  <data name="PathNotExist" xml:space="preserve">
+    <value>The path does not exist</value>
+  </data>
   <data name="TitleExifDateConfirmation" xml:space="preserve">
     <value>Exif Date Change Confirmation</value>
   </data>
