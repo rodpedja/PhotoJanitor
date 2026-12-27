@@ -30,6 +30,9 @@
         {
             this.myProgressBar = new System.Windows.Forms.ProgressBar();
             this.lblProgress = new System.Windows.Forms.Label();
+            this.lblStatus = new System.Windows.Forms.Label();
+            this.lblFile = new System.Windows.Forms.Label();
+            this.btnCancel = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // myProgressBar
@@ -47,16 +50,49 @@
             this.lblProgress.Name = "lblProgress";
             this.lblProgress.Size = new System.Drawing.Size(0, 13);
             this.lblProgress.TabIndex = 10;
-            // 
+            //
+            // lblStatus
+            //
+            this.lblStatus.AutoEllipsis = true;
+            this.lblStatus.Location = new System.Drawing.Point(11, 75);
+            this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Size = new System.Drawing.Size(369, 15);
+            this.lblStatus.TabIndex = 11;
+            //
+            // lblFile
+            //
+            this.lblFile.AutoEllipsis = true;
+            this.lblFile.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lblFile.Location = new System.Drawing.Point(11, 93);
+            this.lblFile.Name = "lblFile";
+            this.lblFile.Size = new System.Drawing.Size(369, 15);
+            this.lblFile.TabIndex = 12;
+            //
+            // btnCancel
+            //
+            this.btnCancel.Location = new System.Drawing.Point(300, 116);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(80, 25);
+            this.btnCancel.TabIndex = 13;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            //
             // ProgressBarForm
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(393, 133);
+            this.ClientSize = new System.Drawing.Size(393, 152);
+            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.lblFile);
+            this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.lblProgress);
             this.Controls.Add(this.myProgressBar);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Name = "ProgressBarForm";
             this.Text = "% Completed";
             this.ResumeLayout(false);
@@ -68,5 +104,8 @@
 
         private System.Windows.Forms.ProgressBar myProgressBar;
         private System.Windows.Forms.Label lblProgress;
+        private System.Windows.Forms.Label lblStatus;
+        private System.Windows.Forms.Label lblFile;
+        private System.Windows.Forms.Button btnCancel;
     }
 }

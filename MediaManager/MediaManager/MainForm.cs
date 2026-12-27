@@ -63,6 +63,16 @@ namespace MediaManager
             txtDestFolder.Text = ConfigurationManager.AppSettings["DefaultDestFolder"];
             CultureChanged += (s, e) => UpdateScreenshotColumnHeaders();
             UpdateScreenshotColumnHeaders();
+            _frmProgBar.CancelRequested += (s, e) =>
+            {
+                foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWScreenshots })
+                {
+                    if (worker.IsBusy)
+                    {
+                        worker.CancelAsync();
+                    }
+                }
+            };
         }
 
         private string GetString(string name)
@@ -105,6 +115,33 @@ namespace MediaManager
             return path;
         }
 
+        private void ShowProgressDialog()
+        {
+            _frmProgBar.Start(Text, GetString("ProgressCompleted"), GetString("Cancel"), GetString("ProgressCancelling"));
+            _frmProgBar.ShowDialog(this);
+        }
+
+        /// <summary>
+        /// The worker sends a Tuple with the status text and the file being processed.
+        /// </summary>
+        private void ShowWorkerProgress(ProgressChangedEventArgs e)
+        {
+            var state = e.UserState as Tuple<string, string>;
+            _frmProgBar.SetProgressBarValue(e.ProgressPercentage, state?.Item1, state?.Item2);
+        }
+
+        private void ReportSearchingFiles(BackgroundWorker worker, string folder)
+        {
+            worker.ReportProgress(0, Tuple.Create(string.Format(GetString("ProgressSearchingFiles"), folder), string.Empty));
+        }
+
+        private static string GetRelativePath(string folder, string fullPath)
+        {
+            return fullPath.StartsWith(folder, StringComparison.OrdinalIgnoreCase)
+                ? fullPath.Substring(folder.Length).TrimStart('\\')
+                : fullPath;
+        }
+
         private void ShowError(Exception ex)
         {
             Log.Error(ex.Message, ex);
@@ -143,7 +180,7 @@ namespace MediaManager
 
             btnStart.Enabled = false;
             backGroundWorkerFileProcessing.RunWorkerAsync(options);
-            _frmProgBar.ShowDialog();
+            ShowProgressDialog();
         }
 
         private void btnSelectFolder_Click(object sender, EventArgs e)
@@ -216,12 +253,15 @@ namespace MediaManager
 
         private void ProcessFiles(SortOptions options, SortResult result)
         {
+            ReportSearchingFiles(backGroundWorkerFileProcessing, options.SourceFolder);
             var files = GetFiles(options.SourceFolder, options.Extensions, options.IncludeSubdirectories);
 
-            for (var i = 0; i < files.Count; i++)
+            for (var i = 0; i < files.Count && !backGroundWorkerFileProcessing.CancellationPending; i++)
             {
-                backGroundWorkerFileProcessing.ReportProgress((i + 1) * 100 / files.Count);
                 var file = files[i];
+                backGroundWorkerFileProcessing.ReportProgress((i + 1) * 100 / files.Count, Tuple.Create(
+                    string.Format(GetString("ProgressSorting"), i + 1, files.Count),
+                    GetRelativePath(options.SourceFolder, file.FullName)));
                 try
                 {
                     var dt = options.IsPictures ? GetDateTimeFromFile(file) : file.LastWriteTime;
@@ -261,14 +301,13 @@ namespace MediaManager
 
         private void myBGWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-            _frmProgBar.SetProgressBarValue(e.ProgressPercentage);
+            ShowWorkerProgress(e);
         }
 
         private void myBGWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             btnStart.Enabled = true;
-            _frmProgBar.SetProgressBarValue(0);
-            _frmProgBar.Close();
+            _frmProgBar.Finish();
 
             if (e.Error != null)
             {
@@ -388,7 +427,7 @@ namespace MediaManager
             if (Directory.Exists(txtSrcFolder.Text))
             {
                 backGroundWDupFiles.RunWorkerAsync(Tuple.Create(txtSrcFolder.Text, txtSearchPattern.Text));
-                _frmProgBar.ShowDialog();
+                ShowProgressDialog();
             }
             else
             {
@@ -457,6 +496,7 @@ namespace MediaManager
         private void backGroundWDupFiles_DoWork(object sender, DoWorkEventArgs e)
         {
             var args = (Tuple<string, string>) e.Argument;
+            ReportSearchingFiles(backGroundWDupFiles, args.Item1);
             var files = new DirectoryInfo(args.Item1).GetFiles(args.Item2, SearchOption.AllDirectories);
 
             // Only files with the same size can be identical, the rest do not need to be hashed
@@ -466,9 +506,11 @@ namespace MediaManager
                 .ToList();
 
             var lFileHashes = new List<FileHash>();
-            for (var j = 0; j < candidates.Count; j++)
+            for (var j = 0; j < candidates.Count && !backGroundWDupFiles.CancellationPending; j++)
             {
-                backGroundWDupFiles.ReportProgress((j + 1) * 100 / candidates.Count);
+                backGroundWDupFiles.ReportProgress((j + 1) * 100 / candidates.Count, Tuple.Create(
+                    string.Format(GetString("ProgressDuplicates"), j + 1, candidates.Count),
+                    GetRelativePath(args.Item1, candidates[j].FullName)));
                 try
                 {
                     lFileHashes.Add(new FileHash
@@ -491,13 +533,12 @@ namespace MediaManager
 
         private void backGroundWDupFiles_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-            _frmProgBar.SetProgressBarValue(e.ProgressPercentage);
+            ShowWorkerProgress(e);
         }
 
         private void backGroundWDupFiles_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            _frmProgBar.SetProgressBarValue(0);
-            _frmProgBar.Close();
+            _frmProgBar.Finish();
 
             if (e.Error != null)
             {
@@ -583,7 +624,7 @@ namespace MediaManager
                 Extensions = GetConfiguredExtensions("ImageExtensions"),
                 IncludeSubdirectories = chkScreenshotsSubdirs.Checked
             });
-            _frmProgBar.ShowDialog();
+            ShowProgressDialog();
         }
 
         private void backGroundWScreenshots_DoWork(object sender, DoWorkEventArgs e)
@@ -591,14 +632,17 @@ namespace MediaManager
             var search = (ScreenshotSearch) e.Argument;
             // Files already moved to the screenshots folder are skipped
             var screenshotsFolder = Path.GetFullPath(search.ScreenshotsFolder).TrimEnd('\\') + "\\";
+            ReportSearchingFiles(backGroundWScreenshots, search.SourceFolder);
             var files = GetFiles(search.SourceFolder, search.Extensions, search.IncludeSubdirectories)
                 .Where(f => !f.FullName.StartsWith(screenshotsFolder, StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
             var found = new List<KeyValuePair<FileInfo, ScreenshotReason>>();
-            for (var i = 0; i < files.Count; i++)
+            for (var i = 0; i < files.Count && !backGroundWScreenshots.CancellationPending; i++)
             {
-                backGroundWScreenshots.ReportProgress((i + 1) * 100 / files.Count);
+                backGroundWScreenshots.ReportProgress((i + 1) * 100 / files.Count, Tuple.Create(
+                    string.Format(GetString("ProgressScreenshots"), i + 1, files.Count, found.Count),
+                    GetRelativePath(search.SourceFolder, files[i].FullName)));
                 var reason = ScreenshotDetector.Detect(files[i], true);
                 if (reason != ScreenshotReason.None)
                 {
@@ -610,14 +654,13 @@ namespace MediaManager
 
         private void backGroundWScreenshots_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-            _frmProgBar.SetProgressBarValue(e.ProgressPercentage);
+            ShowWorkerProgress(e);
         }
 
         private void backGroundWScreenshots_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             btnFindScreenshots.Enabled = true;
-            _frmProgBar.SetProgressBarValue(0);
-            _frmProgBar.Close();
+            _frmProgBar.Finish();
 
             if (e.Error != null)
             {
@@ -635,8 +678,11 @@ namespace MediaManager
             lvScreenshots.BeginUpdate();
             foreach (var screenshot in found)
             {
-                var item = new ListViewItem(screenshot.Key.FullName)
+                // The path relative to the source folder keeps the file name visible; the full path is in Tag
+                var item = new ListViewItem(GetRelativePath(txtSrcFolder.Text, screenshot.Key.FullName))
                 {
+                    Tag = screenshot.Key.FullName,
+                    ToolTipText = screenshot.Key.FullName,
                     // Only the heuristic matches need a manual review, so they start unchecked
                     Checked = screenshot.Value != ScreenshotReason.ScreenFormat
                 };
@@ -669,7 +715,7 @@ namespace MediaManager
                 Directory.CreateDirectory(destination);
                 foreach (var item in selected)
                 {
-                    var source = item.Text;
+                    var source = (string) item.Tag;
                     try
                     {
                         var target = GetUniqueFilePath(Path.Combine(destination, Path.GetFileName(source)));

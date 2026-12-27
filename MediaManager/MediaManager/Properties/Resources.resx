@@ -184,4 +184,25 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
     <value>No camera info, screen format (review)</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ProgressCancelling" xml:space="preserve">
+    <value>Cancelling...</value>
+  </data>
+  <data name="ProgressSearchingFiles" xml:space="preserve">
+    <value>Searching for files in {0}...</value>
+  </data>
+  <data name="ProgressSorting" xml:space="preserve">
+    <value>Processing {0} of {1}</value>
+  </data>
+  <data name="ProgressDuplicates" xml:space="preserve">
+    <value>Comparing {0} of {1}</value>
+  </data>
+  <data name="ProgressScreenshots" xml:space="preserve">
+    <value>Checking {0} of {1} ({2} screenshots found)</value>
+  </data>
+  <data name="ProgressCompleted" xml:space="preserve">
+    <value>{0} % completed</value>
+  </data>
 </root>

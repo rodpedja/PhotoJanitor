@@ -191,6 +191,7 @@
             // backGroundWorkerFileProcessing
             // 
             this.backGroundWorkerFileProcessing.WorkerReportsProgress = true;
+            this.backGroundWorkerFileProcessing.WorkerSupportsCancellation = true;
             this.backGroundWorkerFileProcessing.DoWork += new System.ComponentModel.DoWorkEventHandler(this.myBGWorker_DoWork);
             this.backGroundWorkerFileProcessing.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.myBGWorker_ProgressChanged);
             this.backGroundWorkerFileProcessing.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.myBGWorker_RunWorkerCompleted);
@@ -628,6 +629,7 @@
             // backGroundWDupFiles
             // 
             this.backGroundWDupFiles.WorkerReportsProgress = true;
+            this.backGroundWDupFiles.WorkerSupportsCancellation = true;
             this.backGroundWDupFiles.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWDupFiles_DoWork);
             this.backGroundWDupFiles.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWDupFiles_ProgressChanged);
             this.backGroundWDupFiles.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWDupFiles_RunWorkerCompleted);
@@ -843,6 +845,7 @@
             this.colScreenshotReason});
             this.lvScreenshots.FullRowSelect = true;
             this.lvScreenshots.HideSelection = false;
+            this.lvScreenshots.ShowItemToolTips = true;
             this.lvScreenshots.Location = new System.Drawing.Point(13, 110);
             this.lvScreenshots.Name = "lvScreenshots";
             this.lvScreenshots.Size = new System.Drawing.Size(600, 234);
@@ -874,6 +877,7 @@
             // backGroundWScreenshots
             // 
             this.backGroundWScreenshots.WorkerReportsProgress = true;
+            this.backGroundWScreenshots.WorkerSupportsCancellation = true;
             this.backGroundWScreenshots.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWScreenshots_DoWork);
             this.backGroundWScreenshots.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWScreenshots_ProgressChanged);
             this.backGroundWScreenshots.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWScreenshots_RunWorkerCompleted);

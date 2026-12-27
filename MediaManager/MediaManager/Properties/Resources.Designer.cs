@@ -70,6 +70,15 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        internal static string Cancel {
+            get {
+                return ResourceManager.GetString("Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to File.
         /// </summary>
         internal static string ColumnFile {
@@ -174,6 +183,60 @@ namespace MediaManager.Properties {
         internal static string PathNotExist {
             get {
                 return ResourceManager.GetString("PathNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelling....
+        /// </summary>
+        internal static string ProgressCancelling {
+            get {
+                return ResourceManager.GetString("ProgressCancelling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} % completed.
+        /// </summary>
+        internal static string ProgressCompleted {
+            get {
+                return ResourceManager.GetString("ProgressCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comparing {0} of {1}.
+        /// </summary>
+        internal static string ProgressDuplicates {
+            get {
+                return ResourceManager.GetString("ProgressDuplicates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking {0} of {1} ({2} screenshots found).
+        /// </summary>
+        internal static string ProgressScreenshots {
+            get {
+                return ResourceManager.GetString("ProgressScreenshots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Searching for files in {0}....
+        /// </summary>
+        internal static string ProgressSearchingFiles {
+            get {
+                return ResourceManager.GetString("ProgressSearchingFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processing {0} of {1}.
+        /// </summary>
+        internal static string ProgressSorting {
+            get {
+                return ResourceManager.GetString("ProgressSorting", resourceCulture);
             }
         }
         

@@ -16,36 +16,10 @@ namespace MediaManager.Tests
             return value is ColumnHeader column ? column.Text : ((Control) value).Text;
         }
 
-        /// <summary>
-        /// Windows Forms controls must be created in an STA thread.
-        /// </summary>
-        private static void RunInSta(Action action)
-        {
-            Exception error = null;
-            var thread = new Thread(() =>
-            {
-                try
-                {
-                    action();
-                }
-                catch (Exception ex)
-                {
-                    error = ex;
-                }
-            });
-            thread.SetApartmentState(ApartmentState.STA);
-            thread.Start();
-            thread.Join();
-            if (error != null)
-            {
-                throw new AssertFailedException(error.Message, error);
-            }
-        }
-
         [TestMethod]
         public void Spanish_texts_are_applied_even_if_the_thread_culture_is_already_spanish()
         {
-            RunInSta(() =>
+            Sta.Run(() =>
             {
                 Thread.CurrentThread.CurrentUICulture = new CultureInfo("es-ES");
                 using (var form = new MainForm())
@@ -63,7 +37,7 @@ namespace MediaManager.Tests
         [TestMethod]
         public void Switching_to_english_updates_the_texts()
         {
-            RunInSta(() =>
+            Sta.Run(() =>
             {
                 using (var form = new MainForm())
                 {
@@ -87,7 +61,8 @@ namespace MediaManager.Tests
                 "PathNotExist", "DestFolderRequired", "OperationFailed", "SortCompleted", "InvalidDate",
                 "ExifCompleted", "MesDialogNoFiles", "MesDialogConfirmDelete", "DupAllCopiesSelected",
                 "DupNoneFound", "ScreenshotsNoneFound", "ScreenshotsConfirmMove", "ScreenshotsMoved",
-                "ColumnFile", "ColumnReason"
+                "ColumnFile", "ColumnReason", "Cancel", "ProgressCancelling", "ProgressSearchingFiles",
+                "ProgressSorting", "ProgressDuplicates", "ProgressScreenshots", "ProgressCompleted"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

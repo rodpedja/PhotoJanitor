@@ -184,4 +184,25 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
     <value>Sin datos de camara, formato de pantalla (revisar)</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ProgressCancelling" xml:space="preserve">
+    <value>Cancelando...</value>
+  </data>
+  <data name="ProgressSearchingFiles" xml:space="preserve">
+    <value>Buscando ficheros en {0}...</value>
+  </data>
+  <data name="ProgressSorting" xml:space="preserve">
+    <value>Procesando {0} de {1}</value>
+  </data>
+  <data name="ProgressDuplicates" xml:space="preserve">
+    <value>Comparando {0} de {1}</value>
+  </data>
+  <data name="ProgressScreenshots" xml:space="preserve">
+    <value>Comprobando {0} de {1} ({2} capturas encontradas)</value>
+  </data>
+  <data name="ProgressCompleted" xml:space="preserve">
+    <value>{0} % completado</value>
+  </data>
 </root>
