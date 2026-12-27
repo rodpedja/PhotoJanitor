@@ -93,7 +93,7 @@ namespace MediaManager
         /// <summary>
         /// Adds a numeric suffix (_01, _02...) when a file with the same name already exists.
         /// </summary>
-        private static string GetUniqueFilePath(string path)
+        internal static string GetUniqueFilePath(string path)
         {
             var folder = Path.GetDirectoryName(path);
             var name = Path.GetFileNameWithoutExtension(path);
@@ -162,7 +162,7 @@ namespace MediaManager
             }
         }
 
-        private static DateTime GetDateTimeFromFile(FileInfo file)
+        internal static DateTime GetDateTimeFromFile(FileInfo file)
         {
             try
             {
@@ -194,7 +194,7 @@ namespace MediaManager
         }
 
         /// <returns>false when the file is already in its destination</returns>
-        private static bool CopyOrMoveFile(FileInfo file, string destPath, string newName, bool copy)
+        internal static bool CopyOrMoveFile(FileInfo file, string destPath, string newName, bool copy)
         {
             var targetPath = Path.Combine(destPath, newName);
             if (string.Equals(Path.GetFullPath(targetPath), file.FullName, StringComparison.OrdinalIgnoreCase))

@@ -22,6 +22,8 @@ using System.Runtime.InteropServices;
 // Reads the log4net section of App.config
 [assembly: log4net.Config.XmlConfigurator(Watch = true)]
 
+[assembly: InternalsVisibleTo("MediaManager.Tests")]
+
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("c04af382-616d-4172-8ffd-f68191dde443")]
 

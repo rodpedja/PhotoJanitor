@@ -61,15 +61,83 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Media Manager is a free (really free, i.e. the source code is available) program made to manage your pictures and small videos.
-        ///
-        ///The tool was first released by Rodrigo Garcia in 2015, and since then has received small improvements.
-        ///
-        ///It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken. It also allows you to modify the date taken EXIF info and to detect duplicates.
+        ///   Looks up a localized string similar to Media Manager is a free (really free, i.e. the source code is available) program made to manage your pictures and small videos.  The tool was first released by Rodrigo Garcia in 2015, and since then has received small improvements.  It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken. It also allows you to modify the date taken EXIF info and to detect duplicates.
         /// </summary>
         internal static string AboutMessage {
             get {
                 return ResourceManager.GetString("AboutMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File.
+        /// </summary>
+        internal static string ColumnFile {
+            get {
+                return ResourceManager.GetString("ColumnFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reason.
+        /// </summary>
+        internal static string ColumnReason {
+            get {
+                return ResourceManager.GetString("ColumnReason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a destination folder.
+        /// </summary>
+        internal static string DestFolderRequired {
+            get {
+                return ResourceManager.GetString("DestFolderRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All the copies of a file are selected. Leave at least one copy unselected in each group..
+        /// </summary>
+        internal static string DupAllCopiesSelected {
+            get {
+                return ResourceManager.GetString("DupAllCopiesSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No duplicates found.
+        /// </summary>
+        internal static string DupNoneFound {
+            get {
+                return ResourceManager.GetString("DupNoneFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} pictures saved with the new date. {1} pictures were skipped (no EXIF date or error)..
+        /// </summary>
+        internal static string ExifCompleted {
+            get {
+                return ResourceManager.GetString("ExifCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected date does not exist.
+        /// </summary>
+        internal static string InvalidDate {
+            get {
+                return ResourceManager.GetString("InvalidDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} files will be sent to the Recycle Bin. Do you want to continue?.
+        /// </summary>
+        internal static string MesDialogConfirmDelete {
+            get {
+                return ResourceManager.GetString("MesDialogConfirmDelete", resourceCulture);
             }
         }
         
@@ -92,11 +160,83 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to An error occurred: {0}.
+        /// </summary>
+        internal static string OperationFailed {
+            get {
+                return ResourceManager.GetString("OperationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The path does not exist.
         /// </summary>
         internal static string PathNotExist {
             get {
                 return ResourceManager.GetString("PathNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File name.
+        /// </summary>
+        internal static string ScreenshotReasonFileName {
+            get {
+                return ResourceManager.GetString("ScreenshotReasonFileName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Screenshot metadata.
+        /// </summary>
+        internal static string ScreenshotReasonMetadata {
+            get {
+                return ResourceManager.GetString("ScreenshotReasonMetadata", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No camera info, screen format (review).
+        /// </summary>
+        internal static string ScreenshotReasonScreenFormat {
+            get {
+                return ResourceManager.GetString("ScreenshotReasonScreenFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} files will be moved to {1}. Do you want to continue?.
+        /// </summary>
+        internal static string ScreenshotsConfirmMove {
+            get {
+                return ResourceManager.GetString("ScreenshotsConfirmMove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} files moved to {1}. Errors: {2}..
+        /// </summary>
+        internal static string ScreenshotsMoved {
+            get {
+                return ResourceManager.GetString("ScreenshotsMoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No screenshots found in {0}.
+        /// </summary>
+        internal static string ScreenshotsNoneFound {
+            get {
+                return ResourceManager.GetString("ScreenshotsNoneFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} files processed ({1} screenshots separated). Errors: {2}. See the log for details..
+        /// </summary>
+        internal static string SortCompleted {
+            get {
+                return ResourceManager.GetString("SortCompleted", resourceCulture);
             }
         }
         

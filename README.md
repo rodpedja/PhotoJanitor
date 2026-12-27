@@ -40,6 +40,13 @@ dotnet build MediaManager.sln -c Release
 ```
 The solution can also be opened with Visual Studio 2022 or later.
 
+## Tests
+```
+cd MediaManager
+dotnet test MediaManager.sln
+```
+The tests in `MediaManager.Tests` cover the screenshot detection, the duplicate hash, the file naming and the translations. They also run in the Azure DevOps pipeline on every push to `master`.
+
 ## Configuration
 The settings are in `App.config` (`MediaManager.exe.config` once built):
 
