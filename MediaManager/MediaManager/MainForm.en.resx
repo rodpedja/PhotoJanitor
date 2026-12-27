@@ -242,4 +242,25 @@
   <data name="lblYear.Text" xml:space="preserve">
     <value>Year</value>
   </data>
+  <data name="chkSeparateScreenshots.Text" xml:space="preserve">
+    <value>Put the screenshots in a separate "Screenshots" folder</value>
+  </data>
+  <data name="tabScreenshots.Text" xml:space="preserve">
+    <value>Screenshots</value>
+  </data>
+  <data name="lblScreenshotsFolder.Text" xml:space="preserve">
+    <value>Move the screenshots to (empty = source folder\Screenshots)</value>
+  </data>
+  <data name="btnSelectScreenshotsFolder.Text" xml:space="preserve">
+    <value>Select Folder...</value>
+  </data>
+  <data name="chkScreenshotsSubdirs.Text" xml:space="preserve">
+    <value>Include Subdirectories when searching in the source folder</value>
+  </data>
+  <data name="btnFindScreenshots.Text" xml:space="preserve">
+    <value>Find Screenshots</value>
+  </data>
+  <data name="btnMoveScreenshots.Text" xml:space="preserve">
+    <value>Move Selected Files</value>
+  </data>
 </root>

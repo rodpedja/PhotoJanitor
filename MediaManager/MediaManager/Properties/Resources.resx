@@ -136,4 +136,52 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="TitleExifDateConfirmation" xml:space="preserve">
     <value>Exif Date Change Confirmation</value>
   </data>
+  <data name="DestFolderRequired" xml:space="preserve">
+    <value>Select a destination folder</value>
+  </data>
+  <data name="OperationFailed" xml:space="preserve">
+    <value>An error occurred: {0}</value>
+  </data>
+  <data name="SortCompleted" xml:space="preserve">
+    <value>{0} files processed ({1} screenshots separated). Errors: {2}. See the log for details.</value>
+  </data>
+  <data name="InvalidDate" xml:space="preserve">
+    <value>The selected date does not exist</value>
+  </data>
+  <data name="ExifCompleted" xml:space="preserve">
+    <value>{0} pictures saved with the new date. {1} pictures were skipped (no EXIF date or error).</value>
+  </data>
+  <data name="MesDialogConfirmDelete" xml:space="preserve">
+    <value>{0} files will be sent to the Recycle Bin. Do you want to continue?</value>
+  </data>
+  <data name="DupAllCopiesSelected" xml:space="preserve">
+    <value>All the copies of a file are selected. Leave at least one copy unselected in each group.</value>
+  </data>
+  <data name="DupNoneFound" xml:space="preserve">
+    <value>No duplicates found</value>
+  </data>
+  <data name="ScreenshotsNoneFound" xml:space="preserve">
+    <value>No screenshots found in {0}</value>
+  </data>
+  <data name="ScreenshotsConfirmMove" xml:space="preserve">
+    <value>{0} files will be moved to {1}. Do you want to continue?</value>
+  </data>
+  <data name="ScreenshotsMoved" xml:space="preserve">
+    <value>{0} files moved to {1}. Errors: {2}.</value>
+  </data>
+  <data name="ColumnFile" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="ColumnReason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="ScreenshotReasonFileName" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="ScreenshotReasonMetadata" xml:space="preserve">
+    <value>Screenshot metadata</value>
+  </data>
+  <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
+    <value>No camera info, screen format (review)</value>
+  </data>
 </root>

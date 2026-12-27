@@ -242,4 +242,25 @@
   <data name="lblYear.Text" xml:space="preserve">
     <value>Año</value>
   </data>
+  <data name="chkSeparateScreenshots.Text" xml:space="preserve">
+    <value>Mover las capturas de pantalla a una carpeta "Screenshots"</value>
+  </data>
+  <data name="tabScreenshots.Text" xml:space="preserve">
+    <value>Capturas de pantalla</value>
+  </data>
+  <data name="lblScreenshotsFolder.Text" xml:space="preserve">
+    <value>Mover las capturas a (vacio = carpeta origen\Screenshots)</value>
+  </data>
+  <data name="btnSelectScreenshotsFolder.Text" xml:space="preserve">
+    <value>Seleccionar carpeta...</value>
+  </data>
+  <data name="chkScreenshotsSubdirs.Text" xml:space="preserve">
+    <value>Incluir subcarpetas al buscar en la carpeta origen</value>
+  </data>
+  <data name="btnFindScreenshots.Text" xml:space="preserve">
+    <value>Buscar capturas</value>
+  </data>
+  <data name="btnMoveScreenshots.Text" xml:space="preserve">
+    <value>Mover seleccionados</value>
+  </data>
 </root>

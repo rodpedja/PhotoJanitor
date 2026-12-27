@@ -75,6 +75,28 @@
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backGroundWDupFiles = new System.ComponentModel.BackgroundWorker();
             this.opFileDialog = new System.Windows.Forms.OpenFileDialog();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.txtClientId = new System.Windows.Forms.TextBox();
+            this.txtTenantId = new System.Windows.Forms.TextBox();
+            this.btnFindInCloud = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtSecret = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
+            this.txtSourceFolder = new System.Windows.Forms.TextBox();
+            this.chkSeparateScreenshots = new System.Windows.Forms.CheckBox();
+            this.tabScreenshots = new System.Windows.Forms.TabPage();
+            this.lblScreenshotsFolder = new System.Windows.Forms.Label();
+            this.txtScreenshotsFolder = new System.Windows.Forms.TextBox();
+            this.btnSelectScreenshotsFolder = new System.Windows.Forms.Button();
+            this.chkScreenshotsSubdirs = new System.Windows.Forms.CheckBox();
+            this.btnFindScreenshots = new System.Windows.Forms.Button();
+            this.lvScreenshots = new System.Windows.Forms.ListView();
+            this.colScreenshotFile = new System.Windows.Forms.ColumnHeader();
+            this.colScreenshotReason = new System.Windows.Forms.ColumnHeader();
+            this.btnMoveScreenshots = new System.Windows.Forms.Button();
+            this.backGroundWScreenshots = new System.ComponentModel.BackgroundWorker();
             this.tabControl1.SuspendLayout();
             this.tabSortRenaming.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
@@ -87,6 +109,8 @@
             this.tabDupFinder.SuspendLayout();
             this.panel1.SuspendLayout();
             this.menuStrip2.SuspendLayout();
+            this.tabPage1.SuspendLayout();
+            this.tabScreenshots.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnSelectFolderSrc
@@ -111,7 +135,7 @@
             // 
             // btnStart
             // 
-            this.btnStart.Location = new System.Drawing.Point(13, 159);
+            this.btnStart.Location = new System.Drawing.Point(13, 180);
             this.btnStart.Margin = new System.Windows.Forms.Padding(2);
             this.btnStart.Name = "btnStart";
             this.btnStart.Size = new System.Drawing.Size(113, 25);
@@ -178,6 +202,8 @@
             this.tabControl1.Controls.Add(this.tabSortRenaming);
             this.tabControl1.Controls.Add(this.tabExifDateChange);
             this.tabControl1.Controls.Add(this.tabDupFinder);
+            this.tabControl1.Controls.Add(this.tabScreenshots);
+            this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Location = new System.Drawing.Point(8, 68);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl1.Name = "tabControl1";
@@ -187,6 +213,7 @@
             // 
             // tabSortRenaming
             // 
+            this.tabSortRenaming.Controls.Add(this.chkSeparateScreenshots);
             this.tabSortRenaming.Controls.Add(this.rdbVideos);
             this.tabSortRenaming.Controls.Add(this.chkFoldersYearMonth);
             this.tabSortRenaming.Controls.Add(this.rdbPictures);
@@ -511,7 +538,6 @@
             this.tvDups.Name = "tvDups";
             this.tvDups.Size = new System.Drawing.Size(546, 290);
             this.tvDups.TabIndex = 7;
-            this.tvDups.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.tvDups_AfterCheck);
             // 
             // btnFindDuplicates
             // 
@@ -568,7 +594,7 @@
             this.englishToolStripMenuItem,
             this.espaToolStripMenuItem});
             this.languageToolStripMenuItem.Name = "languageToolStripMenuItem";
-            this.languageToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.languageToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
             this.languageToolStripMenuItem.Text = "Language";
             // 
             // englishToolStripMenuItem
@@ -588,14 +614,14 @@
             // aboutToolStripMenuItem
             // 
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
             this.aboutToolStripMenuItem.Text = "About";
             this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -610,6 +636,247 @@
             // 
             this.opFileDialog.FileName = "openFileDialog";
             this.opFileDialog.Filter = "Jpg files (*.jpg)|*.jpg";
+            // 
+            // tabPage1
+            // 
+            this.tabPage1.Controls.Add(this.button1);
+            this.tabPage1.Controls.Add(this.txtSourceFolder);
+            this.tabPage1.Controls.Add(this.label4);
+            this.tabPage1.Controls.Add(this.txtSecret);
+            this.tabPage1.Controls.Add(this.label3);
+            this.tabPage1.Controls.Add(this.label2);
+            this.tabPage1.Controls.Add(this.btnFindInCloud);
+            this.tabPage1.Controls.Add(this.txtTenantId);
+            this.tabPage1.Controls.Add(this.txtClientId);
+            this.tabPage1.Location = new System.Drawing.Point(4, 22);
+            this.tabPage1.Name = "tabPage1";
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(627, 398);
+            this.tabPage1.TabIndex = 3;
+            this.tabPage1.Text = "tabPage1";
+            this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // txtClientId
+            // 
+            this.txtClientId.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtClientId.Location = new System.Drawing.Point(112, 29);
+            this.txtClientId.Margin = new System.Windows.Forms.Padding(2);
+            this.txtClientId.Name = "txtClientId";
+            this.txtClientId.Size = new System.Drawing.Size(336, 20);
+            this.txtClientId.TabIndex = 10;
+            // 
+            // txtTenantId
+            // 
+            this.txtTenantId.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtTenantId.Location = new System.Drawing.Point(112, 53);
+            this.txtTenantId.Margin = new System.Windows.Forms.Padding(2);
+            this.txtTenantId.Name = "txtTenantId";
+            this.txtTenantId.Size = new System.Drawing.Size(336, 20);
+            this.txtTenantId.TabIndex = 11;
+            // 
+            // btnFindInCloud
+            // 
+            this.btnFindInCloud.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnFindInCloud.Location = new System.Drawing.Point(347, 137);
+            this.btnFindInCloud.Margin = new System.Windows.Forms.Padding(2);
+            this.btnFindInCloud.Name = "btnFindInCloud";
+            this.btnFindInCloud.Size = new System.Drawing.Size(113, 25);
+            this.btnFindInCloud.TabIndex = 12;
+            this.btnFindInCloud.Text = "Find In Cloud";
+            this.btnFindInCloud.UseVisualStyleBackColor = true;
+            this.btnFindInCloud.Click += new System.EventHandler(this.btnFindInCloud_Click);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(18, 32);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(48, 13);
+            this.label2.TabIndex = 13;
+            this.label2.Text = "Client Id:";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(18, 56);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(56, 13);
+            this.label3.TabIndex = 14;
+            this.label3.Text = "Tenant Id:";
+            // 
+            // txtSecret
+            // 
+            this.txtSecret.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtSecret.Location = new System.Drawing.Point(112, 77);
+            this.txtSecret.Margin = new System.Windows.Forms.Padding(2);
+            this.txtSecret.Name = "txtSecret";
+            this.txtSecret.Size = new System.Drawing.Size(336, 20);
+            this.txtSecret.TabIndex = 15;
+            this.txtSecret.UseSystemPasswordChar = true;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(18, 84);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(41, 13);
+            this.label4.TabIndex = 16;
+            this.label4.Text = "Secret:";
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(21, 135);
+            this.button1.Margin = new System.Windows.Forms.Padding(2);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(247, 27);
+            this.button1.TabIndex = 17;
+            this.button1.Text = "Select Destination Folder...";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            // 
+            // txtSourceFolder
+            // 
+            this.txtSourceFolder.Location = new System.Drawing.Point(21, 111);
+            this.txtSourceFolder.Margin = new System.Windows.Forms.Padding(2);
+            this.txtSourceFolder.Name = "txtSourceFolder";
+            this.txtSourceFolder.Size = new System.Drawing.Size(427, 20);
+            this.txtSourceFolder.TabIndex = 18;
+            this.txtSourceFolder.Text = "C:\\temp";
+            // 
+            // chkSeparateScreenshots
+            // 
+            this.chkSeparateScreenshots.AutoSize = true;
+            this.chkSeparateScreenshots.Location = new System.Drawing.Point(13, 151);
+            this.chkSeparateScreenshots.Margin = new System.Windows.Forms.Padding(2);
+            this.chkSeparateScreenshots.Name = "chkSeparateScreenshots";
+            this.chkSeparateScreenshots.Size = new System.Drawing.Size(296, 17);
+            this.chkSeparateScreenshots.TabIndex = 12;
+            this.chkSeparateScreenshots.Text = "Put the screenshots in a separate \"Screenshots\" folder";
+            this.chkSeparateScreenshots.UseVisualStyleBackColor = true;
+            // 
+            // tabScreenshots
+            // 
+            this.tabScreenshots.Controls.Add(this.btnMoveScreenshots);
+            this.tabScreenshots.Controls.Add(this.lvScreenshots);
+            this.tabScreenshots.Controls.Add(this.btnFindScreenshots);
+            this.tabScreenshots.Controls.Add(this.chkScreenshotsSubdirs);
+            this.tabScreenshots.Controls.Add(this.btnSelectScreenshotsFolder);
+            this.tabScreenshots.Controls.Add(this.txtScreenshotsFolder);
+            this.tabScreenshots.Controls.Add(this.lblScreenshotsFolder);
+            this.tabScreenshots.Location = new System.Drawing.Point(4, 22);
+            this.tabScreenshots.Name = "tabScreenshots";
+            this.tabScreenshots.Padding = new System.Windows.Forms.Padding(3);
+            this.tabScreenshots.Size = new System.Drawing.Size(627, 398);
+            this.tabScreenshots.TabIndex = 4;
+            this.tabScreenshots.Text = "Screenshots";
+            this.tabScreenshots.UseVisualStyleBackColor = true;
+            // 
+            // lblScreenshotsFolder
+            // 
+            this.lblScreenshotsFolder.AutoSize = true;
+            this.lblScreenshotsFolder.Location = new System.Drawing.Point(10, 10);
+            this.lblScreenshotsFolder.Name = "lblScreenshotsFolder";
+            this.lblScreenshotsFolder.Size = new System.Drawing.Size(300, 13);
+            this.lblScreenshotsFolder.TabIndex = 0;
+            this.lblScreenshotsFolder.Text = "Move the screenshots to (empty = source folder\\Screenshots)";
+            // 
+            // txtScreenshotsFolder
+            // 
+            this.txtScreenshotsFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtScreenshotsFolder.Location = new System.Drawing.Point(13, 28);
+            this.txtScreenshotsFolder.Margin = new System.Windows.Forms.Padding(2);
+            this.txtScreenshotsFolder.Name = "txtScreenshotsFolder";
+            this.txtScreenshotsFolder.Size = new System.Drawing.Size(361, 20);
+            this.txtScreenshotsFolder.TabIndex = 1;
+            // 
+            // btnSelectScreenshotsFolder
+            // 
+            this.btnSelectScreenshotsFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSelectScreenshotsFolder.Location = new System.Drawing.Point(378, 24);
+            this.btnSelectScreenshotsFolder.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSelectScreenshotsFolder.Name = "btnSelectScreenshotsFolder";
+            this.btnSelectScreenshotsFolder.Size = new System.Drawing.Size(181, 27);
+            this.btnSelectScreenshotsFolder.TabIndex = 2;
+            this.btnSelectScreenshotsFolder.Text = "Select Folder...";
+            this.btnSelectScreenshotsFolder.UseVisualStyleBackColor = true;
+            this.btnSelectScreenshotsFolder.Click += new System.EventHandler(this.btnSelectScreenshotsFolder_Click);
+            // 
+            // chkScreenshotsSubdirs
+            // 
+            this.chkScreenshotsSubdirs.AutoSize = true;
+            this.chkScreenshotsSubdirs.Checked = true;
+            this.chkScreenshotsSubdirs.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkScreenshotsSubdirs.Location = new System.Drawing.Point(13, 56);
+            this.chkScreenshotsSubdirs.Margin = new System.Windows.Forms.Padding(2);
+            this.chkScreenshotsSubdirs.Name = "chkScreenshotsSubdirs";
+            this.chkScreenshotsSubdirs.Size = new System.Drawing.Size(302, 17);
+            this.chkScreenshotsSubdirs.TabIndex = 3;
+            this.chkScreenshotsSubdirs.Text = "Include Subdirectories when searching in the source folder";
+            this.chkScreenshotsSubdirs.UseVisualStyleBackColor = true;
+            // 
+            // btnFindScreenshots
+            // 
+            this.btnFindScreenshots.Location = new System.Drawing.Point(13, 80);
+            this.btnFindScreenshots.Margin = new System.Windows.Forms.Padding(2);
+            this.btnFindScreenshots.Name = "btnFindScreenshots";
+            this.btnFindScreenshots.Size = new System.Drawing.Size(162, 25);
+            this.btnFindScreenshots.TabIndex = 4;
+            this.btnFindScreenshots.Text = "Find Screenshots";
+            this.btnFindScreenshots.UseVisualStyleBackColor = true;
+            this.btnFindScreenshots.Click += new System.EventHandler(this.btnFindScreenshots_Click);
+            // 
+            // lvScreenshots
+            // 
+            this.lvScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lvScreenshots.CheckBoxes = true;
+            this.lvScreenshots.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.colScreenshotFile,
+            this.colScreenshotReason});
+            this.lvScreenshots.FullRowSelect = true;
+            this.lvScreenshots.HideSelection = false;
+            this.lvScreenshots.Location = new System.Drawing.Point(13, 110);
+            this.lvScreenshots.Name = "lvScreenshots";
+            this.lvScreenshots.Size = new System.Drawing.Size(600, 234);
+            this.lvScreenshots.TabIndex = 5;
+            this.lvScreenshots.UseCompatibleStateImageBehavior = false;
+            this.lvScreenshots.View = System.Windows.Forms.View.Details;
+            // 
+            // colScreenshotFile
+            // 
+            this.colScreenshotFile.Text = "File";
+            this.colScreenshotFile.Width = 390;
+            // 
+            // colScreenshotReason
+            // 
+            this.colScreenshotReason.Text = "Reason";
+            this.colScreenshotReason.Width = 185;
+            // 
+            // btnMoveScreenshots
+            // 
+            this.btnMoveScreenshots.Location = new System.Drawing.Point(13, 349);
+            this.btnMoveScreenshots.Margin = new System.Windows.Forms.Padding(2);
+            this.btnMoveScreenshots.Name = "btnMoveScreenshots";
+            this.btnMoveScreenshots.Size = new System.Drawing.Size(162, 25);
+            this.btnMoveScreenshots.TabIndex = 6;
+            this.btnMoveScreenshots.Text = "Move Selected Files";
+            this.btnMoveScreenshots.UseVisualStyleBackColor = true;
+            this.btnMoveScreenshots.Click += new System.EventHandler(this.btnMoveScreenshots_Click);
+            // 
+            // backGroundWScreenshots
+            // 
+            this.backGroundWScreenshots.WorkerReportsProgress = true;
+            this.backGroundWScreenshots.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWScreenshots_DoWork);
+            this.backGroundWScreenshots.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWScreenshots_ProgressChanged);
+            this.backGroundWScreenshots.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWScreenshots_RunWorkerCompleted);
             // 
             // MainForm
             // 
@@ -641,6 +908,10 @@
             this.panel1.PerformLayout();
             this.menuStrip2.ResumeLayout(false);
             this.menuStrip2.PerformLayout();
+            this.tabPage1.ResumeLayout(false);
+            this.tabPage1.PerformLayout();
+            this.tabScreenshots.ResumeLayout(false);
+            this.tabScreenshots.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -694,6 +965,28 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtSearchPattern;
         private System.Windows.Forms.Button btnSelectAll;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button btnFindInCloud;
+        private System.Windows.Forms.TextBox txtTenantId;
+        private System.Windows.Forms.TextBox txtClientId;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox txtSecret;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox txtSourceFolder;
+        private System.Windows.Forms.CheckBox chkSeparateScreenshots;
+        private System.Windows.Forms.TabPage tabScreenshots;
+        private System.Windows.Forms.Label lblScreenshotsFolder;
+        private System.Windows.Forms.TextBox txtScreenshotsFolder;
+        private System.Windows.Forms.Button btnSelectScreenshotsFolder;
+        private System.Windows.Forms.CheckBox chkScreenshotsSubdirs;
+        private System.Windows.Forms.Button btnFindScreenshots;
+        private System.Windows.Forms.ListView lvScreenshots;
+        private System.Windows.Forms.ColumnHeader colScreenshotFile;
+        private System.Windows.Forms.ColumnHeader colScreenshotReason;
+        private System.Windows.Forms.Button btnMoveScreenshots;
+        private System.ComponentModel.BackgroundWorker backGroundWScreenshots;
     }
 }
 

@@ -136,4 +136,52 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="TitleExifDateConfirmation" xml:space="preserve">
     <value>Confirmacion Cambio de Fecha Exif</value>
   </data>
+  <data name="DestFolderRequired" xml:space="preserve">
+    <value>Selecciona una carpeta de destino</value>
+  </data>
+  <data name="OperationFailed" xml:space="preserve">
+    <value>Se produjo un error: {0}</value>
+  </data>
+  <data name="SortCompleted" xml:space="preserve">
+    <value>{0} ficheros procesados ({1} capturas de pantalla separadas). Errores: {2}. Consulta el log para mas detalles.</value>
+  </data>
+  <data name="InvalidDate" xml:space="preserve">
+    <value>La fecha seleccionada no existe</value>
+  </data>
+  <data name="ExifCompleted" xml:space="preserve">
+    <value>{0} fotos guardadas con la nueva fecha. {1} fotos omitidas (sin fecha EXIF o con error).</value>
+  </data>
+  <data name="MesDialogConfirmDelete" xml:space="preserve">
+    <value>Se enviaran {0} ficheros a la Papelera de reciclaje. Desea continuar?</value>
+  </data>
+  <data name="DupAllCopiesSelected" xml:space="preserve">
+    <value>Estan seleccionadas todas las copias de un fichero. Deja al menos una copia sin seleccionar en cada grupo.</value>
+  </data>
+  <data name="DupNoneFound" xml:space="preserve">
+    <value>No se encontraron duplicados</value>
+  </data>
+  <data name="ScreenshotsNoneFound" xml:space="preserve">
+    <value>No se encontraron capturas de pantalla en {0}</value>
+  </data>
+  <data name="ScreenshotsConfirmMove" xml:space="preserve">
+    <value>Se moveran {0} ficheros a {1}. Desea continuar?</value>
+  </data>
+  <data name="ScreenshotsMoved" xml:space="preserve">
+    <value>{0} ficheros movidos a {1}. Errores: {2}.</value>
+  </data>
+  <data name="ColumnFile" xml:space="preserve">
+    <value>Fichero</value>
+  </data>
+  <data name="ColumnReason" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="ScreenshotReasonFileName" xml:space="preserve">
+    <value>Nombre del fichero</value>
+  </data>
+  <data name="ScreenshotReasonMetadata" xml:space="preserve">
+    <value>Metadatos de captura</value>
+  </data>
+  <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
+    <value>Sin datos de camara, formato de pantalla (revisar)</value>
+  </data>
 </root>
