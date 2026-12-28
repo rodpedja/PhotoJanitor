@@ -238,4 +238,34 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="ColumnLocation" xml:space="preserve">
     <value>Location</value>
   </data>
+  <data name="ProgressMovingScreenshots" xml:space="preserve">
+    <value>Moving {0} of {1}</value>
+  </data>
+  <data name="MenuCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="MenuCopyPath" xml:space="preserve">
+    <value>Copy path</value>
+  </data>
+  <data name="MenuOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="MenuOpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="MenuCopyCoordinates" xml:space="preserve">
+    <value>Copy coordinates</value>
+  </data>
+  <data name="MenuUseLocation" xml:space="preserve">
+    <value>Use this location</value>
+  </data>
+  <data name="MenuShowMap" xml:space="preserve">
+    <value>Show on map</value>
+  </data>
+  <data name="CheckAll" xml:space="preserve">
+    <value>Check all</value>
+  </data>
+  <data name="UncheckAll" xml:space="preserve">
+    <value>Uncheck all</value>
+  </data>
 </root>

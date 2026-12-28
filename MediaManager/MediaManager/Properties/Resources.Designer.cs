@@ -79,6 +79,15 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Check all.
+        /// </summary>
+        internal static string CheckAll {
+            get {
+                return ResourceManager.GetString("CheckAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Date taken.
         /// </summary>
         internal static string ColumnDateTaken {
@@ -223,6 +232,69 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        internal static string MenuCopy {
+            get {
+                return ResourceManager.GetString("MenuCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy coordinates.
+        /// </summary>
+        internal static string MenuCopyCoordinates {
+            get {
+                return ResourceManager.GetString("MenuCopyCoordinates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy path.
+        /// </summary>
+        internal static string MenuCopyPath {
+            get {
+                return ResourceManager.GetString("MenuCopyPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open.
+        /// </summary>
+        internal static string MenuOpen {
+            get {
+                return ResourceManager.GetString("MenuOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open folder.
+        /// </summary>
+        internal static string MenuOpenFolder {
+            get {
+                return ResourceManager.GetString("MenuOpenFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show on map.
+        /// </summary>
+        internal static string MenuShowMap {
+            get {
+                return ResourceManager.GetString("MenuShowMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use this location.
+        /// </summary>
+        internal static string MenuUseLocation {
+            get {
+                return ResourceManager.GetString("MenuUseLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} files will be sent to the Recycle Bin. Do you want to continue?.
         /// </summary>
         internal static string MesDialogConfirmDelete {
@@ -291,6 +363,15 @@ namespace MediaManager.Properties {
         internal static string ProgressDuplicates {
             get {
                 return ResourceManager.GetString("ProgressDuplicates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moving {0} of {1}.
+        /// </summary>
+        internal static string ProgressMovingScreenshots {
+            get {
+                return ResourceManager.GetString("ProgressMovingScreenshots", resourceCulture);
             }
         }
         
@@ -408,6 +489,15 @@ namespace MediaManager.Properties {
         internal static string TitleExifDateConfirmation {
             get {
                 return ResourceManager.GetString("TitleExifDateConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uncheck all.
+        /// </summary>
+        internal static string UncheckAll {
+            get {
+                return ResourceManager.GetString("UncheckAll", resourceCulture);
             }
         }
     }

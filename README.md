@@ -28,6 +28,14 @@ Finds the screenshots in the source folder and moves the selected ones to a sepa
 - Its metadata marks it as a screenshot (iPhone and Mac screenshots).
 - It has no camera information and is a PNG or has the exact size of a phone or monitor screen. These matches are shown unchecked so they can be reviewed before moving them.
 
+Double click a file to open it.
+
+### Lists
+In the Screenshots and Exif lists:
+- **Check All / Uncheck All** buttons.
+- **Right click** to copy the selected rows (full path and the other columns, ready to paste in Excel), copy only the paths, open the file or its folder, and check or uncheck all. In the Exif list it can also copy the coordinates of a picture, use them for other pictures or show them on the map.
+- **Ctrl+C** copies the selected rows and **Ctrl+A** selects all of them.
+
 ### Languages
 The interface is available in English and Spanish (`Menu > Language`).
 

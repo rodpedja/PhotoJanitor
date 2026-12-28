@@ -64,9 +64,11 @@ namespace MediaManager
             txtDestFolder.Text = ConfigurationManager.AppSettings["DefaultDestFolder"];
             CultureChanged += (s, e) => UpdateColumnHeaders();
             UpdateColumnHeaders();
+            AddListCommands(lvScreenshots);
+            AddExifLocationCommands(AddListCommands(lvExif));
             _frmProgBar.CancelRequested += (s, e) =>
             {
-                foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWScreenshots, backGroundWExifLoad, backGroundWExifApply })
+                foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWScreenshots, backGroundWMoveScreenshots, backGroundWExifLoad, backGroundWExifApply })
                 {
                     if (worker.IsBusy)
                     {
@@ -333,6 +335,8 @@ namespace MediaManager
 
         private const string ExifDateFormat = "yyyy-MM-dd HH:mm:ss";
 
+        private bool _exifReferenceUpdatePending;
+
         /// <summary>
         /// Change applied by backGroundWExifApply: a date offset or a location.
         /// </summary>
@@ -512,7 +516,27 @@ namespace MediaManager
 
         private void lvExif_SelectedIndexChanged(object sender, EventArgs e)
         {
-            UpdateExifReference();
+            // Raised once per row when many rows are selected at once (Ctrl+A), so the update is done only once
+            if (_exifReferenceUpdatePending)
+            {
+                return;
+            }
+            _exifReferenceUpdatePending = true;
+            BeginInvoke(new Action(() =>
+            {
+                _exifReferenceUpdatePending = false;
+                UpdateExifReference();
+            }));
+        }
+
+        private void btnExifCheckAll_Click(object sender, EventArgs e)
+        {
+            SetAllChecked(lvExif, true);
+        }
+
+        private void btnExifUncheckAll_Click(object sender, EventArgs e)
+        {
+            SetAllChecked(lvExif, false);
         }
 
         private void lvExif_ItemChecked(object sender, ItemCheckedEventArgs e)
@@ -950,7 +974,7 @@ namespace MediaManager
 
         private void btnMoveScreenshots_Click(object sender, EventArgs e)
         {
-            var selected = lvScreenshots.CheckedItems.Cast<ListViewItem>().ToList();
+            var selected = lvScreenshots.CheckedItems.Cast<ListViewItem>().Select(i => (string) i.Tag).ToList();
             if (selected.Count == 0 || string.IsNullOrWhiteSpace(txtScreenshotsFolder.Text))
             {
                 return;
@@ -963,39 +987,250 @@ namespace MediaManager
                 return;
             }
 
-            var moved = 0;
+            backGroundWMoveScreenshots.RunWorkerAsync(Tuple.Create(destination, selected));
+            ShowProgressDialog();
+        }
+
+        private void backGroundWMoveScreenshots_DoWork(object sender, DoWorkEventArgs e)
+        {
+            var args = (Tuple<string, List<string>>) e.Argument;
+            var destination = args.Item1;
+            var files = args.Item2;
+            Directory.CreateDirectory(destination);
+
+            var moved = new List<string>();
             var errors = 0;
-            Cursor = Cursors.WaitCursor;
+            for (var i = 0; i < files.Count && !backGroundWMoveScreenshots.CancellationPending; i++)
+            {
+                var source = files[i];
+                backGroundWMoveScreenshots.ReportProgress((i + 1) * 100 / files.Count, Tuple.Create(
+                    string.Format(GetString("ProgressMovingScreenshots"), i + 1, files.Count),
+                    Path.GetFileName(source)));
+                try
+                {
+                    var target = GetUniqueFilePath(Path.Combine(destination, Path.GetFileName(source)));
+                    File.Move(source, target);
+                    Log.Info($"Screenshot moved: {source} -> {target}");
+                    moved.Add(source);
+                }
+                catch (Exception ex)
+                {
+                    errors++;
+                    Log.Error($"Could not move {source}", ex);
+                }
+            }
+            e.Result = Tuple.Create(destination, moved, errors);
+        }
+
+        private void backGroundWMoveScreenshots_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            ShowWorkerProgress(e);
+        }
+
+        private void backGroundWMoveScreenshots_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            _frmProgBar.Finish();
+
+            if (e.Error != null)
+            {
+                ShowError(e.Error);
+                return;
+            }
+
+            var result = (Tuple<string, List<string>, int>) e.Result;
+            var moved = new HashSet<string>(result.Item2, StringComparer.OrdinalIgnoreCase);
+            // Removing the rows one by one repaints the list each time, which is very slow with many files
+            lvScreenshots.BeginUpdate();
+            foreach (var item in lvScreenshots.Items.Cast<ListViewItem>().Where(i => moved.Contains((string) i.Tag)).ToList())
+            {
+                lvScreenshots.Items.Remove(item);
+            }
+            lvScreenshots.EndUpdate();
+
+            MessageBox.Show(string.Format(GetString("ScreenshotsMoved"), moved.Count, result.Item1, result.Item3));
+        }
+
+        private void lvScreenshots_DoubleClick(object sender, EventArgs e)
+        {
+            if (lvScreenshots.SelectedItems.Count == 1)
+            {
+                OpenFile(GetItemPath(lvScreenshots.SelectedItems[0]));
+            }
+        }
+
+        private void btnScreenshotsCheckAll_Click(object sender, EventArgs e)
+        {
+            SetAllChecked(lvScreenshots, true);
+        }
+
+        private void btnScreenshotsUncheckAll_Click(object sender, EventArgs e)
+        {
+            SetAllChecked(lvScreenshots, false);
+        }
+
+        #endregion
+
+        #region Commands of the result lists
+
+        /// <summary>
+        /// Full path of the file of a row of the screenshots or EXIF list.
+        /// </summary>
+        internal static string GetItemPath(ListViewItem item)
+        {
+            return item.Tag as string ?? (item.Tag as ExifPhoto)?.Path;
+        }
+
+        /// <summary>
+        /// One line per row with the full path and the other columns separated by tabs, so it can be pasted in Excel.
+        /// </summary>
+        internal static string GetRowsText(IEnumerable<ListViewItem> items, bool pathOnly)
+        {
+            return string.Join(Environment.NewLine, items.Select(item => pathOnly
+                ? GetItemPath(item)
+                : string.Join("\t", new[] { GetItemPath(item) }.Concat(
+                    item.SubItems.Cast<ListViewItem.ListViewSubItem>().Skip(1).Select(s => s.Text)))));
+        }
+
+        private static void CopyToClipboard(string text)
+        {
+            if (!string.IsNullOrEmpty(text))
+            {
+                Clipboard.SetText(text);
+            }
+        }
+
+        private static void SetAllChecked(ListView list, bool value)
+        {
+            list.BeginUpdate();
+            foreach (ListViewItem item in list.Items)
+            {
+                item.Checked = value;
+            }
+            list.EndUpdate();
+        }
+
+        private void OpenFile(string path)
+        {
             try
             {
-                Directory.CreateDirectory(destination);
-                foreach (var item in selected)
-                {
-                    var source = (string) item.Tag;
-                    try
-                    {
-                        var target = GetUniqueFilePath(Path.Combine(destination, Path.GetFileName(source)));
-                        File.Move(source, target);
-                        Log.Info($"Screenshot moved: {source} -> {target}");
-                        lvScreenshots.Items.Remove(item);
-                        moved++;
-                    }
-                    catch (Exception ex)
-                    {
-                        errors++;
-                        Log.Error($"Could not move {source}", ex);
-                    }
-                }
+                Process.Start(path);
             }
             catch (Exception ex)
             {
                 ShowError(ex);
             }
-            finally
+        }
+
+        private void OpenFolder(string path)
+        {
+            try
             {
-                Cursor = Cursors.Default;
+                Process.Start("explorer.exe", $"/select,\"{path}\"");
             }
-            MessageBox.Show(string.Format(GetString("ScreenshotsMoved"), moved, destination, errors));
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        /// <summary>
+        /// Context menu (copy, open, check all...) and Ctrl+C / Ctrl+A for a result list.
+        /// </summary>
+        private ContextMenuStrip AddListCommands(ListView list)
+        {
+            Func<List<ListViewItem>> selected = () => list.SelectedItems.Cast<ListViewItem>().ToList();
+
+            var copy = new ToolStripMenuItem { ShortcutKeyDisplayString = "Ctrl+C" };
+            copy.Click += (s, e) => CopyToClipboard(GetRowsText(selected(), false));
+            var copyPath = new ToolStripMenuItem();
+            copyPath.Click += (s, e) => CopyToClipboard(GetRowsText(selected(), true));
+            var open = new ToolStripMenuItem();
+            open.Click += (s, e) => OpenFile(GetItemPath(selected().First()));
+            var openFolder = new ToolStripMenuItem();
+            openFolder.Click += (s, e) => OpenFolder(GetItemPath(selected().First()));
+            var checkAll = new ToolStripMenuItem();
+            checkAll.Click += (s, e) => SetAllChecked(list, true);
+            var uncheckAll = new ToolStripMenuItem();
+            uncheckAll.Click += (s, e) => SetAllChecked(list, false);
+
+            var menu = new ContextMenuStrip();
+            menu.Items.AddRange(new ToolStripItem[]
+            {
+                copy, copyPath, new ToolStripSeparator(), open, openFolder, new ToolStripSeparator(), checkAll, uncheckAll
+            });
+            menu.Opening += (s, e) =>
+            {
+                copy.Text = GetString("MenuCopy");
+                copyPath.Text = GetString("MenuCopyPath");
+                open.Text = GetString("MenuOpen");
+                openFolder.Text = GetString("MenuOpenFolder");
+                checkAll.Text = GetString("CheckAll");
+                uncheckAll.Text = GetString("UncheckAll");
+                copy.Enabled = copyPath.Enabled = list.SelectedItems.Count > 0;
+                open.Enabled = openFolder.Enabled = list.SelectedItems.Count == 1;
+                checkAll.Enabled = uncheckAll.Enabled = list.Items.Count > 0;
+            };
+            list.ContextMenuStrip = menu;
+
+            list.KeyDown += (s, e) =>
+            {
+                if (e.Control && e.KeyCode == Keys.C)
+                {
+                    CopyToClipboard(GetRowsText(selected(), false));
+                    e.Handled = true;
+                }
+                else if (e.Control && e.KeyCode == Keys.A)
+                {
+                    list.BeginUpdate();
+                    foreach (ListViewItem item in list.Items)
+                    {
+                        item.Selected = true;
+                    }
+                    list.EndUpdate();
+                    e.Handled = true;
+                }
+            };
+            return menu;
+        }
+
+        /// <summary>
+        /// Extra commands of the EXIF list to reuse the location of a picture.
+        /// </summary>
+        private void AddExifLocationCommands(ContextMenuStrip menu)
+        {
+            Func<List<ExifPhoto>> withLocation = () => lvExif.SelectedItems.Cast<ListViewItem>()
+                .Select(i => (ExifPhoto) i.Tag)
+                .Where(p => p.HasLocation)
+                .ToList();
+
+            var copyCoordinates = new ToolStripMenuItem();
+            copyCoordinates.Click += (s, e) => CopyToClipboard(string.Join(Environment.NewLine,
+                withLocation().Select(p => ExifEditor.FormatCoordinates(p.Latitude.Value, p.Longitude.Value))));
+            var useLocation = new ToolStripMenuItem();
+            useLocation.Click += (s, e) =>
+            {
+                var photo = withLocation().First();
+                txtExifCoordinates.Text = ExifEditor.FormatCoordinates(photo.Latitude.Value, photo.Longitude.Value);
+            };
+            var showMap = new ToolStripMenuItem();
+            showMap.Click += (s, e) =>
+            {
+                var photo = withLocation().First();
+                Process.Start(ExifEditor.GetMapUrl(photo.Latitude.Value, photo.Longitude.Value));
+            };
+
+            menu.Items.Insert(2, copyCoordinates);
+            menu.Items.Insert(3, useLocation);
+            menu.Items.Insert(4, showMap);
+            menu.Opening += (s, e) =>
+            {
+                copyCoordinates.Text = GetString("MenuCopyCoordinates");
+                useLocation.Text = GetString("MenuUseLocation");
+                showMap.Text = GetString("MenuShowMap");
+                var count = withLocation().Count;
+                copyCoordinates.Enabled = count > 0;
+                useLocation.Enabled = showMap.Enabled = count == 1 && lvExif.SelectedItems.Count == 1;
+            };
         }
 
         #endregion

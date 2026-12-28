@@ -68,7 +68,8 @@ namespace MediaManager.Tests
                 "MesDialogExifDateModification", "TitleExifDateConfirmation", "ProgressReadingExif",
                 "ProgressSavingExif", "ExifSelectReference", "ExifReference", "ExifReferenceNoDate", "ExifOffset",
                 "ExifNothingToChange", "InvalidCoordinates", "ExifConfirmLocation", "ColumnDateTaken",
-                "ColumnNewDate", "ColumnLocation"
+                "ColumnNewDate", "ColumnLocation", "ProgressMovingScreenshots", "MenuCopy", "MenuCopyPath", "MenuOpen",
+                "MenuOpenFolder", "MenuCopyCoordinates", "MenuUseLocation", "MenuShowMap", "CheckAll", "UncheckAll"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

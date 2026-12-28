@@ -266,4 +266,16 @@
   <data name="btnExifApplyLocation.Text" xml:space="preserve">
     <value>Apply to checked pictures</value>
   </data>
+  <data name="btnScreenshotsCheckAll.Text" xml:space="preserve">
+    <value>Check All</value>
+  </data>
+  <data name="btnScreenshotsUncheckAll.Text" xml:space="preserve">
+    <value>Uncheck All</value>
+  </data>
+  <data name="btnExifCheckAll.Text" xml:space="preserve">
+    <value>Check All</value>
+  </data>
+  <data name="btnExifUncheckAll.Text" xml:space="preserve">
+    <value>Uncheck All</value>
+  </data>
 </root>

@@ -96,6 +96,11 @@
             this.colScreenshotReason = new System.Windows.Forms.ColumnHeader();
             this.btnMoveScreenshots = new System.Windows.Forms.Button();
             this.backGroundWScreenshots = new System.ComponentModel.BackgroundWorker();
+            this.backGroundWMoveScreenshots = new System.ComponentModel.BackgroundWorker();
+            this.btnScreenshotsCheckAll = new System.Windows.Forms.Button();
+            this.btnScreenshotsUncheckAll = new System.Windows.Forms.Button();
+            this.btnExifCheckAll = new System.Windows.Forms.Button();
+            this.btnExifUncheckAll = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabSortRenaming.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
@@ -280,6 +285,8 @@
             this.tabExifDateChange.Controls.Add(this.gbExifDate);
             this.tabExifDateChange.Controls.Add(this.lvExif);
             this.tabExifDateChange.Controls.Add(this.chkExifSubdirs);
+            this.tabExifDateChange.Controls.Add(this.btnExifUncheckAll);
+            this.tabExifDateChange.Controls.Add(this.btnExifCheckAll);
             this.tabExifDateChange.Controls.Add(this.btnLoadExif);
             this.tabExifDateChange.Location = new System.Drawing.Point(4, 22);
             this.tabExifDateChange.Margin = new System.Windows.Forms.Padding(2);
@@ -325,7 +332,6 @@
             this.lvExif.FullRowSelect = true;
             this.lvExif.HideSelection = false;
             this.lvExif.Location = new System.Drawing.Point(13, 38);
-            this.lvExif.MultiSelect = false;
             this.lvExif.Name = "lvExif";
             this.lvExif.ShowItemToolTips = true;
             this.lvExif.Size = new System.Drawing.Size(600, 180);
@@ -672,6 +678,8 @@
             // 
             // tabScreenshots
             // 
+            this.tabScreenshots.Controls.Add(this.btnScreenshotsUncheckAll);
+            this.tabScreenshots.Controls.Add(this.btnScreenshotsCheckAll);
             this.tabScreenshots.Controls.Add(this.btnMoveScreenshots);
             this.tabScreenshots.Controls.Add(this.lvScreenshots);
             this.tabScreenshots.Controls.Add(this.btnFindScreenshots);
@@ -759,6 +767,7 @@
             this.lvScreenshots.TabIndex = 5;
             this.lvScreenshots.UseCompatibleStateImageBehavior = false;
             this.lvScreenshots.View = System.Windows.Forms.View.Details;
+            this.lvScreenshots.DoubleClick += new System.EventHandler(this.lvScreenshots_DoubleClick);
             // 
             // colScreenshotFile
             // 
@@ -780,6 +789,54 @@
             this.btnMoveScreenshots.Text = "Move Selected Files";
             this.btnMoveScreenshots.UseVisualStyleBackColor = true;
             this.btnMoveScreenshots.Click += new System.EventHandler(this.btnMoveScreenshots_Click);
+            //
+            // btnScreenshotsCheckAll
+            //
+            this.btnScreenshotsCheckAll.Location = new System.Drawing.Point(180, 349);
+            this.btnScreenshotsCheckAll.Name = "btnScreenshotsCheckAll";
+            this.btnScreenshotsCheckAll.Size = new System.Drawing.Size(120, 25);
+            this.btnScreenshotsCheckAll.TabIndex = 7;
+            this.btnScreenshotsCheckAll.Text = "Check All";
+            this.btnScreenshotsCheckAll.UseVisualStyleBackColor = true;
+            this.btnScreenshotsCheckAll.Click += new System.EventHandler(this.btnScreenshotsCheckAll_Click);
+            //
+            // btnScreenshotsUncheckAll
+            //
+            this.btnScreenshotsUncheckAll.Location = new System.Drawing.Point(305, 349);
+            this.btnScreenshotsUncheckAll.Name = "btnScreenshotsUncheckAll";
+            this.btnScreenshotsUncheckAll.Size = new System.Drawing.Size(120, 25);
+            this.btnScreenshotsUncheckAll.TabIndex = 8;
+            this.btnScreenshotsUncheckAll.Text = "Uncheck All";
+            this.btnScreenshotsUncheckAll.UseVisualStyleBackColor = true;
+            this.btnScreenshotsUncheckAll.Click += new System.EventHandler(this.btnScreenshotsUncheckAll_Click);
+            //
+            // btnExifCheckAll
+            //
+            this.btnExifCheckAll.Location = new System.Drawing.Point(368, 8);
+            this.btnExifCheckAll.Name = "btnExifCheckAll";
+            this.btnExifCheckAll.Size = new System.Drawing.Size(120, 25);
+            this.btnExifCheckAll.TabIndex = 5;
+            this.btnExifCheckAll.Text = "Check All";
+            this.btnExifCheckAll.UseVisualStyleBackColor = true;
+            this.btnExifCheckAll.Click += new System.EventHandler(this.btnExifCheckAll_Click);
+            //
+            // btnExifUncheckAll
+            //
+            this.btnExifUncheckAll.Location = new System.Drawing.Point(493, 8);
+            this.btnExifUncheckAll.Name = "btnExifUncheckAll";
+            this.btnExifUncheckAll.Size = new System.Drawing.Size(120, 25);
+            this.btnExifUncheckAll.TabIndex = 6;
+            this.btnExifUncheckAll.Text = "Uncheck All";
+            this.btnExifUncheckAll.UseVisualStyleBackColor = true;
+            this.btnExifUncheckAll.Click += new System.EventHandler(this.btnExifUncheckAll_Click);
+            //
+            // backGroundWMoveScreenshots
+            //
+            this.backGroundWMoveScreenshots.WorkerReportsProgress = true;
+            this.backGroundWMoveScreenshots.WorkerSupportsCancellation = true;
+            this.backGroundWMoveScreenshots.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWMoveScreenshots_DoWork);
+            this.backGroundWMoveScreenshots.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWMoveScreenshots_ProgressChanged);
+            this.backGroundWMoveScreenshots.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWMoveScreenshots_RunWorkerCompleted);
             // 
             // backGroundWScreenshots
             // 
@@ -893,6 +950,11 @@
         private System.Windows.Forms.ColumnHeader colScreenshotReason;
         private System.Windows.Forms.Button btnMoveScreenshots;
         private System.ComponentModel.BackgroundWorker backGroundWScreenshots;
+        private System.ComponentModel.BackgroundWorker backGroundWMoveScreenshots;
+        private System.Windows.Forms.Button btnScreenshotsCheckAll;
+        private System.Windows.Forms.Button btnScreenshotsUncheckAll;
+        private System.Windows.Forms.Button btnExifCheckAll;
+        private System.Windows.Forms.Button btnExifUncheckAll;
     }
 }
 
