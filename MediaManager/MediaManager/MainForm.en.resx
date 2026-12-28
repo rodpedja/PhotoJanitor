@@ -119,15 +119,6 @@
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btnFindDuplicates.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="btnFindDuplicates.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>2, 2, 2, 2</value>
-  </data>
-  <data name="btnFindDuplicates.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 25</value>
-  </data>
   <data name="btnFindDuplicates.Text" xml:space="preserve">
     <value>Find Duplicates</value>
   </data>
@@ -268,5 +259,20 @@
   </data>
   <data name="btnExifDateFromName.Text" xml:space="preserve">
     <value>Use the date in the file name (pictures without date)</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Search Pattern</value>
+  </data>
+  <data name="btnSelectAll.Text" xml:space="preserve">
+    <value>Mark Copies</value>
+  </data>
+  <data name="chkDupSubdirs.Text" xml:space="preserve">
+    <value>Include Subdirectories</value>
+  </data>
+  <data name="lblDupKeep.Text" xml:space="preserve">
+    <value>Keep in each group:</value>
+  </data>
+  <data name="btnDupUncheckAll.Text" xml:space="preserve">
+    <value>Uncheck All</value>
   </data>
 </root>

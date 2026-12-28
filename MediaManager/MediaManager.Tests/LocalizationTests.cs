@@ -73,7 +73,8 @@ namespace MediaManager.Tests
                 "MesDialogConfirmDeletePermanent", "ProgressDeletingDuplicates", "DupDeleted",
                 "PreviewSelect", "PreviewLoading", "PreviewError", "ExifLocationFrom", "ExifPhotoWithoutLocation",
                 "ExifSelectLocationPhoto", "PictureFilesFilter", "ExifConfirmDateFromName", "ExifSomeWithoutDateInName",
-                "ExifNoDateInNames"
+                "ExifNoDateInNames", "DupGroupTitle", "DupSummary", "DupKeepOldest", "DupKeepShortestPath",
+                "DupKeepInFolder", "DupKeepFirstFound", "DupGroupsWithoutCopyInFolder", "MenuKeepThis", "DupCreated"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

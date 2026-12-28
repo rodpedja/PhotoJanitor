@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -62,6 +63,7 @@ namespace MediaManager
             CultureChanged += (s, e) => UpdateColumnHeaders();
             UpdateColumnHeaders();
             AddListCommands(lvScreenshots);
+            AddDupCommands();
             AddExifLocationCommands(AddListCommands(lvExif));
             lvScreenshots.Resize += (s, e) => FillFirstColumn(lvScreenshots);
             lvScreenshots.SelectedIndexChanged += (s, e) => UpdateScreenshotPreview();
@@ -337,6 +339,8 @@ namespace MediaManager
         private const string ExifDateFormat = "yyyy-MM-dd HH:mm:ss";
 
         private bool _exifReferenceUpdatePending;
+
+        private bool _dupSummaryUpdatePending;
 
         // Picture the coordinates were copied from, null if they were typed
         private string _exifLocationSource;
@@ -807,14 +811,233 @@ namespace MediaManager
 
         #endregion
 
+        #region Duplicate Finder (tree)
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct TreeViewItem
+        {
+            public int mask;
+            public IntPtr hItem;
+            public int state;
+            public int stateMask;
+            public IntPtr pszText;
+            public int cchTextMax;
+            public int iImage;
+            public int iSelectedImage;
+            public int cChildren;
+            public IntPtr lParam;
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, ref TreeViewItem lParam);
+
+        /// <summary>
+        /// The groups have no check box: only the copies can be marked to be deleted.
+        /// </summary>
+        private static void HideCheckBox(TreeNode node)
+        {
+            const int TVIF_STATE = 0x8;
+            const int TVIS_STATEIMAGEMASK = 0xF000;
+            const int TVM_SETITEMW = 0x1100 + 63;
+            var item = new TreeViewItem { hItem = node.Handle, mask = TVIF_STATE, stateMask = TVIS_STATEIMAGEMASK, state = 0 };
+            SendMessage(node.TreeView.Handle, TVM_SETITEMW, IntPtr.Zero, ref item);
+        }
+
+        /// <summary>
+        /// Full path of a copy in the tree, null for the groups.
+        /// </summary>
+        private static string GetNodePath(TreeNode node)
+        {
+            return (node?.Tag as FileInfo)?.FullName;
+        }
+
+        private void tvDups_BeforeCheck(object sender, TreeViewCancelEventArgs e)
+        {
+            // The check box of the groups is hidden, but the space bar could still check it
+            e.Cancel = e.Node.Parent == null;
+        }
+
+        private void tvDups_AfterCheck(object sender, TreeViewEventArgs e)
+        {
+            // Raised once per copy when all of them are marked, so the summary is updated only once
+            if (_dupSummaryUpdatePending)
+            {
+                return;
+            }
+            _dupSummaryUpdatePending = true;
+            BeginInvoke(new Action(() =>
+            {
+                _dupSummaryUpdatePending = false;
+                UpdateDupSummary();
+            }));
+        }
+
+        private void UpdateDupSummary()
+        {
+            var marked = GetCheckedDuplicates().Select(n => (FileInfo) n.Tag).ToList();
+            lblDupSummary.Text = tvDups.Nodes.Count == 0
+                ? string.Empty
+                : string.Format(GetString("DupSummary"), tvDups.Nodes.Count, marked.Count,
+                    DuplicateKeeper.FormatSize(marked.Sum(f => f.Length), Culture));
+            toolTip.SetToolTip(lblDupSummary, lblDupSummary.Text);
+        }
+
+        private void tvDups_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            UpdateDupPreview();
+        }
+
+        /// <summary>
+        /// All the copies of a group are identical, so a group shows its first copy.
+        /// </summary>
+        private void UpdateDupPreview()
+        {
+            var node = tvDups.SelectedNode;
+            previewDup.ShowFile(GetNodePath(node) ?? GetNodePath(node?.Nodes.Cast<TreeNode>().FirstOrDefault()));
+        }
+
+        private void tvDups_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            // The tree does not select the node on right click, and the context menu works on the selected one
+            if (e.Button == MouseButtons.Right)
+            {
+                tvDups.SelectedNode = e.Node;
+            }
+        }
+
+        private void tvDups_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            var path = GetNodePath(e.Node);
+            if (path != null)
+            {
+                OpenFile(path);
+            }
+        }
+
+        private void cmbDupKeep_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var inFolder = cmbDupKeep.SelectedIndex == (int) DuplicateKeepRule.InFolder;
+            txtDupKeepFolder.Enabled = inFolder;
+            btnDupKeepFolder.Enabled = inFolder;
+        }
+
+        private void btnDupKeepFolder_Click(object sender, EventArgs e)
+        {
+            if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
+            {
+                txtDupKeepFolder.Text = folderBrowserDialog1.SelectedPath;
+            }
+        }
+
+        private void btnDupUncheckAll_Click(object sender, EventArgs e)
+        {
+            SetDupsChecked(n => false);
+        }
+
+        private void SetDupsChecked(Func<TreeNode, bool> isChecked)
+        {
+            tvDups.BeginUpdate();
+            foreach (TreeNode group in tvDups.Nodes)
+            {
+                foreach (TreeNode node in group.Nodes)
+                {
+                    node.Checked = isChecked(node);
+                }
+            }
+            tvDups.EndUpdate();
+        }
+
+        /// <summary>
+        /// Keeps the selected copy and marks the other copies of its group.
+        /// </summary>
+        private void KeepSelectedDuplicate()
+        {
+            var keep = tvDups.SelectedNode;
+            if (GetNodePath(keep) == null)
+            {
+                return;
+            }
+            tvDups.BeginUpdate();
+            foreach (TreeNode node in keep.Parent.Nodes)
+            {
+                node.Checked = node != keep;
+            }
+            tvDups.EndUpdate();
+        }
+
+        /// <summary>
+        /// Context menu (copy, open, keep this copy...) and Ctrl+C for the duplicates tree.
+        /// </summary>
+        private void AddDupCommands()
+        {
+            var copyPath = new ToolStripMenuItem { ShortcutKeyDisplayString = "Ctrl+C" };
+            copyPath.Click += (s, e) => CopyToClipboard(GetNodePath(tvDups.SelectedNode));
+            var open = new ToolStripMenuItem();
+            open.Click += (s, e) => OpenFile(GetNodePath(tvDups.SelectedNode));
+            var openFolder = new ToolStripMenuItem();
+            openFolder.Click += (s, e) => OpenFolder(GetNodePath(tvDups.SelectedNode));
+            var keepThis = new ToolStripMenuItem();
+            keepThis.Click += (s, e) => KeepSelectedDuplicate();
+            var markCopies = new ToolStripMenuItem();
+            markCopies.Click += (s, e) => btnSelectAll_Click(s, e);
+            var uncheckAll = new ToolStripMenuItem();
+            uncheckAll.Click += (s, e) => btnDupUncheckAll_Click(s, e);
+
+            var menu = new ContextMenuStrip();
+            menu.Items.AddRange(new ToolStripItem[]
+            {
+                copyPath, open, openFolder, new ToolStripSeparator(), keepThis, new ToolStripSeparator(), markCopies, uncheckAll
+            });
+            menu.Opening += (s, e) =>
+            {
+                copyPath.Text = GetString("MenuCopyPath");
+                open.Text = GetString("MenuOpen");
+                openFolder.Text = GetString("MenuOpenFolder");
+                keepThis.Text = GetString("MenuKeepThis");
+                markCopies.Text = btnSelectAll.Text;
+                uncheckAll.Text = btnDupUncheckAll.Text;
+                var isCopy = GetNodePath(tvDups.SelectedNode) != null;
+                copyPath.Enabled = open.Enabled = openFolder.Enabled = keepThis.Enabled = isCopy;
+                markCopies.Enabled = uncheckAll.Enabled = tvDups.Nodes.Count > 0;
+            };
+            tvDups.ContextMenuStrip = menu;
+
+            tvDups.KeyDown += (s, e) =>
+            {
+                if (e.Control && e.KeyCode == Keys.C)
+                {
+                    CopyToClipboard(GetNodePath(tvDups.SelectedNode));
+                    e.Handled = true;
+                }
+            };
+        }
+
+        /// <summary>
+        /// Fills the keep rules in the current language, keeping the selected one.
+        /// </summary>
+        private void UpdateDupKeepRules()
+        {
+            var selected = Math.Max(cmbDupKeep.SelectedIndex, 0);
+            cmbDupKeep.Items.Clear();
+            foreach (DuplicateKeepRule rule in Enum.GetValues(typeof(DuplicateKeepRule)))
+            {
+                cmbDupKeep.Items.Add(GetString("DupKeep" + rule));
+            }
+            cmbDupKeep.SelectedIndex = selected;
+        }
+
+        #endregion
+
         #region Duplicate Finder
 
         private void btnFindDuplicates_Click(object sender, EventArgs e)
         {
             tvDups.Nodes.Clear();
+            UpdateDupSummary();
+            UpdateDupPreview();
             if (Directory.Exists(txtSrcFolder.Text))
             {
-                backGroundWDupFiles.RunWorkerAsync(Tuple.Create(txtSrcFolder.Text, txtSearchPattern.Text));
+                backGroundWDupFiles.RunWorkerAsync(Tuple.Create(txtSrcFolder.Text, txtSearchPattern.Text, chkDupSubdirs.Checked));
                 ShowProgressDialog();
             }
             else
@@ -840,7 +1063,7 @@ namespace MediaManager
 
         private void btnDeleteDups_Click(object sender, EventArgs e)
         {
-            var paths = GetCheckedDuplicates().Select(n => n.Text).ToList();
+            var paths = GetCheckedDuplicates().Select(GetNodePath).ToList();
             if (paths.Count == 0)
             {
                 return;
@@ -934,7 +1157,7 @@ namespace MediaManager
             tvDups.BeginUpdate();
             foreach (var group in tvDups.Nodes.Cast<TreeNode>().ToList())
             {
-                foreach (var node in group.Nodes.Cast<TreeNode>().Where(n => deleted.Contains(n.Text)).ToList())
+                foreach (var node in group.Nodes.Cast<TreeNode>().Where(n => deleted.Contains(GetNodePath(n))).ToList())
                 {
                     node.Remove();
                 }
@@ -942,17 +1165,24 @@ namespace MediaManager
                 {
                     group.Remove();
                 }
+                else
+                {
+                    group.Text = GetDupGroupTitle(group);
+                }
             }
             tvDups.EndUpdate();
+            UpdateDupSummary();
+            UpdateDupPreview();
 
             MessageBox.Show(string.Format(GetString("DupDeleted"), deleted.Count, result.Item2));
         }
 
         private void backGroundWDupFiles_DoWork(object sender, DoWorkEventArgs e)
         {
-            var args = (Tuple<string, string>) e.Argument;
+            var args = (Tuple<string, string, bool>) e.Argument;
             ReportSearchingFiles(backGroundWDupFiles, args.Item1);
-            var files = new DirectoryInfo(args.Item1).GetFiles(args.Item2, SearchOption.AllDirectories);
+            var files = new DirectoryInfo(args.Item1).GetFiles(args.Item2,
+                args.Item3 ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
 
             // Only files with the same size can be identical, the rest do not need to be hashed
             var candidates = files.GroupBy(f => f.Length)
@@ -1009,29 +1239,71 @@ namespace MediaManager
             }
 
             tvDups.BeginUpdate();
-            for (var i = 0; i < dupFiles.Count; i++)
+            // Biggest groups first: they free more space
+            foreach (var dupFile in dupFiles.OrderByDescending(d => d.FilesInfos[0].Length * (d.FilesInfos.Count - 1)))
             {
-                var group = tvDups.Nodes.Add(i.ToString(), i.ToString());
-                foreach (var item in dupFiles[i].FilesInfos)
+                var group = tvDups.Nodes.Add(string.Empty);
+                group.Tag = dupFile;
+                foreach (var file in dupFile.FilesInfos)
                 {
-                    group.Nodes.Add(item.FullName);
+                    // The creation date tells the original from the copies (the modified date is the same in all)
+                    var node = group.Nodes.Add(GetRelativePath(txtSrcFolder.Text, file.FullName) + "   " +
+                        string.Format(GetString("DupCreated"), file.CreationTime.ToString("yyyy-MM-dd HH:mm")));
+                    node.Tag = file;
+                    node.ToolTipText = file.FullName;
                 }
+                group.Text = GetDupGroupTitle(group);
+                HideCheckBox(group);
             }
             tvDups.ExpandAll();
             tvDups.EndUpdate();
+            UpdateDupSummary();
         }
 
         /// <summary>
-        /// Selects every copy except the first one of each group.
+        /// "IMG_1234.jpg — 3 copies · 4.2 MB"
+        /// </summary>
+        private string GetDupGroupTitle(TreeNode group)
+        {
+            var first = (FileInfo) group.Nodes[0].Tag;
+            return string.Format(GetString("DupGroupTitle"), first.Name, group.Nodes.Count,
+                DuplicateKeeper.FormatSize(first.Length, Culture));
+        }
+
+        /// <summary>
+        /// Marks every copy except the one to keep in each group, according to the rule chosen.
         /// </summary>
         private void btnSelectAll_Click(object sender, EventArgs e)
         {
+            var rule = (DuplicateKeepRule) Math.Max(cmbDupKeep.SelectedIndex, 0);
+            if (rule == DuplicateKeepRule.InFolder && !Directory.Exists(txtDupKeepFolder.Text))
+            {
+                MessageBox.Show(GetString("PathNotExist"));
+                return;
+            }
+
+            var keep = new HashSet<TreeNode>();
+            var withoutCopyInFolder = 0;
             foreach (TreeNode group in tvDups.Nodes)
             {
-                foreach (TreeNode node in group.Nodes)
+                var nodes = group.Nodes.Cast<TreeNode>().ToList();
+                var file = DuplicateKeeper.ChooseFileToKeep(nodes.Select(n => (FileInfo) n.Tag).ToList(), rule, txtDupKeepFolder.Text);
+                if (file == null)
                 {
-                    node.Checked = node.Index > 0;
+                    // Nothing is marked in a group without copy in the folder, so no file can be lost
+                    withoutCopyInFolder++;
+                    nodes.ForEach(n => keep.Add(n));
                 }
+                else
+                {
+                    keep.Add(nodes.First(n => n.Tag == file));
+                }
+            }
+            SetDupsChecked(n => !keep.Contains(n));
+
+            if (withoutCopyInFolder > 0)
+            {
+                MessageBox.Show(string.Format(GetString("DupGroupsWithoutCopyInFolder"), withoutCopyInFolder));
             }
         }
 
@@ -1053,7 +1325,13 @@ namespace MediaManager
             }
             lblExifOffset.Text = string.Format(GetString("ExifOffset"), ExifEditor.FormatOffset(GetExifOffset()));
             UpdateExifLocationSource();
-            foreach (var preview in new[] { previewScreenshot, previewExif })
+            UpdateDupKeepRules();
+            UpdateDupSummary();
+            foreach (TreeNode group in tvDups.Nodes)
+            {
+                group.Text = GetDupGroupTitle(group);
+            }
+            foreach (var preview in new[] { previewScreenshot, previewExif, previewDup })
             {
                 preview.EmptyText = GetString("PreviewSelect");
                 preview.LoadingText = GetString("PreviewLoading");

@@ -307,4 +307,31 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="ExifNoDateInNames" xml:space="preserve">
     <value>Ninguna de las fotos marcadas sin fecha EXIF tiene la fecha en el nombre</value>
   </data>
+  <data name="DupGroupTitle" xml:space="preserve">
+    <value>{0} — {1} copias · {2}</value>
+  </data>
+  <data name="DupSummary" xml:space="preserve">
+    <value>{0} grupos · {1} marcadas · {2} a liberar</value>
+  </data>
+  <data name="DupKeepOldest" xml:space="preserve">
+    <value>La mas antigua</value>
+  </data>
+  <data name="DupKeepShortestPath" xml:space="preserve">
+    <value>La de ruta mas corta</value>
+  </data>
+  <data name="DupKeepInFolder" xml:space="preserve">
+    <value>La que este en la carpeta:</value>
+  </data>
+  <data name="DupKeepFirstFound" xml:space="preserve">
+    <value>La primera encontrada</value>
+  </data>
+  <data name="DupGroupsWithoutCopyInFolder" xml:space="preserve">
+    <value>{0} grupos no tienen ninguna copia en la carpeta elegida: no se ha marcado nada en ellos.</value>
+  </data>
+  <data name="MenuKeepThis" xml:space="preserve">
+    <value>Conservar esta (marcar las otras copias)</value>
+  </data>
+  <data name="DupCreated" xml:space="preserve">
+    <value>(creado {0})</value>
+  </data>
 </root>

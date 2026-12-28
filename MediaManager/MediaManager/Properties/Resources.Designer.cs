@@ -151,6 +151,15 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (created {0}).
+        /// </summary>
+        internal static string DupCreated {
+            get {
+                return ResourceManager.GetString("DupCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} files deleted. Errors: {1}..
         /// </summary>
         internal static string DupDeleted {
@@ -160,11 +169,74 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} groups have no copy in the chosen folder: nothing has been marked in them..
+        /// </summary>
+        internal static string DupGroupsWithoutCopyInFolder {
+            get {
+                return ResourceManager.GetString("DupGroupsWithoutCopyInFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} — {1} copies · {2}.
+        /// </summary>
+        internal static string DupGroupTitle {
+            get {
+                return ResourceManager.GetString("DupGroupTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The first one found.
+        /// </summary>
+        internal static string DupKeepFirstFound {
+            get {
+                return ResourceManager.GetString("DupKeepFirstFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The one in the folder:.
+        /// </summary>
+        internal static string DupKeepInFolder {
+            get {
+                return ResourceManager.GetString("DupKeepInFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The oldest one.
+        /// </summary>
+        internal static string DupKeepOldest {
+            get {
+                return ResourceManager.GetString("DupKeepOldest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The one with the shortest path.
+        /// </summary>
+        internal static string DupKeepShortestPath {
+            get {
+                return ResourceManager.GetString("DupKeepShortestPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No duplicates found.
         /// </summary>
         internal static string DupNoneFound {
             get {
                 return ResourceManager.GetString("DupNoneFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} groups · {1} marked · {2} to free.
+        /// </summary>
+        internal static string DupSummary {
+            get {
+                return ResourceManager.GetString("DupSummary", resourceCulture);
             }
         }
         
@@ -318,6 +390,15 @@ namespace MediaManager.Properties {
         internal static string MenuCopyPath {
             get {
                 return ResourceManager.GetString("MenuCopyPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep this one (mark the other copies).
+        /// </summary>
+        internal static string MenuKeepThis {
+            get {
+                return ResourceManager.GetString("MenuKeepThis", resourceCulture);
             }
         }
         

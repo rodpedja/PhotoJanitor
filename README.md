@@ -23,7 +23,16 @@ Fixes the JPG pictures of the source folder. Only the metadata is rewritten, so 
 - **Preview:** the selected picture is shown next to the list.
 
 ### Duplicate Finder
-Finds identical files (same content, compared with a SHA-1 hash) in the source folder and its subfolders. The selected copies are sent to the Recycle Bin; the application never lets you delete every copy of a file.
+Finds identical files (same content, compared with a SHA-1 hash) in the source folder and, optionally, its subfolders. Each group shows the file name, the number of copies and their size, with the biggest groups first; select a copy to see a preview.
+
+- **Mark Copies** marks every copy except the one to keep in each group, chosen with *Keep in each group*:
+  - *The oldest one*: the copy created first. Windows keeps the modified date when copying a file, but not the creation date, so the original is usually the oldest one.
+  - *The one with the shortest path*: copies are usually in subfolders such as "Copy" or "Backup".
+  - *The one in the folder*: the copy inside the chosen folder; groups without a copy there are not marked.
+  - *The first one found*.
+- Right click a copy to copy its path, open it, open its folder or **keep this one** (marks the other copies of the group).
+- The selected copies are sent to the Recycle Bin; the application never lets you delete every copy of a file. The bottom line shows how many copies are marked and the space they will free.
+- Only identical files are found: a picture resized or recompressed (e.g. sent by WhatsApp) or with modified metadata is not a duplicate.
 
 > **Note:** network folders (a NAS, `\\server\share`) and removable drives have no Windows Recycle Bin, so duplicates deleted there are removed permanently. The application warns about it before deleting.
 

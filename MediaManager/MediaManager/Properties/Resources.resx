@@ -307,4 +307,31 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="ExifNoDateInNames" xml:space="preserve">
     <value>None of the checked pictures without EXIF date has a date in its name</value>
   </data>
+  <data name="DupGroupTitle" xml:space="preserve">
+    <value>{0} — {1} copies · {2}</value>
+  </data>
+  <data name="DupSummary" xml:space="preserve">
+    <value>{0} groups · {1} marked · {2} to free</value>
+  </data>
+  <data name="DupKeepOldest" xml:space="preserve">
+    <value>The oldest one</value>
+  </data>
+  <data name="DupKeepShortestPath" xml:space="preserve">
+    <value>The one with the shortest path</value>
+  </data>
+  <data name="DupKeepInFolder" xml:space="preserve">
+    <value>The one in the folder:</value>
+  </data>
+  <data name="DupKeepFirstFound" xml:space="preserve">
+    <value>The first one found</value>
+  </data>
+  <data name="DupGroupsWithoutCopyInFolder" xml:space="preserve">
+    <value>{0} groups have no copy in the chosen folder: nothing has been marked in them.</value>
+  </data>
+  <data name="MenuKeepThis" xml:space="preserve">
+    <value>Keep this one (mark the other copies)</value>
+  </data>
+  <data name="DupCreated" xml:space="preserve">
+    <value>(created {0})</value>
+  </data>
 </root>

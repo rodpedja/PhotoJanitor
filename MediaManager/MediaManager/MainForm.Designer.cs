@@ -78,6 +78,15 @@
             this.btnDeleteDups = new System.Windows.Forms.Button();
             this.tvDups = new System.Windows.Forms.TreeView();
             this.btnFindDuplicates = new System.Windows.Forms.Button();
+            this.chkDupSubdirs = new System.Windows.Forms.CheckBox();
+            this.lblDupKeep = new System.Windows.Forms.Label();
+            this.cmbDupKeep = new System.Windows.Forms.ComboBox();
+            this.txtDupKeepFolder = new System.Windows.Forms.TextBox();
+            this.btnDupKeepFolder = new System.Windows.Forms.Button();
+            this.splitDups = new System.Windows.Forms.SplitContainer();
+            this.btnDupUncheckAll = new System.Windows.Forms.Button();
+            this.lblDupSummary = new System.Windows.Forms.Label();
+            this.previewDup = new MediaManager.PreviewPanel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.menuStrip2 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -118,6 +127,10 @@
             this.gbExifDate.SuspendLayout();
             this.gbExifLocation.SuspendLayout();
             this.tabDupFinder.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitDups)).BeginInit();
+            this.splitDups.Panel1.SuspendLayout();
+            this.splitDups.Panel2.SuspendLayout();
+            this.splitDups.SuspendLayout();
             this.panel1.SuspendLayout();
             this.menuStrip2.SuspendLayout();
             this.tabScreenshots.SuspendLayout();
@@ -590,11 +603,18 @@
             // 
             // tabDupFinder
             // 
+            this.tabDupFinder.Controls.Add(this.lblDupSummary);
+            this.tabDupFinder.Controls.Add(this.btnDupUncheckAll);
             this.tabDupFinder.Controls.Add(this.btnSelectAll);
-            this.tabDupFinder.Controls.Add(this.label1);
-            this.tabDupFinder.Controls.Add(this.txtSearchPattern);
             this.tabDupFinder.Controls.Add(this.btnDeleteDups);
-            this.tabDupFinder.Controls.Add(this.tvDups);
+            this.tabDupFinder.Controls.Add(this.splitDups);
+            this.tabDupFinder.Controls.Add(this.btnDupKeepFolder);
+            this.tabDupFinder.Controls.Add(this.txtDupKeepFolder);
+            this.tabDupFinder.Controls.Add(this.cmbDupKeep);
+            this.tabDupFinder.Controls.Add(this.lblDupKeep);
+            this.tabDupFinder.Controls.Add(this.chkDupSubdirs);
+            this.tabDupFinder.Controls.Add(this.txtSearchPattern);
+            this.tabDupFinder.Controls.Add(this.label1);
             this.tabDupFinder.Controls.Add(this.btnFindDuplicates);
             this.tabDupFinder.Location = new System.Drawing.Point(4, 22);
             this.tabDupFinder.Name = "tabDupFinder";
@@ -603,73 +623,171 @@
             this.tabDupFinder.TabIndex = 2;
             this.tabDupFinder.Text = "Duplicate Finder";
             this.tabDupFinder.UseVisualStyleBackColor = true;
-            // 
-            // btnSelectAll
-            // 
-            this.btnSelectAll.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnSelectAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.btnSelectAll.Location = new System.Drawing.Point(179, 349);
-            this.btnSelectAll.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSelectAll.Name = "btnSelectAll";
-            this.btnSelectAll.Size = new System.Drawing.Size(162, 25);
-            this.btnSelectAll.TabIndex = 21;
-            this.btnSelectAll.Text = "Select All";
-            this.btnSelectAll.UseVisualStyleBackColor = true;
-            this.btnSelectAll.Click += new System.EventHandler(this.btnSelectAll_Click);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(140, 30);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(78, 13);
-            this.label1.TabIndex = 20;
-            this.label1.Text = "Search Pattern";
-            // 
-            // txtSearchPattern
-            // 
-            this.txtSearchPattern.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtSearchPattern.Location = new System.Drawing.Point(223, 27);
-            this.txtSearchPattern.Margin = new System.Windows.Forms.Padding(2);
-            this.txtSearchPattern.Name = "txtSearchPattern";
-            this.txtSearchPattern.Size = new System.Drawing.Size(336, 20);
-            this.txtSearchPattern.TabIndex = 9;
-            this.txtSearchPattern.Text = "*.*";
-            // 
-            // btnDeleteDups
-            // 
-            this.btnDeleteDups.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnDeleteDups.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.btnDeleteDups.Location = new System.Drawing.Point(13, 349);
-            this.btnDeleteDups.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDeleteDups.Name = "btnDeleteDups";
-            this.btnDeleteDups.Size = new System.Drawing.Size(162, 25);
-            this.btnDeleteDups.TabIndex = 8;
-            this.btnDeleteDups.Text = "Delete Selected Files";
-            this.btnDeleteDups.UseVisualStyleBackColor = true;
-            this.btnDeleteDups.Click += new System.EventHandler(this.btnDeleteDups_Click);
-            // 
-            // tvDups
-            // 
-            this.tvDups.CheckBoxes = true;
-            this.tvDups.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.tvDups.Location = new System.Drawing.Point(13, 54);
-            this.tvDups.Name = "tvDups";
-            this.tvDups.Size = new System.Drawing.Size(546, 290);
-            this.tvDups.TabIndex = 7;
-            // 
+            //
             // btnFindDuplicates
-            // 
-            this.btnFindDuplicates.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnFindDuplicates.Location = new System.Drawing.Point(13, 24);
-            this.btnFindDuplicates.Margin = new System.Windows.Forms.Padding(2);
+            //
+            this.btnFindDuplicates.Location = new System.Drawing.Point(13, 8);
             this.btnFindDuplicates.Name = "btnFindDuplicates";
-            this.btnFindDuplicates.Size = new System.Drawing.Size(113, 25);
-            this.btnFindDuplicates.TabIndex = 5;
+            this.btnFindDuplicates.Size = new System.Drawing.Size(130, 25);
+            this.btnFindDuplicates.TabIndex = 0;
             this.btnFindDuplicates.Text = "Find Duplicates";
             this.btnFindDuplicates.UseVisualStyleBackColor = true;
             this.btnFindDuplicates.Click += new System.EventHandler(this.btnFindDuplicates_Click);
+            //
+            // label1
+            //
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(155, 14);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(78, 13);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Search Pattern";
+            //
+            // txtSearchPattern
+            //
+            this.txtSearchPattern.Location = new System.Drawing.Point(270, 10);
+            this.txtSearchPattern.Name = "txtSearchPattern";
+            this.txtSearchPattern.Size = new System.Drawing.Size(100, 20);
+            this.txtSearchPattern.TabIndex = 2;
+            this.txtSearchPattern.Text = "*.*";
+            //
+            // chkDupSubdirs
+            //
+            this.chkDupSubdirs.AutoSize = true;
+            this.chkDupSubdirs.Checked = true;
+            this.chkDupSubdirs.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkDupSubdirs.Location = new System.Drawing.Point(385, 12);
+            this.chkDupSubdirs.Name = "chkDupSubdirs";
+            this.chkDupSubdirs.Size = new System.Drawing.Size(135, 17);
+            this.chkDupSubdirs.TabIndex = 3;
+            this.chkDupSubdirs.Text = "Include Subdirectories";
+            this.chkDupSubdirs.UseVisualStyleBackColor = true;
+            //
+            // lblDupKeep
+            //
+            this.lblDupKeep.AutoSize = true;
+            this.lblDupKeep.Location = new System.Drawing.Point(13, 45);
+            this.lblDupKeep.Name = "lblDupKeep";
+            this.lblDupKeep.Size = new System.Drawing.Size(104, 13);
+            this.lblDupKeep.TabIndex = 4;
+            this.lblDupKeep.Text = "Keep in each group:";
+            //
+            // cmbDupKeep
+            //
+            this.cmbDupKeep.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbDupKeep.Location = new System.Drawing.Point(150, 41);
+            this.cmbDupKeep.Name = "cmbDupKeep";
+            this.cmbDupKeep.Size = new System.Drawing.Size(190, 21);
+            this.cmbDupKeep.TabIndex = 5;
+            this.cmbDupKeep.SelectedIndexChanged += new System.EventHandler(this.cmbDupKeep_SelectedIndexChanged);
+            //
+            // txtDupKeepFolder
+            //
+            this.txtDupKeepFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));;
+            this.txtDupKeepFolder.Enabled = false;
+            this.txtDupKeepFolder.Location = new System.Drawing.Point(345, 41);
+            this.txtDupKeepFolder.Name = "txtDupKeepFolder";
+            this.txtDupKeepFolder.Size = new System.Drawing.Size(210, 20);
+            this.txtDupKeepFolder.TabIndex = 6;
+            //
+            // btnDupKeepFolder
+            //
+            this.btnDupKeepFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));;
+            this.btnDupKeepFolder.Enabled = false;
+            this.btnDupKeepFolder.Location = new System.Drawing.Point(560, 39);
+            this.btnDupKeepFolder.Name = "btnDupKeepFolder";
+            this.btnDupKeepFolder.Size = new System.Drawing.Size(53, 24);
+            this.btnDupKeepFolder.TabIndex = 7;
+            this.btnDupKeepFolder.Text = "...";
+            this.btnDupKeepFolder.UseVisualStyleBackColor = true;
+            this.btnDupKeepFolder.Click += new System.EventHandler(this.btnDupKeepFolder_Click);
+            //
+            // splitDups
+            //
+            this.splitDups.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));;
+            this.splitDups.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
+            this.splitDups.Location = new System.Drawing.Point(13, 70);
+            this.splitDups.Name = "splitDups";
+            //
+            // splitDups.Panel1
+            //
+            this.splitDups.Panel1.Controls.Add(this.tvDups);
+            this.splitDups.Panel1MinSize = 200;
+            //
+            // splitDups.Panel2
+            //
+            this.splitDups.Panel2.Controls.Add(this.previewDup);
+            this.splitDups.Panel2MinSize = 100;
+            this.splitDups.Size = new System.Drawing.Size(600, 272);
+            this.splitDups.SplitterDistance = 400;
+            this.splitDups.TabIndex = 8;
+            //
+            // tvDups
+            //
+            this.tvDups.CheckBoxes = true;
+            this.tvDups.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tvDups.HideSelection = false;
+            this.tvDups.Name = "tvDups";
+            this.tvDups.ShowNodeToolTips = true;
+            this.tvDups.TabIndex = 0;
+            this.tvDups.BeforeCheck += new System.Windows.Forms.TreeViewCancelEventHandler(this.tvDups_BeforeCheck);
+            this.tvDups.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.tvDups_AfterCheck);
+            this.tvDups.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.tvDups_AfterSelect);
+            this.tvDups.NodeMouseClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.tvDups_NodeMouseClick);
+            this.tvDups.NodeMouseDoubleClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.tvDups_NodeMouseDoubleClick);
+            //
+            // previewDup
+            //
+            this.previewDup.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.previewDup.Name = "previewDup";
+            this.previewDup.TabIndex = 0;
+            //
+            // btnDeleteDups
+            //
+            this.btnDeleteDups.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));;
+            this.btnDeleteDups.Location = new System.Drawing.Point(13, 349);
+            this.btnDeleteDups.Name = "btnDeleteDups";
+            this.btnDeleteDups.Size = new System.Drawing.Size(150, 25);
+            this.btnDeleteDups.TabIndex = 9;
+            this.btnDeleteDups.Text = "Delete Selected Files";
+            this.btnDeleteDups.UseVisualStyleBackColor = true;
+            this.btnDeleteDups.Click += new System.EventHandler(this.btnDeleteDups_Click);
+            //
+            // btnSelectAll
+            //
+            this.btnSelectAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));;
+            this.btnSelectAll.Location = new System.Drawing.Point(168, 349);
+            this.btnSelectAll.Name = "btnSelectAll";
+            this.btnSelectAll.Size = new System.Drawing.Size(130, 25);
+            this.btnSelectAll.TabIndex = 10;
+            this.btnSelectAll.Text = "Mark Copies";
+            this.btnSelectAll.UseVisualStyleBackColor = true;
+            this.btnSelectAll.Click += new System.EventHandler(this.btnSelectAll_Click);
+            //
+            // btnDupUncheckAll
+            //
+            this.btnDupUncheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));;
+            this.btnDupUncheckAll.Location = new System.Drawing.Point(303, 349);
+            this.btnDupUncheckAll.Name = "btnDupUncheckAll";
+            this.btnDupUncheckAll.Size = new System.Drawing.Size(130, 25);
+            this.btnDupUncheckAll.TabIndex = 11;
+            this.btnDupUncheckAll.Text = "Uncheck All";
+            this.btnDupUncheckAll.UseVisualStyleBackColor = true;
+            this.btnDupUncheckAll.Click += new System.EventHandler(this.btnDupUncheckAll_Click);
+            //
+            // lblDupSummary
+            //
+            this.lblDupSummary.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));;
+            this.lblDupSummary.AutoEllipsis = true;
+            this.lblDupSummary.Location = new System.Drawing.Point(440, 349);
+            this.lblDupSummary.Name = "lblDupSummary";
+            this.lblDupSummary.Size = new System.Drawing.Size(173, 25);
+            this.lblDupSummary.TabIndex = 12;
+            this.lblDupSummary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panel1
             // 
@@ -997,6 +1115,10 @@
             this.gbExifDate.PerformLayout();
             this.gbExifLocation.ResumeLayout(false);
             this.gbExifLocation.PerformLayout();
+            this.splitDups.Panel1.ResumeLayout(false);
+            this.splitDups.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitDups)).EndInit();
+            this.splitDups.ResumeLayout(false);
             this.tabDupFinder.ResumeLayout(false);
             this.tabDupFinder.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -1076,6 +1198,15 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtSearchPattern;
         private System.Windows.Forms.Button btnSelectAll;
+        private System.Windows.Forms.CheckBox chkDupSubdirs;
+        private System.Windows.Forms.Label lblDupKeep;
+        private System.Windows.Forms.ComboBox cmbDupKeep;
+        private System.Windows.Forms.TextBox txtDupKeepFolder;
+        private System.Windows.Forms.Button btnDupKeepFolder;
+        private System.Windows.Forms.SplitContainer splitDups;
+        private System.Windows.Forms.Button btnDupUncheckAll;
+        private System.Windows.Forms.Label lblDupSummary;
+        private MediaManager.PreviewPanel previewDup;
         private System.Windows.Forms.CheckBox chkSeparateScreenshots;
         private System.Windows.Forms.TabPage tabScreenshots;
         private System.Windows.Forms.Label lblScreenshotsFolder;
