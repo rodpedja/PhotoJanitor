@@ -77,12 +77,16 @@ namespace PhotoJanitor
 
         /// <summary>
         /// Writes the date and the location also in the XMP of the PNG, keeping the rest of its XMP
-        /// (e.g. the "Screenshot" mark of iOS).
+        /// (e.g. the "Screenshot" mark of iOS). The creator tool is only written if the XMP has none.
         /// </summary>
-        public static byte[] SetXmp(byte[] png, DateTime? date, double? latitude, double? longitude)
+        public static byte[] SetXmp(byte[] png, DateTime? date, double? latitude, double? longitude, string creatorTool = null)
         {
             var existing = ReadXmp(png);
             var meta = existing != null ? XmpMetaFactory.ParseFromBuffer(existing) : XmpMetaFactory.Create();
+            if (creatorTool != null && string.IsNullOrWhiteSpace(meta.GetPropertyString(XmpConstants.NsXmp, "CreatorTool")))
+            {
+                meta.SetProperty(XmpConstants.NsXmp, "CreatorTool", creatorTool);
+            }
             if (date.HasValue)
             {
                 var text = date.Value.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture);

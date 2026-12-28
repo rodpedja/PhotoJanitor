@@ -22,6 +22,23 @@ namespace PhotoJanitor
         ScreenFormat
     }
 
+    /// <summary>
+    /// Result of analysing a picture to find screenshots.
+    /// </summary>
+    public class ScreenshotMatch
+    {
+        public ScreenshotReason Reason { get; set; }
+
+        /// <summary>Size in pixels, only read for the heuristic (0 otherwise).</summary>
+        public int Width { get; set; }
+        public int Height { get; set; }
+
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+
+        public bool HasLocation => Latitude.HasValue && Longitude.HasValue;
+    }
+
     public static class ScreenshotDetector
     {
         private const int HeaderBytesToScan = 64 * 1024;
@@ -60,27 +77,45 @@ namespace PhotoJanitor
 
         public static ScreenshotReason Detect(FileInfo file, bool includeHeuristics)
         {
+            return Analyze(file, includeHeuristics, false).Reason;
+        }
+
+        /// <summary>
+        /// Why the picture is a screenshot, its size (for the heuristic) and, if readLocation is true, its location.
+        /// A picture with GPS coordinates is never a heuristic match: screenshots have no location.
+        /// </summary>
+        public static ScreenshotMatch Analyze(FileInfo file, bool includeHeuristics, bool readLocation)
+        {
+            var match = new ScreenshotMatch();
             if (FileNamePattern.IsMatch(Path.GetFileNameWithoutExtension(file.Name)))
             {
-                return ScreenshotReason.FileName;
+                match.Reason = ScreenshotReason.FileName;
             }
 
             try
             {
                 using (var fs = new FileStream(file.FullName, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
-                    if (HeaderContainsScreenshotMarker(fs))
+                    if (match.Reason == ScreenshotReason.None && HeaderContainsScreenshotMarker(fs))
                     {
-                        return ScreenshotReason.Metadata;
+                        match.Reason = ScreenshotReason.Metadata;
                     }
 
-                    if (includeHeuristics)
+                    if (match.Reason == ScreenshotReason.None && includeHeuristics)
                     {
                         fs.Position = 0;
-                        if (LooksLikeScreenCapture(fs, file.Extension))
+                        if (LooksLikeScreenCapture(fs, file.Extension, match))
                         {
-                            return ScreenshotReason.ScreenFormat;
+                            fs.Position = 0;
+                            ReadLocation(fs, match);
+                            // A photo sent by WhatsApp has no camera info, but if it has a location it is not a screenshot
+                            match.Reason = match.HasLocation ? ScreenshotReason.None : ScreenshotReason.ScreenFormat;
                         }
+                    }
+                    else if (match.Reason != ScreenshotReason.None && readLocation)
+                    {
+                        fs.Position = 0;
+                        ReadLocation(fs, match);
                     }
                 }
             }
@@ -89,7 +124,24 @@ namespace PhotoJanitor
                 Log.Warn($"Could not analyse {file.FullName}: {ex.Message}");
             }
 
-            return ScreenshotReason.None;
+            return match;
+        }
+
+        private static void ReadLocation(Stream stream, ScreenshotMatch match)
+        {
+            try
+            {
+                if (ExifEditor.TryReadLocation(stream, out var latitude, out var longitude))
+                {
+                    match.Latitude = latitude;
+                    match.Longitude = longitude;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Some formats cannot be read by MetadataExtractor: the picture has no known location
+                Log.Debug($"Could not read the location: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -121,12 +173,14 @@ namespace PhotoJanitor
             return false;
         }
 
-        private static bool LooksLikeScreenCapture(Stream stream, string extension)
+        private static bool LooksLikeScreenCapture(Stream stream, string extension, ScreenshotMatch match)
         {
             var decoder = BitmapDecoder.Create(stream,
                 BitmapCreateOptions.DelayCreation | BitmapCreateOptions.IgnoreColorProfile,
                 BitmapCacheOption.None);
             var frame = decoder.Frames[0];
+            match.Width = frame.PixelWidth;
+            match.Height = frame.PixelHeight;
 
             if (HasCameraInfo(frame.Metadata as BitmapMetadata))
             {

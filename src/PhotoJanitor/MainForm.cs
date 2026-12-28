@@ -1459,6 +1459,7 @@ namespace PhotoJanitor
         {
             colScreenshotFile.Text = GetString("ColumnFile");
             colScreenshotReason.Text = GetString("ColumnReason");
+            colScreenshotLocation.Text = GetString("ColumnLocation");
             colExifFile.Text = GetString("ColumnFile");
             colExifDate.Text = GetString("ColumnDateTaken");
             colExifNewDate.Text = GetString("ColumnNewDate");
@@ -1495,9 +1496,12 @@ namespace PhotoJanitor
             previewScreenshot.ShowFile(lvScreenshots.SelectedItems.Count == 1 ? GetItemPath(lvScreenshots.SelectedItems[0]) : null);
         }
 
-        private string GetReasonText(ScreenshotReason reason)
+        /// <summary>
+        /// The heuristic shows the size that looked like a screen, so a wrong match can be understood.
+        /// </summary>
+        private string GetReasonText(ScreenshotMatch match)
         {
-            return GetString("ScreenshotReason" + reason);
+            return string.Format(GetString("ScreenshotReason" + match.Reason), $"{match.Width}x{match.Height}");
         }
 
         private void btnSelectScreenshotsFolder_Click(object sender, EventArgs e)
@@ -1543,16 +1547,16 @@ namespace PhotoJanitor
                 .Where(f => !f.FullName.StartsWith(screenshotsFolder, StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
-            var found = new List<KeyValuePair<FileInfo, ScreenshotReason>>();
+            var found = new List<Tuple<FileInfo, ScreenshotMatch>>();
             for (var i = 0; i < files.Count && !backGroundWScreenshots.CancellationPending; i++)
             {
                 backGroundWScreenshots.ReportProgress((i + 1) * 100 / files.Count, Tuple.Create(
                     string.Format(GetString("ProgressScreenshots"), i + 1, files.Count, found.Count),
                     GetRelativePath(search.SourceFolder, files[i].FullName)));
-                var reason = ScreenshotDetector.Detect(files[i], true);
-                if (reason != ScreenshotReason.None)
+                var match = ScreenshotDetector.Analyze(files[i], true, true);
+                if (match.Reason != ScreenshotReason.None)
                 {
-                    found.Add(new KeyValuePair<FileInfo, ScreenshotReason>(files[i], reason));
+                    found.Add(Tuple.Create(files[i], match));
                 }
             }
             e.Result = found;
@@ -1574,7 +1578,7 @@ namespace PhotoJanitor
                 return;
             }
 
-            var found = (List<KeyValuePair<FileInfo, ScreenshotReason>>) e.Result;
+            var found = (List<Tuple<FileInfo, ScreenshotMatch>>) e.Result;
             if (found.Count == 0)
             {
                 MessageBox.Show(string.Format(GetString("ScreenshotsNoneFound"), txtSrcFolder.Text));
@@ -1585,14 +1589,19 @@ namespace PhotoJanitor
             foreach (var screenshot in found)
             {
                 // The path relative to the source folder keeps the file name visible; the full path is in Tag
-                var item = new ListViewItem(GetRelativePath(txtSrcFolder.Text, screenshot.Key.FullName))
+                var file = screenshot.Item1;
+                var match = screenshot.Item2;
+                var item = new ListViewItem(GetRelativePath(txtSrcFolder.Text, file.FullName))
                 {
-                    Tag = screenshot.Key.FullName,
-                    ToolTipText = screenshot.Key.FullName,
+                    Tag = file.FullName,
+                    ToolTipText = file.FullName,
                     // Only the heuristic matches need a manual review, so they start unchecked
-                    Checked = screenshot.Value != ScreenshotReason.ScreenFormat
+                    Checked = match.Reason != ScreenshotReason.ScreenFormat
                 };
-                item.SubItems.Add(GetReasonText(screenshot.Value));
+                item.SubItems.Add(GetReasonText(match));
+                item.SubItems.Add(match.HasLocation
+                    ? ExifEditor.FormatCoordinates(match.Latitude.Value, match.Longitude.Value)
+                    : "-");
                 lvScreenshots.Items.Add(item);
             }
             lvScreenshots.EndUpdate();

@@ -20,7 +20,7 @@ Moves or copies pictures and videos from a source folder to a destination folder
 - Never overwrites a file: name collisions get a `_01`, `_02`... suffix.
 
 ### Exif Date and Location
-Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality.
+Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality. Pictures edited without a *Software* value (e.g. received by WhatsApp) get `PhotoJanitor <version>` there (shown by Windows as *Program name*), so you know they were edited; the value of phones and cameras is kept.
 - **Date:** for pictures taken with a camera that had the wrong clock. Select a picture whose real date you know and enter that date; the same offset is applied to all the checked pictures, so they keep their order and the time between them. The list shows the new date of each picture before applying it.
 - **Date from the file name:** pictures received by WhatsApp have no EXIF date, but their name has the day (`IMG-20190714-WA0001.jpg`). *Use the date in the file name* writes it in the checked pictures without date. It also understands the names of Android, Pixel, Samsung, Telegram, Signal and WhatsApp desktop; when the name has no time, the time of the file is used if it is from the same day, otherwise midday.
 - **Location:** adds GPS coordinates to the checked pictures that do not have them (optionally also replacing existing ones). Copy the coordinates from Google Maps (right click on the map), e.g. `40.4168, -3.7038`. Double click a picture in the list to open its location on the map.
@@ -48,7 +48,9 @@ Finds identical files (same content, compared with a SHA-1 hash) in the source f
 Finds the screenshots in the source folder and moves the selected ones to a separate folder (by default `<source folder>\Screenshots`). A file is considered a screenshot when:
 - Its name follows the pattern used by phones, Windows or macOS (`Screenshot_...`, `Screen Shot ...`, `Captura de pantalla ...`, etc.).
 - Its metadata marks it as a screenshot (iPhone and Mac screenshots).
-- It has no camera information and is a PNG or has the exact size of a phone or monitor screen. These matches are shown unchecked so they can be reviewed before moving them.
+- It has no camera information and is a PNG or has the exact size of a phone or monitor screen, and it has no GPS location (screenshots never have one). These matches are shown unchecked, with the size that looked like a screen, so they can be reviewed before moving them.
+
+The list also shows the location of each file.
 
 Select a file to see a preview next to the list; double click it to open it.
 

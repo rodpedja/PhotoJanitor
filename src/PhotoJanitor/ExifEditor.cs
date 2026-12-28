@@ -119,8 +119,16 @@ namespace PhotoJanitor
         /// <returns>false if the picture has no location</returns>
         public static bool TryReadLocation(string path, out double latitude, out double longitude)
         {
+            using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                return TryReadLocation(fs, out latitude, out longitude);
+            }
+        }
+
+        public static bool TryReadLocation(Stream stream, out double latitude, out double longitude)
+        {
             latitude = longitude = 0;
-            var gps = ImageMetadataReader.ReadMetadata(path).OfType<GpsDirectory>().FirstOrDefault();
+            var gps = ImageMetadataReader.ReadMetadata(stream).OfType<GpsDirectory>().FirstOrDefault();
             if (gps == null || !gps.TryGetGeoLocation(out var location) || location.IsZero)
             {
                 return false;
@@ -204,6 +212,7 @@ namespace PhotoJanitor
         /// </summary>
         private static void Save(ImageFile file, string path, byte[] png)
         {
+            MarkAsEdited(file);
             var temp = path + ".mmtmp";
             try
             {
@@ -219,7 +228,7 @@ namespace PhotoJanitor
                         var updated = PngExif.FromJpegContainer(png, container.ToArray());
                         // Windows Explorer only reads the XMP of PNG files, so the same values are written there too
                         var photo = ToPhoto(file, path);
-                        updated = PngExif.SetXmp(updated, photo.DateTaken, photo.Latitude, photo.Longitude);
+                        updated = PngExif.SetXmp(updated, photo.DateTaken, photo.Latitude, photo.Longitude, SoftwareName);
                         File.WriteAllBytes(temp, updated);
                     }
                 }
@@ -228,6 +237,23 @@ namespace PhotoJanitor
             finally
             {
                 File.Delete(temp);
+            }
+        }
+
+        /// <summary>
+        /// "PhotoJanitor 2.0.0", written in the pictures it edits that do not say which software created them.
+        /// </summary>
+        public static readonly string SoftwareName = "PhotoJanitor " + typeof(ExifEditor).Assembly.GetName().Version.ToString(3);
+
+        /// <summary>
+        /// Records in the Software field (shown by Windows as "Program name") that the picture was edited with this
+        /// application. Pictures of phones and cameras already have it (e.g. the iOS version) and are not changed.
+        /// </summary>
+        private static void MarkAsEdited(ImageFile file)
+        {
+            if (string.IsNullOrWhiteSpace(file.Properties.Get(ExifTag.Software)?.Value as string))
+            {
+                file.Properties.Set(ExifTag.Software, SoftwareName);
             }
         }
     }

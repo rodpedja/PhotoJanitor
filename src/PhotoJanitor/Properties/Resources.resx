@@ -181,7 +181,7 @@ MIT license. Source code: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Screenshot metadata</value>
   </data>
   <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
-    <value>No camera info, screen format (review)</value>
+    <value>No camera info, screen size {0} (review)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>

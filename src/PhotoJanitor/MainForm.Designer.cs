@@ -114,6 +114,7 @@
             this.previewScreenshot = new PhotoJanitor.PreviewPanel();
             this.colScreenshotFile = new System.Windows.Forms.ColumnHeader();
             this.colScreenshotReason = new System.Windows.Forms.ColumnHeader();
+            this.colScreenshotLocation = new System.Windows.Forms.ColumnHeader();
             this.btnMoveScreenshots = new System.Windows.Forms.Button();
             this.backGroundWScreenshots = new System.ComponentModel.BackgroundWorker();
             this.backGroundWMoveScreenshots = new System.ComponentModel.BackgroundWorker();
@@ -1046,7 +1047,8 @@
             this.lvScreenshots.CheckBoxes = true;
             this.lvScreenshots.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.colScreenshotFile,
-            this.colScreenshotReason});
+            this.colScreenshotReason,
+            this.colScreenshotLocation});
             this.lvScreenshots.FullRowSelect = true;
             this.lvScreenshots.HideSelection = false;
             this.lvScreenshots.ShowItemToolTips = true;
@@ -1065,7 +1067,12 @@
             // colScreenshotReason
             // 
             this.colScreenshotReason.Text = "Reason";
-            this.colScreenshotReason.Width = 185;
+            this.colScreenshotReason.Width = 240;
+            //
+            // colScreenshotLocation
+            //
+            this.colScreenshotLocation.Text = "Location";
+            this.colScreenshotLocation.Width = 110;
             // 
             // btnMoveScreenshots
             // 
@@ -1273,6 +1280,7 @@
         private PhotoJanitor.PreviewPanel previewScreenshot;
         private System.Windows.Forms.ColumnHeader colScreenshotFile;
         private System.Windows.Forms.ColumnHeader colScreenshotReason;
+        private System.Windows.Forms.ColumnHeader colScreenshotLocation;
         private System.Windows.Forms.Button btnMoveScreenshots;
         private System.ComponentModel.BackgroundWorker backGroundWScreenshots;
         private System.ComponentModel.BackgroundWorker backGroundWMoveScreenshots;

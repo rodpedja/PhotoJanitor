@@ -727,7 +727,7 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No camera info, screen format (review).
+        ///   Looks up a localized string similar to No camera info, screen size {0} (review).
         /// </summary>
         internal static string ScreenshotReasonScreenFormat {
             get {

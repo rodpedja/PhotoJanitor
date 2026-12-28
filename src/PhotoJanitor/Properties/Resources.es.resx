@@ -181,7 +181,7 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Metadatos de captura</value>
   </data>
   <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
-    <value>Sin datos de camara, formato de pantalla (revisar)</value>
+    <value>Sin datos de camara, tamaño de pantalla {0} (revisar)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>

@@ -102,6 +102,32 @@ namespace PhotoJanitor.Tests
         }
 
         [TestMethod]
+        public void Edited_picture_without_software_is_marked_as_edited_by_photojanitor()
+        {
+            var path = Path.Combine(_folder, "IMG-20190714-WA0001.jpg");
+            TestImages.SaveJpg(path, 64, 48);
+
+            ExifEditor.SetLocation(path, 40.416775, -3.703790);
+
+            StringAssert.StartsWith(ExifEditor.SoftwareName, "PhotoJanitor ");
+            // Shown by Windows as "Program name"
+            Assert.AreEqual(ExifEditor.SoftwareName, WindowsMetadata(path).ApplicationName);
+        }
+
+        [TestMethod]
+        public void Software_of_the_phone_is_kept()
+        {
+            var path = Path.Combine(_folder, "IMG_1234.jpg");
+            var metadata = TestImages.CameraMetadata(DateTaken);
+            metadata.ApplicationName = "16.5";
+            TestImages.SaveJpg(path, 64, 48, metadata);
+
+            ExifEditor.ShiftDates(path, TimeSpan.FromHours(1));
+
+            Assert.AreEqual("16.5", WindowsMetadata(path).ApplicationName);
+        }
+
+        [TestMethod]
         public void Picture_without_date_is_not_modified()
         {
             var path = Path.Combine(_folder, "nodate.jpg");

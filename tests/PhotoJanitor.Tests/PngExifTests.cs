@@ -110,6 +110,21 @@ namespace PhotoJanitor.Tests
         }
 
         [TestMethod]
+        public void Png_is_marked_as_edited_by_photojanitor()
+        {
+            var path = Png();
+
+            ExifEditor.SetDateTaken(path, Date);
+
+            Assert.AreEqual(ExifEditor.SoftwareName, Xmp(path).GetPropertyString(XmpConstants.NsXmp, "CreatorTool"));
+            using (var fs = File.OpenRead(path))
+            {
+                var metadata = (BitmapMetadata) BitmapFrame.Create(fs, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Metadata;
+                Assert.AreEqual(ExifEditor.SoftwareName, metadata.ApplicationName);
+            }
+        }
+
+        [TestMethod]
         public void Windows_reads_the_date_of_the_png()
         {
             var path = Png();

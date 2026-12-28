@@ -73,6 +73,54 @@ namespace PhotoJanitor.Tests
         }
 
         [TestMethod]
+        public void Heuristic_match_reports_the_size_that_looks_like_a_screen()
+        {
+            var file = File("IMG_0003.jpg");
+            TestImages.SaveJpg(file.FullName, 1080, 2340);
+
+            var match = ScreenshotDetector.Analyze(file, true, true);
+
+            Assert.AreEqual(ScreenshotReason.ScreenFormat, match.Reason);
+            Assert.AreEqual(1080, match.Width);
+            Assert.AreEqual(2340, match.Height);
+            Assert.IsFalse(match.HasLocation);
+        }
+
+        [TestMethod]
+        public void Picture_with_gps_and_screen_size_is_not_a_screenshot()
+        {
+            // e.g. a photo whose camera info was removed but kept its location
+            var file = File("20220607_170518000_iOS.jpg");
+            TestImages.SaveJpg(file.FullName, 1080, 2340);
+            ExifEditor.SetLocation(file.FullName, 40.416775, -3.703790);
+
+            Assert.AreEqual(ScreenshotReason.None, ScreenshotDetector.Detect(file, true));
+        }
+
+        [TestMethod]
+        public void Png_with_gps_is_not_a_screenshot()
+        {
+            var file = File("image.png");
+            TestImages.SavePng(file.FullName, 120, 80);
+            ExifEditor.SetLocation(file.FullName, 40.416775, -3.703790);
+
+            Assert.AreEqual(ScreenshotReason.None, ScreenshotDetector.Detect(file, true));
+        }
+
+        [TestMethod]
+        public void Screenshot_by_name_keeps_its_reason_and_shows_its_location()
+        {
+            var file = File("Screenshot_20220101-123456.jpg");
+            TestImages.SaveJpg(file.FullName, 200, 400);
+            ExifEditor.SetLocation(file.FullName, 40.416775, -3.703790);
+
+            var match = ScreenshotDetector.Analyze(file, true, true);
+
+            Assert.AreEqual(ScreenshotReason.FileName, match.Reason);
+            Assert.AreEqual(40.416775, match.Latitude.Value, 0.000001);
+        }
+
+        [TestMethod]
         public void Photo_resized_by_whatsapp_is_not_a_screenshot()
         {
             var file = File("IMG-20200101-WA0001.jpg");
