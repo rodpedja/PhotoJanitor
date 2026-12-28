@@ -1,8 +1,13 @@
-# Media Manager
+# PhotoJanitor
 
-Media Manager is a Windows desktop application to sort, rename and clean up photo and video collections.
+[![Build](https://github.com/rodpedja/PhotoJanitor/actions/workflows/build.yml/badge.svg)](https://github.com/rodpedja/PhotoJanitor/actions/workflows/build.yml)
 
-Created by **Rodrigo Garcia** in 2015.
+PhotoJanitor is a Windows desktop application to sort, rename and clean up photo and video collections: it puts the pictures in folders by date, fixes their EXIF date and location, finds duplicates and separates the screenshots.
+
+Created by **Rodrigo Garcia** in 2015 (until version 1 it was called *Media Manager*).
+
+## Download
+Download the zip of the latest version from [Releases](https://github.com/rodpedja/PhotoJanitor/releases), unzip it in any folder (not in `C:\Program Files`, the application writes its log next to the executable) and run `PhotoJanitor.exe`.
 
 ## Features
 
@@ -62,20 +67,25 @@ The interface is available in English and Spanish (`Menu > Language`).
 
 ## Build
 ```
-cd MediaManager
-dotnet build MediaManager.sln -c Release
+dotnet build PhotoJanitor.sln -c Release
 ```
-The solution can also be opened with Visual Studio 2022 or later.
+The application is in `src/PhotoJanitor` and the solution can also be opened with Visual Studio 2022 or later.
 
 ## Tests
 ```
-cd MediaManager
-dotnet test MediaManager.sln
+dotnet test PhotoJanitor.sln
 ```
-The tests in `MediaManager.Tests` cover the screenshot detection, the duplicate hash, the file naming and the translations. They also run in the Azure DevOps pipeline on every push to `master`.
+The tests in `tests/PhotoJanitor.Tests` cover the screenshot detection, the EXIF and PNG metadata, the duplicates, the file naming, the favorite locations and the translations. They run in GitHub Actions on every push.
+
+## Releases
+Pushing a tag `vX.Y.Z` builds that version, runs the tests and publishes a release with the zip of the application:
+```
+git tag v2.1.0
+git push origin v2.1.0
+```
 
 ## Configuration
-The settings are in `App.config` (`MediaManager.exe.config` once built):
+The settings are in `App.config` (`PhotoJanitor.exe.config` once built):
 
 | Setting | Description |
 |---|---|
@@ -84,6 +94,9 @@ The settings are in `App.config` (`MediaManager.exe.config` once built):
 | `DefaultSrcFolder` | Source folder shown at startup |
 | `DefaultDestFolder` | Destination folder shown at startup |
 | `DefaultCultureInfo` | Language at startup (`es-ES` or `en-US`) |
-| `FavoriteLocationsFile` | File of the favorite locations. Empty: `%APPDATA%\MediaManager\FavoriteLocations.txt`; a relative path is relative to the folder of `MediaManager.exe` |
+| `FavoriteLocationsFile` | File of the favorite locations. Empty: `%APPDATA%\PhotoJanitor\FavoriteLocations.txt` (the favorites of Media Manager are copied there the first time); a relative path is relative to the folder of `PhotoJanitor.exe` |
 
-The log is written to `logs\MediaManager.log`, in the folder of `MediaManager.exe`.
+The log is written to `logs\PhotoJanitor.log`, in the folder of `PhotoJanitor.exe`.
+
+## License
+[MIT](LICENSE)

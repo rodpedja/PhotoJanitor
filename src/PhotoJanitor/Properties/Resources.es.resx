@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutMessage" xml:space="preserve">
+    <value>PhotoJanitor (antes Media Manager) es un programa gratuito y de codigo abierto para ordenar, renombrar y limpiar tus colecciones de fotos.
+
+La herramienta fue publicada por primera vez por Rodrigo Garcia en 2015, y desde entonces ha recibido muchas mejoras.
+
+Organiza tus fotos en carpetas por el año y mes en que fueron hechas, corrige su fecha y ubicacion EXIF, detecta duplicados y separa las capturas de pantalla.
+
+Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
+  </data>
+  <data name="MesDialogExifDateModification" xml:space="preserve">
+    <value>Se aplicara un desfase de {0} a {1} fotos. Se modificaran los ficheros originales. Desea continuar?</value>
+  </data>
+  <data name="MesDialogNoFiles" xml:space="preserve">
+    <value>No se encontraron ficheros con la extension .jpg en la carpeta {0}</value>
+  </data>
+  <data name="PathNotExist" xml:space="preserve">
+    <value>La ruta especificada no existe</value>
+  </data>
+  <data name="TitleExifDateConfirmation" xml:space="preserve">
+    <value>Confirmacion Cambio de Fecha Exif</value>
+  </data>
+  <data name="DestFolderRequired" xml:space="preserve">
+    <value>Selecciona una carpeta de destino</value>
+  </data>
+  <data name="OperationFailed" xml:space="preserve">
+    <value>Se produjo un error: {0}</value>
+  </data>
+  <data name="SortCompleted" xml:space="preserve">
+    <value>{0} ficheros procesados ({1} capturas de pantalla separadas). Errores: {2}. Consulta el log para mas detalles.</value>
+  </data>
+  <data name="ExifCompleted" xml:space="preserve">
+    <value>{0} fotos actualizadas. Errores: {1}.</value>
+  </data>
+  <data name="MesDialogConfirmDelete" xml:space="preserve">
+    <value>Se enviaran {0} ficheros a la Papelera de reciclaje. Desea continuar?</value>
+  </data>
+  <data name="DupAllCopiesSelected" xml:space="preserve">
+    <value>Estan seleccionadas todas las copias de un fichero. Deja al menos una copia sin seleccionar en cada grupo.</value>
+  </data>
+  <data name="DupNoneFound" xml:space="preserve">
+    <value>No se encontraron duplicados</value>
+  </data>
+  <data name="ScreenshotsNoneFound" xml:space="preserve">
+    <value>No se encontraron capturas de pantalla en {0}</value>
+  </data>
+  <data name="ScreenshotsConfirmMove" xml:space="preserve">
+    <value>Se moveran {0} ficheros a {1}. Desea continuar?</value>
+  </data>
+  <data name="ScreenshotsMoved" xml:space="preserve">
+    <value>{0} ficheros movidos a {1}. Errores: {2}.</value>
+  </data>
+  <data name="ColumnFile" xml:space="preserve">
+    <value>Fichero</value>
+  </data>
+  <data name="ColumnReason" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="ScreenshotReasonFileName" xml:space="preserve">
+    <value>Nombre del fichero</value>
+  </data>
+  <data name="ScreenshotReasonMetadata" xml:space="preserve">
+    <value>Metadatos de captura</value>
+  </data>
+  <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
+    <value>Sin datos de camara, formato de pantalla (revisar)</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ProgressCancelling" xml:space="preserve">
+    <value>Cancelando...</value>
+  </data>
+  <data name="ProgressSearchingFiles" xml:space="preserve">
+    <value>Buscando ficheros en {0}...</value>
+  </data>
+  <data name="ProgressSorting" xml:space="preserve">
+    <value>Procesando {0} de {1}</value>
+  </data>
+  <data name="ProgressDuplicates" xml:space="preserve">
+    <value>Comparando {0} de {1}</value>
+  </data>
+  <data name="ProgressScreenshots" xml:space="preserve">
+    <value>Comprobando {0} de {1} ({2} capturas encontradas)</value>
+  </data>
+  <data name="ProgressCompleted" xml:space="preserve">
+    <value>{0} % completado</value>
+  </data>
+  <data name="ProgressReadingExif" xml:space="preserve">
+    <value>Leyendo {0} de {1}</value>
+  </data>
+  <data name="ProgressSavingExif" xml:space="preserve">
+    <value>Guardando {0} de {1}</value>
+  </data>
+  <data name="ExifSelectReference" xml:space="preserve">
+    <value>Selecciona en la lista una foto de la que sepas la fecha real</value>
+  </data>
+  <data name="ExifReference" xml:space="preserve">
+    <value>Referencia: {0} ({1})</value>
+  </data>
+  <data name="ExifReferenceNoDate" xml:space="preserve">
+    <value>{0} no tiene fecha EXIF, selecciona otra foto</value>
+  </data>
+  <data name="ExifOffset" xml:space="preserve">
+    <value>Desfase: {0}</value>
+  </data>
+  <data name="ExifNothingToChange" xml:space="preserve">
+    <value>No hay nada que cambiar en las fotos marcadas</value>
+  </data>
+  <data name="InvalidCoordinates" xml:space="preserve">
+    <value>Las coordenadas no son validas. Copialas de Google Maps, por ejemplo: 40.4168, -3.7038</value>
+  </data>
+  <data name="ExifConfirmLocation" xml:space="preserve">
+    <value>Se anadira la ubicacion {0} a {1} fotos. Se modificaran los ficheros originales. Desea continuar?</value>
+  </data>
+  <data name="ColumnDateTaken" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="ColumnNewDate" xml:space="preserve">
+    <value>Nueva fecha</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Ubicacion</value>
+  </data>
+  <data name="ProgressMovingScreenshots" xml:space="preserve">
+    <value>Moviendo {0} de {1}</value>
+  </data>
+  <data name="MenuCopy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="MenuCopyPath" xml:space="preserve">
+    <value>Copiar ruta</value>
+  </data>
+  <data name="MenuOpen" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="MenuOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="MenuCopyCoordinates" xml:space="preserve">
+    <value>Copiar coordenadas</value>
+  </data>
+  <data name="MenuUseLocation" xml:space="preserve">
+    <value>Usar esta ubicacion</value>
+  </data>
+  <data name="MenuShowMap" xml:space="preserve">
+    <value>Ver en el mapa</value>
+  </data>
+  <data name="CheckAll" xml:space="preserve">
+    <value>Marcar todos</value>
+  </data>
+  <data name="UncheckAll" xml:space="preserve">
+    <value>Desmarcar todos</value>
+  </data>
+  <data name="MesDialogConfirmDeletePermanent" xml:space="preserve">
+    <value>Se borraran {0} ficheros. {1} de ellos estan en una carpeta de red o extraible, que no tiene Papelera de reciclaje, asi que se borraran definitivamente. Desea continuar?</value>
+  </data>
+  <data name="ProgressDeletingDuplicates" xml:space="preserve">
+    <value>Borrando {0} de {1}</value>
+  </data>
+  <data name="DupDeleted" xml:space="preserve">
+    <value>{0} ficheros borrados. Errores: {1}.</value>
+  </data>
+  <data name="PreviewSelect" xml:space="preserve">
+    <value>Selecciona una foto para verla</value>
+  </data>
+  <data name="PreviewLoading" xml:space="preserve">
+    <value>Cargando...</value>
+  </data>
+  <data name="PreviewError" xml:space="preserve">
+    <value>No se puede mostrar la vista previa</value>
+  </data>
+  <data name="ExifLocationFrom" xml:space="preserve">
+    <value>Ubicacion de {0}</value>
+  </data>
+  <data name="ExifPhotoWithoutLocation" xml:space="preserve">
+    <value>{0} no tiene ubicacion GPS</value>
+  </data>
+  <data name="ExifSelectLocationPhoto" xml:space="preserve">
+    <value>Selecciona una foto con ubicacion</value>
+  </data>
+  <data name="PictureFilesFilter" xml:space="preserve">
+    <value>Fotos|*.jpg;*.jpeg;*.heic;*.heif;*.png;*.tif;*.tiff;*.dng;*.cr2;*.cr3;*.nef;*.arw|Todos los ficheros|*.*</value>
+  </data>
+  <data name="ExifConfirmDateFromName" xml:space="preserve">
+    <value>Se pondra la fecha del nombre del fichero a {0} fotos sin fecha EXIF. Se modificaran los ficheros originales. Desea continuar?</value>
+  </data>
+  <data name="ExifSomeWithoutDateInName" xml:space="preserve">
+    <value>{0} fotos marcadas sin fecha no tienen la fecha en el nombre y no se cambiaran.</value>
+  </data>
+  <data name="ExifNoDateInNames" xml:space="preserve">
+    <value>Ninguna de las fotos marcadas sin fecha EXIF tiene la fecha en el nombre</value>
+  </data>
+  <data name="DupGroupTitle" xml:space="preserve">
+    <value>{0} — {1} copias · {2}</value>
+  </data>
+  <data name="DupSummary" xml:space="preserve">
+    <value>{0} grupos · {1} marcadas · {2} a liberar</value>
+  </data>
+  <data name="DupKeepOldest" xml:space="preserve">
+    <value>La mas antigua</value>
+  </data>
+  <data name="DupKeepShortestPath" xml:space="preserve">
+    <value>La de ruta mas corta</value>
+  </data>
+  <data name="DupKeepInFolder" xml:space="preserve">
+    <value>La que este en la carpeta:</value>
+  </data>
+  <data name="DupKeepFirstFound" xml:space="preserve">
+    <value>La primera encontrada</value>
+  </data>
+  <data name="DupGroupsWithoutCopyInFolder" xml:space="preserve">
+    <value>{0} grupos no tienen ninguna copia en la carpeta elegida: no se ha marcado nada en ellos.</value>
+  </data>
+  <data name="MenuKeepThis" xml:space="preserve">
+    <value>Conservar esta (marcar las otras copias)</value>
+  </data>
+  <data name="DupCreated" xml:space="preserve">
+    <value>(creado {0})</value>
+  </data>
+  <data name="FavoriteTitle" xml:space="preserve">
+    <value>Ubicacion favorita</value>
+  </data>
+  <data name="FavoriteNamePrompt" xml:space="preserve">
+    <value>Nombre del lugar (p. ej. Casa):</value>
+  </data>
+  <data name="FavoriteReplace" xml:space="preserve">
+    <value>Ya hay una favorita llamada {0}. Desea cambiar sus coordenadas?</value>
+  </data>
+  <data name="FavoriteDeleteConfirm" xml:space="preserve">
+    <value>Borrar la favorita {0}?</value>
+  </data>
+  <data name="FavoriteSelect" xml:space="preserve">
+    <value>Selecciona una favorita de la lista</value>
+  </data>
+  <data name="FavoriteSaveTooltip" xml:space="preserve">
+    <value>Guardar las coordenadas como favorita</value>
+  </data>
+  <data name="FavoriteDeleteTooltip" xml:space="preserve">
+    <value>Borrar la favorita seleccionada</value>
+  </data>
+  <data name="FavoritesFileTooltip" xml:space="preserve">
+    <value>Guardadas en {0}</value>
+  </data>
+  <data name="ExifLocationFavorite" xml:space="preserve">
+    <value>Favorita: {0}</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+</root>
