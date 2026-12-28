@@ -82,4 +82,4 @@ The settings are in `App.config` (`MediaManager.exe.config` once built):
 | `DefaultDestFolder` | Destination folder shown at startup |
 | `DefaultCultureInfo` | Language at startup (`es-ES` or `en-US`) |
 
-The log is written to `%TMP%\MediaManager.log`.
+The log is written to `logs\MediaManager.log`, in the folder of `MediaManager.exe`.
