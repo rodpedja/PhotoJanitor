@@ -14,8 +14,10 @@ Moves or copies pictures and videos from a source folder to a destination folder
 - Optionally puts the screenshots in a separate `Screenshots` folder, so they do not get mixed with the photos.
 - Never overwrites a file: name collisions get a `_01`, `_02`... suffix.
 
-### Exif Date Edition
-Saves a copy of the JPG pictures in the source folder with the EXIF date taken set to a chosen date and time. Useful for pictures taken with a camera that had the wrong clock.
+### Exif Date and Location
+Fixes the JPG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality.
+- **Date:** for pictures taken with a camera that had the wrong clock. Select a picture whose real date you know and enter that date; the same offset is applied to all the checked pictures, so they keep their order and the time between them. The list shows the new date of each picture before applying it.
+- **Location:** adds GPS coordinates to the checked pictures that do not have them (optionally also replacing existing ones). Copy the coordinates from Google Maps (right click on the map), e.g. `40.4168, -3.7038`. Double click a picture in the list to open its location on the map.
 
 ### Duplicate Finder
 Finds identical files (same content, compared with a SHA-1 hash) in the source folder and its subfolders. The selected copies are sent to the Recycle Bin; the application never lets you delete every copy of a file.

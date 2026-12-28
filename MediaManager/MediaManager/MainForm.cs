@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -61,11 +62,11 @@ namespace MediaManager
             InitializeComponent();
             txtSrcFolder.Text = ConfigurationManager.AppSettings["DefaultSrcFolder"];
             txtDestFolder.Text = ConfigurationManager.AppSettings["DefaultDestFolder"];
-            CultureChanged += (s, e) => UpdateScreenshotColumnHeaders();
-            UpdateScreenshotColumnHeaders();
+            CultureChanged += (s, e) => UpdateColumnHeaders();
+            UpdateColumnHeaders();
             _frmProgBar.CancelRequested += (s, e) =>
             {
-                foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWScreenshots })
+                foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWScreenshots, backGroundWExifLoad, backGroundWExifApply })
                 {
                     if (worker.IsBusy)
                     {
@@ -328,9 +329,29 @@ namespace MediaManager
 
         #endregion
 
-        #region Exif Date Edition
+        #region Exif Date and Location
 
-        private void btnAdjustTime_Click(object sender, EventArgs e)
+        private const string ExifDateFormat = "yyyy-MM-dd HH:mm:ss";
+
+        /// <summary>
+        /// Change applied by backGroundWExifApply: a date offset or a location.
+        /// </summary>
+        private class ExifUpdate
+        {
+            public List<string> Paths;
+            public TimeSpan? Offset;
+            public double Latitude;
+            public double Longitude;
+        }
+
+        private class ExifUpdateResult
+        {
+            public bool DatesChanged;
+            public readonly List<ExifPhoto> Updated = new List<ExifPhoto>();
+            public int Errors;
+        }
+
+        private void btnLoadExif_Click(object sender, EventArgs e)
         {
             if (!Directory.Exists(txtSrcFolder.Text))
             {
@@ -338,83 +359,309 @@ namespace MediaManager
                 return;
             }
 
-            var year = (int) nudYear.Value;
-            var month = (int) nudMonth.Value;
-            if (nudDay.Value > DateTime.DaysInMonth(year, month))
+            lvExif.Items.Clear();
+            UpdateExifReference();
+            backGroundWExifLoad.RunWorkerAsync(Tuple.Create(txtSrcFolder.Text, chkExifSubdirs.Checked));
+            ShowProgressDialog();
+        }
+
+        private void backGroundWExifLoad_DoWork(object sender, DoWorkEventArgs e)
+        {
+            var args = (Tuple<string, bool>) e.Argument;
+            ReportSearchingFiles(backGroundWExifLoad, args.Item1);
+            // Only JPG pictures can be modified without recompressing them
+            var files = GetFiles(args.Item1, new[] { "jpg", "jpeg" }, args.Item2);
+
+            var photos = new List<ExifPhoto>();
+            for (var i = 0; i < files.Count && !backGroundWExifLoad.CancellationPending; i++)
             {
-                MessageBox.Show(GetString("InvalidDate"));
+                backGroundWExifLoad.ReportProgress((i + 1) * 100 / files.Count, Tuple.Create(
+                    string.Format(GetString("ProgressReadingExif"), i + 1, files.Count),
+                    GetRelativePath(args.Item1, files[i].FullName)));
+                try
+                {
+                    photos.Add(ExifEditor.Read(files[i].FullName));
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"Could not read the EXIF of {files[i].FullName}", ex);
+                }
+            }
+            e.Result = photos;
+        }
+
+        private void backGroundWExifLoad_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            ShowWorkerProgress(e);
+        }
+
+        private void backGroundWExifLoad_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            _frmProgBar.Finish();
+
+            if (e.Error != null)
+            {
+                ShowError(e.Error);
                 return;
             }
-            var targetDate = new DateTime(year, month, (int) nudDay.Value, (int) nudHours.Value, (int) nudMinutes.Value, 0);
 
-            var dInfo = new DirectoryInfo(txtSrcFolder.Text);
-            var files = dInfo.GetFiles("*.jpg", SearchOption.TopDirectoryOnly);
-            if (files.Length == 0)
+            var photos = (List<ExifPhoto>) e.Result;
+            if (photos.Count == 0)
             {
                 MessageBox.Show(string.Format(GetString("MesDialogNoFiles"), txtSrcFolder.Text));
                 return;
             }
 
-            var modified = 0;
-            Cursor = Cursors.WaitCursor;
-            try
+            lvExif.BeginUpdate();
+            // Sorted by date, so the pictures of the same camera and day stay together
+            foreach (var photo in photos.OrderBy(p => p.DateTaken ?? DateTime.MaxValue).ThenBy(p => p.Path))
             {
-                for (var count = 0; count < files.Length; count++)
+                var item = new ListViewItem(GetRelativePath(txtSrcFolder.Text, photo.Path))
                 {
-                    if (ChangeDateTaken(files[count].FullName, targetDate, count))
-                    {
-                        modified++;
-                    }
-                }
+                    ToolTipText = photo.Path
+                };
+                item.SubItems.Add(string.Empty);
+                item.SubItems.Add(string.Empty);
+                item.SubItems.Add(string.Empty);
+                SetExifItem(item, photo);
+                item.Checked = true;
+                lvExif.Items.Add(item);
             }
-            finally
-            {
-                Cursor = Cursors.Default;
-            }
-            MessageBox.Show(string.Format(GetString("ExifCompleted"), modified, files.Length - modified));
+            lvExif.EndUpdate();
+        }
+
+        private void SetExifItem(ListViewItem item, ExifPhoto photo)
+        {
+            item.Tag = photo;
+            item.SubItems[1].Text = photo.DateTaken?.ToString(ExifDateFormat) ?? "-";
+            item.SubItems[3].Text = photo.HasLocation
+                ? ExifEditor.FormatCoordinates(photo.Latitude.Value, photo.Longitude.Value)
+                : "-";
+            UpdateExifNewDate(item);
+        }
+
+        private ExifPhoto GetExifReference()
+        {
+            return lvExif.SelectedItems.Count == 1 ? (ExifPhoto) lvExif.SelectedItems[0].Tag : null;
+        }
+
+        private TimeSpan GetExifOffset()
+        {
+            var reference = GetExifReference();
+            return reference?.DateTaken == null || !dtpExifCorrectDate.Enabled
+                ? TimeSpan.Zero
+                : dtpExifCorrectDate.Value - reference.DateTaken.Value;
+        }
+
+        private List<ExifPhoto> GetCheckedExifPhotos()
+        {
+            return lvExif.CheckedItems.Cast<ListViewItem>().Select(i => (ExifPhoto) i.Tag).ToList();
         }
 
         /// <summary>
-        /// Saves a copy of the picture with the EXIF DateTimeOriginal (0x9003) and DateTimeDigitized (0x9004) set to targetDate.
+        /// Shows the date each checked picture will have with the current offset.
         /// </summary>
-        public bool ChangeDateTaken(string path, DateTime targetDate, int counter)
+        private void UpdateExifNewDate(ListViewItem item)
         {
-            try
+            var photo = (ExifPhoto) item.Tag;
+            var offset = GetExifOffset();
+            item.SubItems[2].Text = item.Checked && photo?.DateTaken != null && offset != TimeSpan.Zero
+                ? (photo.DateTaken.Value + offset).ToString(ExifDateFormat)
+                : string.Empty;
+        }
+
+        private void UpdateExifReference()
+        {
+            var reference = GetExifReference();
+            var hasDate = reference?.DateTaken != null;
+
+            if (reference == null)
             {
-                using (var theImage = new Bitmap(path))
-                {
-                    var dateProperties = theImage.PropertyItems.Where(p => p.Id == 0x9003 || p.Id == 0x9004).ToList();
-                    if (dateProperties.Count == 0)
-                    {
-                        Log.Warn($"{path} has no EXIF date, it was not modified");
-                        return false;
-                    }
-
-                    // EXIF dates are ASCII "yyyy:MM:dd HH:mm:ss" ended with \0. ':' must not depend on the culture.
-                    var value = Encoding.ASCII.GetBytes(
-                        targetDate.ToString("yyyy:MM:dd HH:mm:ss", CultureInfo.InvariantCulture) + '\0');
-                    foreach (var property in dateProperties)
-                    {
-                        property.Value = value;
-                        property.Len = value.Length;
-                        theImage.SetPropertyItem(property);
-                    }
-
-                    var newPath = Path.Combine(Path.GetDirectoryName(path),
-                        targetDate.ToString("yyyyMMddHHmm") + counter + "_datechanged" + Path.GetExtension(path));
-                    theImage.Save(newPath);
-                }
-                return true;
+                lblExifReference.Text = GetString("ExifSelectReference");
             }
-            catch (Exception ex)
+            else if (hasDate)
             {
-                Log.Error($"Error changing the date of {path}", ex);
-                return false;
+                lblExifReference.Text = string.Format(GetString("ExifReference"),
+                    Path.GetFileName(reference.Path), reference.DateTaken.Value.ToString(ExifDateFormat));
+            }
+            else
+            {
+                lblExifReference.Text = string.Format(GetString("ExifReferenceNoDate"), Path.GetFileName(reference.Path));
+            }
+
+            // The real date starts as the current one, so the offset is zero until the user changes it
+            if (hasDate)
+            {
+                dtpExifCorrectDate.Value = reference.DateTaken.Value;
+            }
+            dtpExifCorrectDate.Enabled = hasDate;
+            btnExifApplyDate.Enabled = hasDate;
+            UpdateExifOffset();
+        }
+
+        private void UpdateExifOffset()
+        {
+            lblExifOffset.Text = string.Format(GetString("ExifOffset"), ExifEditor.FormatOffset(GetExifOffset()));
+            lvExif.BeginUpdate();
+            foreach (ListViewItem item in lvExif.Items)
+            {
+                UpdateExifNewDate(item);
+            }
+            lvExif.EndUpdate();
+        }
+
+        private void lvExif_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateExifReference();
+        }
+
+        private void lvExif_ItemChecked(object sender, ItemCheckedEventArgs e)
+        {
+            UpdateExifNewDate(e.Item);
+        }
+
+        private void dtpExifCorrectDate_ValueChanged(object sender, EventArgs e)
+        {
+            UpdateExifOffset();
+        }
+
+        private void lvExif_DoubleClick(object sender, EventArgs e)
+        {
+            var photo = GetExifReference();
+            if (photo != null && photo.HasLocation)
+            {
+                Process.Start(ExifEditor.GetMapUrl(photo.Latitude.Value, photo.Longitude.Value));
             }
         }
 
-        private void nudMinutes_ValueChanged(object sender, EventArgs e)
+        private void btnExifShowMap_Click(object sender, EventArgs e)
         {
+            if (!ExifEditor.TryParseCoordinates(txtExifCoordinates.Text, out var latitude, out var longitude))
+            {
+                MessageBox.Show(GetString("InvalidCoordinates"));
+                return;
+            }
+            Process.Start(ExifEditor.GetMapUrl(latitude, longitude));
+        }
+
+        private void btnExifApplyDate_Click(object sender, EventArgs e)
+        {
+            var offset = GetExifOffset();
+            var paths = GetCheckedExifPhotos().Where(p => p.DateTaken.HasValue).Select(p => p.Path).ToList();
+            if (offset == TimeSpan.Zero || paths.Count == 0)
+            {
+                MessageBox.Show(GetString("ExifNothingToChange"));
+                return;
+            }
+
+            if (MessageBox.Show(
+                    string.Format(GetString("MesDialogExifDateModification"), ExifEditor.FormatOffset(offset), paths.Count),
+                    GetString("TitleExifDateConfirmation"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            backGroundWExifApply.RunWorkerAsync(new ExifUpdate { Paths = paths, Offset = offset });
+            ShowProgressDialog();
+        }
+
+        private void btnExifApplyLocation_Click(object sender, EventArgs e)
+        {
+            if (!ExifEditor.TryParseCoordinates(txtExifCoordinates.Text, out var latitude, out var longitude))
+            {
+                MessageBox.Show(GetString("InvalidCoordinates"));
+                return;
+            }
+
+            var paths = GetCheckedExifPhotos()
+                .Where(p => chkExifOverwriteLocation.Checked || !p.HasLocation)
+                .Select(p => p.Path)
+                .ToList();
+            if (paths.Count == 0)
+            {
+                MessageBox.Show(GetString("ExifNothingToChange"));
+                return;
+            }
+
+            if (MessageBox.Show(
+                    string.Format(GetString("ExifConfirmLocation"), ExifEditor.FormatCoordinates(latitude, longitude), paths.Count),
+                    Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            backGroundWExifApply.RunWorkerAsync(new ExifUpdate { Paths = paths, Latitude = latitude, Longitude = longitude });
+            ShowProgressDialog();
+        }
+
+        private void backGroundWExifApply_DoWork(object sender, DoWorkEventArgs e)
+        {
+            var update = (ExifUpdate) e.Argument;
+            var result = new ExifUpdateResult { DatesChanged = update.Offset.HasValue };
+
+            for (var i = 0; i < update.Paths.Count && !backGroundWExifApply.CancellationPending; i++)
+            {
+                var path = update.Paths[i];
+                backGroundWExifApply.ReportProgress((i + 1) * 100 / update.Paths.Count, Tuple.Create(
+                    string.Format(GetString("ProgressSavingExif"), i + 1, update.Paths.Count),
+                    Path.GetFileName(path)));
+                try
+                {
+                    if (update.Offset.HasValue)
+                    {
+                        ExifEditor.ShiftDates(path, update.Offset.Value);
+                        Log.Info($"Date shifted {ExifEditor.FormatOffset(update.Offset.Value)}: {path}");
+                    }
+                    else
+                    {
+                        ExifEditor.SetLocation(path, update.Latitude, update.Longitude);
+                        Log.Info($"Location {ExifEditor.FormatCoordinates(update.Latitude, update.Longitude)} added: {path}");
+                    }
+                    result.Updated.Add(ExifEditor.Read(path));
+                }
+                catch (Exception ex)
+                {
+                    result.Errors++;
+                    Log.Error($"Could not update the EXIF of {path}", ex);
+                }
+            }
+            e.Result = result;
+        }
+
+        private void backGroundWExifApply_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            ShowWorkerProgress(e);
+        }
+
+        private void backGroundWExifApply_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            _frmProgBar.Finish();
+
+            if (e.Error != null)
+            {
+                ShowError(e.Error);
+                return;
+            }
+
+            var result = (ExifUpdateResult) e.Result;
+            var updated = result.Updated.ToDictionary(p => p.Path, StringComparer.OrdinalIgnoreCase);
+            lvExif.BeginUpdate();
+            foreach (ListViewItem item in lvExif.Items)
+            {
+                if (updated.TryGetValue(((ExifPhoto) item.Tag).Path, out var photo))
+                {
+                    SetExifItem(item, photo);
+                }
+            }
+            lvExif.EndUpdate();
+
+            if (result.DatesChanged)
+            {
+                // The reference now has the corrected date, so the offset goes back to zero
+                UpdateExifReference();
+            }
+
+            MessageBox.Show(string.Format(GetString("ExifCompleted"), result.Updated.Count, result.Errors));
         }
 
         #endregion
@@ -584,10 +831,19 @@ namespace MediaManager
 
         #region Screenshots
 
-        private void UpdateScreenshotColumnHeaders()
+        private void UpdateColumnHeaders()
         {
             colScreenshotFile.Text = GetString("ColumnFile");
             colScreenshotReason.Text = GetString("ColumnReason");
+            colExifFile.Text = GetString("ColumnFile");
+            colExifDate.Text = GetString("ColumnDateTaken");
+            colExifNewDate.Text = GetString("ColumnNewDate");
+            colExifLocation.Text = GetString("ColumnLocation");
+            if (lvExif.Items.Count == 0)
+            {
+                lblExifReference.Text = GetString("ExifSelectReference");
+            }
+            lblExifOffset.Text = string.Format(GetString("ExifOffset"), ExifEditor.FormatOffset(GetExifOffset()));
         }
 
         private string GetReasonText(ScreenshotReason reason)

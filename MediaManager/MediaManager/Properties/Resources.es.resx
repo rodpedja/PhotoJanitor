@@ -125,7 +125,7 @@ La herramienta fue publicada por primera vez por Rodrigo Garcia en 2015, y desde
 Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por el año y mes en que fueron hechas. También permite modificar la informacion EXIF de captura y detectar duplicados.</value>
   </data>
   <data name="MesDialogExifDateModification" xml:space="preserve">
-    <value>Se aplicara un intervalo de tiempo de {0} a todas las fotos de la carpeta Origen.  Desea continuar?</value>
+    <value>Se aplicara un desfase de {0} a {1} fotos. Se modificaran los ficheros originales. Desea continuar?</value>
   </data>
   <data name="MesDialogNoFiles" xml:space="preserve">
     <value>No se encontraron ficheros con la extension .jpg en la carpeta {0}</value>
@@ -145,11 +145,8 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="SortCompleted" xml:space="preserve">
     <value>{0} ficheros procesados ({1} capturas de pantalla separadas). Errores: {2}. Consulta el log para mas detalles.</value>
   </data>
-  <data name="InvalidDate" xml:space="preserve">
-    <value>La fecha seleccionada no existe</value>
-  </data>
   <data name="ExifCompleted" xml:space="preserve">
-    <value>{0} fotos guardadas con la nueva fecha. {1} fotos omitidas (sin fecha EXIF o con error).</value>
+    <value>{0} fotos actualizadas. Errores: {1}.</value>
   </data>
   <data name="MesDialogConfirmDelete" xml:space="preserve">
     <value>Se enviaran {0} ficheros a la Papelera de reciclaje. Desea continuar?</value>
@@ -204,5 +201,41 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   </data>
   <data name="ProgressCompleted" xml:space="preserve">
     <value>{0} % completado</value>
+  </data>
+  <data name="ProgressReadingExif" xml:space="preserve">
+    <value>Leyendo {0} de {1}</value>
+  </data>
+  <data name="ProgressSavingExif" xml:space="preserve">
+    <value>Guardando {0} de {1}</value>
+  </data>
+  <data name="ExifSelectReference" xml:space="preserve">
+    <value>Selecciona en la lista una foto de la que sepas la fecha real</value>
+  </data>
+  <data name="ExifReference" xml:space="preserve">
+    <value>Referencia: {0} ({1})</value>
+  </data>
+  <data name="ExifReferenceNoDate" xml:space="preserve">
+    <value>{0} no tiene fecha EXIF, selecciona otra foto</value>
+  </data>
+  <data name="ExifOffset" xml:space="preserve">
+    <value>Desfase: {0}</value>
+  </data>
+  <data name="ExifNothingToChange" xml:space="preserve">
+    <value>No hay nada que cambiar en las fotos marcadas</value>
+  </data>
+  <data name="InvalidCoordinates" xml:space="preserve">
+    <value>Las coordenadas no son validas. Copialas de Google Maps, por ejemplo: 40.4168, -3.7038</value>
+  </data>
+  <data name="ExifConfirmLocation" xml:space="preserve">
+    <value>Se anadira la ubicacion {0} a {1} fotos. Se modificaran los ficheros originales. Desea continuar?</value>
+  </data>
+  <data name="ColumnDateTaken" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="ColumnNewDate" xml:space="preserve">
+    <value>Nueva fecha</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Ubicacion</value>
   </data>
 </root>

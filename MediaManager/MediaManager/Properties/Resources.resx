@@ -125,7 +125,7 @@ The tool was first released by Rodrigo Garcia in 2015, and since then has receiv
 It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken. It also allows you to modify the date taken EXIF info and to detect duplicates</value>
   </data>
   <data name="MesDialogExifDateModification" xml:space="preserve">
-    <value>A time span of {0} will be applied to all the pictures in the source folder. Do you want to continue ?</value>
+    <value>A time span of {0} will be applied to {1} pictures. The original files will be modified. Do you want to continue?</value>
   </data>
   <data name="MesDialogNoFiles" xml:space="preserve">
     <value>No files with the extension jpg found on the folder {0}</value>
@@ -145,11 +145,8 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="SortCompleted" xml:space="preserve">
     <value>{0} files processed ({1} screenshots separated). Errors: {2}. See the log for details.</value>
   </data>
-  <data name="InvalidDate" xml:space="preserve">
-    <value>The selected date does not exist</value>
-  </data>
   <data name="ExifCompleted" xml:space="preserve">
-    <value>{0} pictures saved with the new date. {1} pictures were skipped (no EXIF date or error).</value>
+    <value>{0} pictures updated. Errors: {1}.</value>
   </data>
   <data name="MesDialogConfirmDelete" xml:space="preserve">
     <value>{0} files will be sent to the Recycle Bin. Do you want to continue?</value>
@@ -204,5 +201,41 @@ It is a simple c# application that allows you to organize your pictures in folde
   </data>
   <data name="ProgressCompleted" xml:space="preserve">
     <value>{0} % completed</value>
+  </data>
+  <data name="ProgressReadingExif" xml:space="preserve">
+    <value>Reading {0} of {1}</value>
+  </data>
+  <data name="ProgressSavingExif" xml:space="preserve">
+    <value>Saving {0} of {1}</value>
+  </data>
+  <data name="ExifSelectReference" xml:space="preserve">
+    <value>Select in the list a picture whose real date you know</value>
+  </data>
+  <data name="ExifReference" xml:space="preserve">
+    <value>Reference: {0} ({1})</value>
+  </data>
+  <data name="ExifReferenceNoDate" xml:space="preserve">
+    <value>{0} has no EXIF date, select another picture</value>
+  </data>
+  <data name="ExifOffset" xml:space="preserve">
+    <value>Offset: {0}</value>
+  </data>
+  <data name="ExifNothingToChange" xml:space="preserve">
+    <value>There is nothing to change in the checked pictures</value>
+  </data>
+  <data name="InvalidCoordinates" xml:space="preserve">
+    <value>The coordinates are not valid. Copy them from Google Maps, for example: 40.4168, -3.7038</value>
+  </data>
+  <data name="ExifConfirmLocation" xml:space="preserve">
+    <value>The location {0} will be added to {1} pictures. The original files will be modified. Do you want to continue?</value>
+  </data>
+  <data name="ColumnDateTaken" xml:space="preserve">
+    <value>Date taken</value>
+  </data>
+  <data name="ColumnNewDate" xml:space="preserve">
+    <value>New date</value>
+  </data>
+  <data name="ColumnLocation" xml:space="preserve">
+    <value>Location</value>
   </data>
 </root>

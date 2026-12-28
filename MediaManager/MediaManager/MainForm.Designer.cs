@@ -45,18 +45,27 @@
             this.rdbPictures = new System.Windows.Forms.RadioButton();
             this.chkIncludeSubdirectories = new System.Windows.Forms.CheckBox();
             this.tabExifDateChange = new System.Windows.Forms.TabPage();
-            this.gbDesiredDate = new System.Windows.Forms.GroupBox();
-            this.nudYear = new System.Windows.Forms.NumericUpDown();
-            this.lblMinute = new System.Windows.Forms.Label();
-            this.nudHours = new System.Windows.Forms.NumericUpDown();
-            this.lblHour = new System.Windows.Forms.Label();
-            this.nudMinutes = new System.Windows.Forms.NumericUpDown();
-            this.lblDay = new System.Windows.Forms.Label();
-            this.lblYear = new System.Windows.Forms.Label();
-            this.nudDay = new System.Windows.Forms.NumericUpDown();
-            this.nudMonth = new System.Windows.Forms.NumericUpDown();
-            this.lblMonth = new System.Windows.Forms.Label();
-            this.btnAdjustTime = new System.Windows.Forms.Button();
+            this.btnLoadExif = new System.Windows.Forms.Button();
+            this.chkExifSubdirs = new System.Windows.Forms.CheckBox();
+            this.lvExif = new System.Windows.Forms.ListView();
+            this.colExifFile = new System.Windows.Forms.ColumnHeader();
+            this.colExifDate = new System.Windows.Forms.ColumnHeader();
+            this.colExifNewDate = new System.Windows.Forms.ColumnHeader();
+            this.colExifLocation = new System.Windows.Forms.ColumnHeader();
+            this.gbExifDate = new System.Windows.Forms.GroupBox();
+            this.lblExifReference = new System.Windows.Forms.Label();
+            this.lblExifCorrectDate = new System.Windows.Forms.Label();
+            this.dtpExifCorrectDate = new System.Windows.Forms.DateTimePicker();
+            this.lblExifOffset = new System.Windows.Forms.Label();
+            this.btnExifApplyDate = new System.Windows.Forms.Button();
+            this.gbExifLocation = new System.Windows.Forms.GroupBox();
+            this.lblExifCoordinates = new System.Windows.Forms.Label();
+            this.txtExifCoordinates = new System.Windows.Forms.TextBox();
+            this.btnExifShowMap = new System.Windows.Forms.Button();
+            this.chkExifOverwriteLocation = new System.Windows.Forms.CheckBox();
+            this.btnExifApplyLocation = new System.Windows.Forms.Button();
+            this.backGroundWExifLoad = new System.ComponentModel.BackgroundWorker();
+            this.backGroundWExifApply = new System.ComponentModel.BackgroundWorker();
             this.tabDupFinder = new System.Windows.Forms.TabPage();
             this.btnSelectAll = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
@@ -90,12 +99,8 @@
             this.tabControl1.SuspendLayout();
             this.tabSortRenaming.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
-            this.gbDesiredDate.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudYear)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudHours)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudMinutes)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudDay)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudMonth)).BeginInit();
+            this.gbExifDate.SuspendLayout();
+            this.gbExifLocation.SuspendLayout();
             this.tabDupFinder.SuspendLayout();
             this.panel1.SuspendLayout();
             this.menuStrip2.SuspendLayout();
@@ -271,192 +276,219 @@
             // 
             // tabExifDateChange
             // 
-            this.tabExifDateChange.Controls.Add(this.gbDesiredDate);
-            this.tabExifDateChange.Controls.Add(this.btnAdjustTime);
+            this.tabExifDateChange.Controls.Add(this.gbExifLocation);
+            this.tabExifDateChange.Controls.Add(this.gbExifDate);
+            this.tabExifDateChange.Controls.Add(this.lvExif);
+            this.tabExifDateChange.Controls.Add(this.chkExifSubdirs);
+            this.tabExifDateChange.Controls.Add(this.btnLoadExif);
             this.tabExifDateChange.Location = new System.Drawing.Point(4, 22);
             this.tabExifDateChange.Margin = new System.Windows.Forms.Padding(2);
             this.tabExifDateChange.Name = "tabExifDateChange";
             this.tabExifDateChange.Padding = new System.Windows.Forms.Padding(2);
             this.tabExifDateChange.Size = new System.Drawing.Size(627, 398);
             this.tabExifDateChange.TabIndex = 1;
-            this.tabExifDateChange.Text = "Exif Date Edition";
+            this.tabExifDateChange.Text = "Exif Date and Location";
             this.tabExifDateChange.UseVisualStyleBackColor = true;
-            // 
-            // gbDesiredDate
-            // 
-            this.gbDesiredDate.Controls.Add(this.nudYear);
-            this.gbDesiredDate.Controls.Add(this.lblMinute);
-            this.gbDesiredDate.Controls.Add(this.nudHours);
-            this.gbDesiredDate.Controls.Add(this.lblHour);
-            this.gbDesiredDate.Controls.Add(this.nudMinutes);
-            this.gbDesiredDate.Controls.Add(this.lblDay);
-            this.gbDesiredDate.Controls.Add(this.lblYear);
-            this.gbDesiredDate.Controls.Add(this.nudDay);
-            this.gbDesiredDate.Controls.Add(this.nudMonth);
-            this.gbDesiredDate.Controls.Add(this.lblMonth);
-            this.gbDesiredDate.Location = new System.Drawing.Point(13, 5);
-            this.gbDesiredDate.Name = "gbDesiredDate";
-            this.gbDesiredDate.Size = new System.Drawing.Size(175, 170);
-            this.gbDesiredDate.TabIndex = 16;
-            this.gbDesiredDate.TabStop = false;
-            this.gbDesiredDate.Text = "Target Date";
-            // 
-            // nudYear
-            // 
-            this.nudYear.Location = new System.Drawing.Point(57, 29);
-            this.nudYear.Margin = new System.Windows.Forms.Padding(2);
-            this.nudYear.Maximum = new decimal(new int[] {
-            2500,
-            0,
-            0,
-            0});
-            this.nudYear.Minimum = new decimal(new int[] {
-            1900,
-            0,
-            0,
-            0});
-            this.nudYear.Name = "nudYear";
-            this.nudYear.Size = new System.Drawing.Size(80, 20);
-            this.nudYear.TabIndex = 9;
-            this.nudYear.Value = new decimal(new int[] {
-            2020,
-            0,
-            0,
-            0});
-            // 
-            // lblMinute
-            // 
-            this.lblMinute.AutoSize = true;
-            this.lblMinute.Location = new System.Drawing.Point(15, 127);
-            this.lblMinute.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblMinute.Name = "lblMinute";
-            this.lblMinute.Size = new System.Drawing.Size(39, 13);
-            this.lblMinute.TabIndex = 15;
-            this.lblMinute.Text = "Minute";
-            // 
-            // nudHours
-            // 
-            this.nudHours.Location = new System.Drawing.Point(57, 101);
-            this.nudHours.Margin = new System.Windows.Forms.Padding(2);
-            this.nudHours.Maximum = new decimal(new int[] {
-            23,
-            0,
-            0,
-            0});
-            this.nudHours.Name = "nudHours";
-            this.nudHours.Size = new System.Drawing.Size(80, 20);
-            this.nudHours.TabIndex = 6;
-            // 
-            // lblHour
-            // 
-            this.lblHour.AutoSize = true;
-            this.lblHour.Location = new System.Drawing.Point(24, 103);
-            this.lblHour.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblHour.Name = "lblHour";
-            this.lblHour.Size = new System.Drawing.Size(30, 13);
-            this.lblHour.TabIndex = 14;
-            this.lblHour.Text = "Hour";
-            // 
-            // nudMinutes
-            // 
-            this.nudMinutes.Location = new System.Drawing.Point(57, 125);
-            this.nudMinutes.Margin = new System.Windows.Forms.Padding(2);
-            this.nudMinutes.Maximum = new decimal(new int[] {
-            59,
-            0,
-            0,
-            0});
-            this.nudMinutes.Name = "nudMinutes";
-            this.nudMinutes.Size = new System.Drawing.Size(80, 20);
-            this.nudMinutes.TabIndex = 7;
-            this.nudMinutes.ValueChanged += new System.EventHandler(this.nudMinutes_ValueChanged);
-            // 
-            // lblDay
-            // 
-            this.lblDay.AutoSize = true;
-            this.lblDay.Location = new System.Drawing.Point(24, 79);
-            this.lblDay.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblDay.Name = "lblDay";
-            this.lblDay.Size = new System.Drawing.Size(26, 13);
-            this.lblDay.TabIndex = 13;
-            this.lblDay.Text = "Day";
-            // 
-            // lblYear
-            // 
-            this.lblYear.AutoSize = true;
-            this.lblYear.Location = new System.Drawing.Point(21, 31);
-            this.lblYear.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblYear.Name = "lblYear";
-            this.lblYear.Size = new System.Drawing.Size(29, 13);
-            this.lblYear.TabIndex = 8;
-            this.lblYear.Text = "Year";
-            // 
-            // nudDay
-            // 
-            this.nudDay.Location = new System.Drawing.Point(57, 77);
-            this.nudDay.Margin = new System.Windows.Forms.Padding(2);
-            this.nudDay.Maximum = new decimal(new int[] {
-            31,
-            0,
-            0,
-            0});
-            this.nudDay.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.nudDay.Name = "nudDay";
-            this.nudDay.Size = new System.Drawing.Size(80, 20);
-            this.nudDay.TabIndex = 12;
-            this.nudDay.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // nudMonth
-            // 
-            this.nudMonth.Location = new System.Drawing.Point(57, 53);
-            this.nudMonth.Margin = new System.Windows.Forms.Padding(2);
-            this.nudMonth.Maximum = new decimal(new int[] {
-            12,
-            0,
-            0,
-            0});
-            this.nudMonth.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.nudMonth.Name = "nudMonth";
-            this.nudMonth.Size = new System.Drawing.Size(80, 20);
-            this.nudMonth.TabIndex = 10;
-            this.nudMonth.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // lblMonth
-            // 
-            this.lblMonth.AutoSize = true;
-            this.lblMonth.Location = new System.Drawing.Point(17, 55);
-            this.lblMonth.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblMonth.Name = "lblMonth";
-            this.lblMonth.Size = new System.Drawing.Size(37, 13);
-            this.lblMonth.TabIndex = 11;
-            this.lblMonth.Text = "Month";
-            // 
-            // btnAdjustTime
-            // 
-            this.btnAdjustTime.Location = new System.Drawing.Point(13, 180);
-            this.btnAdjustTime.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAdjustTime.Name = "btnAdjustTime";
-            this.btnAdjustTime.Size = new System.Drawing.Size(175, 25);
-            this.btnAdjustTime.TabIndex = 4;
-            this.btnAdjustTime.Text = "Adjust DateTime";
-            this.btnAdjustTime.UseVisualStyleBackColor = true;
-            this.btnAdjustTime.Click += new System.EventHandler(this.btnAdjustTime_Click);
+            //
+            // btnLoadExif
+            //
+            this.btnLoadExif.Location = new System.Drawing.Point(13, 8);
+            this.btnLoadExif.Name = "btnLoadExif";
+            this.btnLoadExif.Size = new System.Drawing.Size(162, 25);
+            this.btnLoadExif.TabIndex = 0;
+            this.btnLoadExif.Text = "Load Pictures";
+            this.btnLoadExif.UseVisualStyleBackColor = true;
+            this.btnLoadExif.Click += new System.EventHandler(this.btnLoadExif_Click);
+            //
+            // chkExifSubdirs
+            //
+            this.chkExifSubdirs.AutoSize = true;
+            this.chkExifSubdirs.Checked = true;
+            this.chkExifSubdirs.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkExifSubdirs.Location = new System.Drawing.Point(185, 12);
+            this.chkExifSubdirs.Name = "chkExifSubdirs";
+            this.chkExifSubdirs.Size = new System.Drawing.Size(135, 17);
+            this.chkExifSubdirs.TabIndex = 1;
+            this.chkExifSubdirs.Text = "Include Subdirectories";
+            this.chkExifSubdirs.UseVisualStyleBackColor = true;
+            //
+            // lvExif
+            //
+            this.lvExif.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lvExif.CheckBoxes = true;
+            this.lvExif.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.colExifFile,
+            this.colExifDate,
+            this.colExifNewDate,
+            this.colExifLocation});
+            this.lvExif.FullRowSelect = true;
+            this.lvExif.HideSelection = false;
+            this.lvExif.Location = new System.Drawing.Point(13, 38);
+            this.lvExif.MultiSelect = false;
+            this.lvExif.Name = "lvExif";
+            this.lvExif.ShowItemToolTips = true;
+            this.lvExif.Size = new System.Drawing.Size(600, 180);
+            this.lvExif.TabIndex = 2;
+            this.lvExif.UseCompatibleStateImageBehavior = false;
+            this.lvExif.View = System.Windows.Forms.View.Details;
+            this.lvExif.ItemChecked += new System.Windows.Forms.ItemCheckedEventHandler(this.lvExif_ItemChecked);
+            this.lvExif.SelectedIndexChanged += new System.EventHandler(this.lvExif_SelectedIndexChanged);
+            this.lvExif.DoubleClick += new System.EventHandler(this.lvExif_DoubleClick);
+            //
+            // colExifFile
+            //
+            this.colExifFile.Text = "File";
+            this.colExifFile.Width = 230;
+            //
+            // colExifDate
+            //
+            this.colExifDate.Text = "Date taken";
+            this.colExifDate.Width = 125;
+            //
+            // colExifNewDate
+            //
+            this.colExifNewDate.Text = "New date";
+            this.colExifNewDate.Width = 125;
+            //
+            // colExifLocation
+            //
+            this.colExifLocation.Text = "Location";
+            this.colExifLocation.Width = 110;
+            //
+            // gbExifDate
+            //
+            this.gbExifDate.Controls.Add(this.btnExifApplyDate);
+            this.gbExifDate.Controls.Add(this.lblExifOffset);
+            this.gbExifDate.Controls.Add(this.dtpExifCorrectDate);
+            this.gbExifDate.Controls.Add(this.lblExifCorrectDate);
+            this.gbExifDate.Controls.Add(this.lblExifReference);
+            this.gbExifDate.Location = new System.Drawing.Point(13, 222);
+            this.gbExifDate.Name = "gbExifDate";
+            this.gbExifDate.Size = new System.Drawing.Size(300, 150);
+            this.gbExifDate.TabIndex = 3;
+            this.gbExifDate.TabStop = false;
+            this.gbExifDate.Text = "Correct the date";
+            //
+            // lblExifReference
+            //
+            this.lblExifReference.Location = new System.Drawing.Point(8, 18);
+            this.lblExifReference.Name = "lblExifReference";
+            this.lblExifReference.Size = new System.Drawing.Size(284, 30);
+            this.lblExifReference.TabIndex = 0;
+            //
+            // lblExifCorrectDate
+            //
+            this.lblExifCorrectDate.AutoSize = true;
+            this.lblExifCorrectDate.Location = new System.Drawing.Point(8, 52);
+            this.lblExifCorrectDate.Name = "lblExifCorrectDate";
+            this.lblExifCorrectDate.Size = new System.Drawing.Size(135, 13);
+            this.lblExifCorrectDate.TabIndex = 1;
+            this.lblExifCorrectDate.Text = "Real date of that picture:";
+            //
+            // dtpExifCorrectDate
+            //
+            this.dtpExifCorrectDate.CustomFormat = "yyyy-MM-dd HH:mm:ss";
+            this.dtpExifCorrectDate.Enabled = false;
+            this.dtpExifCorrectDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpExifCorrectDate.Location = new System.Drawing.Point(8, 68);
+            this.dtpExifCorrectDate.Name = "dtpExifCorrectDate";
+            this.dtpExifCorrectDate.Size = new System.Drawing.Size(180, 20);
+            this.dtpExifCorrectDate.TabIndex = 2;
+            this.dtpExifCorrectDate.ValueChanged += new System.EventHandler(this.dtpExifCorrectDate_ValueChanged);
+            //
+            // lblExifOffset
+            //
+            this.lblExifOffset.Location = new System.Drawing.Point(8, 94);
+            this.lblExifOffset.Name = "lblExifOffset";
+            this.lblExifOffset.Size = new System.Drawing.Size(284, 15);
+            this.lblExifOffset.TabIndex = 3;
+            //
+            // btnExifApplyDate
+            //
+            this.btnExifApplyDate.Enabled = false;
+            this.btnExifApplyDate.Location = new System.Drawing.Point(8, 116);
+            this.btnExifApplyDate.Name = "btnExifApplyDate";
+            this.btnExifApplyDate.Size = new System.Drawing.Size(284, 25);
+            this.btnExifApplyDate.TabIndex = 4;
+            this.btnExifApplyDate.Text = "Apply to checked pictures";
+            this.btnExifApplyDate.UseVisualStyleBackColor = true;
+            this.btnExifApplyDate.Click += new System.EventHandler(this.btnExifApplyDate_Click);
+            //
+            // gbExifLocation
+            //
+            this.gbExifLocation.Controls.Add(this.btnExifApplyLocation);
+            this.gbExifLocation.Controls.Add(this.chkExifOverwriteLocation);
+            this.gbExifLocation.Controls.Add(this.btnExifShowMap);
+            this.gbExifLocation.Controls.Add(this.txtExifCoordinates);
+            this.gbExifLocation.Controls.Add(this.lblExifCoordinates);
+            this.gbExifLocation.Location = new System.Drawing.Point(318, 222);
+            this.gbExifLocation.Name = "gbExifLocation";
+            this.gbExifLocation.Size = new System.Drawing.Size(295, 150);
+            this.gbExifLocation.TabIndex = 4;
+            this.gbExifLocation.TabStop = false;
+            this.gbExifLocation.Text = "Add location";
+            //
+            // lblExifCoordinates
+            //
+            this.lblExifCoordinates.Location = new System.Drawing.Point(8, 18);
+            this.lblExifCoordinates.Name = "lblExifCoordinates";
+            this.lblExifCoordinates.Size = new System.Drawing.Size(279, 15);
+            this.lblExifCoordinates.TabIndex = 0;
+            this.lblExifCoordinates.Text = "Coordinates (copy them from Google Maps):";
+            //
+            // txtExifCoordinates
+            //
+            this.txtExifCoordinates.Location = new System.Drawing.Point(8, 36);
+            this.txtExifCoordinates.Name = "txtExifCoordinates";
+            this.txtExifCoordinates.Size = new System.Drawing.Size(190, 20);
+            this.txtExifCoordinates.TabIndex = 1;
+            //
+            // btnExifShowMap
+            //
+            this.btnExifShowMap.Location = new System.Drawing.Point(203, 34);
+            this.btnExifShowMap.Name = "btnExifShowMap";
+            this.btnExifShowMap.Size = new System.Drawing.Size(84, 24);
+            this.btnExifShowMap.TabIndex = 2;
+            this.btnExifShowMap.Text = "Show Map";
+            this.btnExifShowMap.UseVisualStyleBackColor = true;
+            this.btnExifShowMap.Click += new System.EventHandler(this.btnExifShowMap_Click);
+            //
+            // chkExifOverwriteLocation
+            //
+            this.chkExifOverwriteLocation.AutoSize = true;
+            this.chkExifOverwriteLocation.Location = new System.Drawing.Point(8, 64);
+            this.chkExifOverwriteLocation.Name = "chkExifOverwriteLocation";
+            this.chkExifOverwriteLocation.Size = new System.Drawing.Size(180, 17);
+            this.chkExifOverwriteLocation.TabIndex = 3;
+            this.chkExifOverwriteLocation.Text = "Also replace existing locations";
+            this.chkExifOverwriteLocation.UseVisualStyleBackColor = true;
+            //
+            // btnExifApplyLocation
+            //
+            this.btnExifApplyLocation.Location = new System.Drawing.Point(8, 116);
+            this.btnExifApplyLocation.Name = "btnExifApplyLocation";
+            this.btnExifApplyLocation.Size = new System.Drawing.Size(279, 25);
+            this.btnExifApplyLocation.TabIndex = 4;
+            this.btnExifApplyLocation.Text = "Apply to checked pictures";
+            this.btnExifApplyLocation.UseVisualStyleBackColor = true;
+            this.btnExifApplyLocation.Click += new System.EventHandler(this.btnExifApplyLocation_Click);
+            //
+            // backGroundWExifLoad
+            //
+            this.backGroundWExifLoad.WorkerReportsProgress = true;
+            this.backGroundWExifLoad.WorkerSupportsCancellation = true;
+            this.backGroundWExifLoad.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWExifLoad_DoWork);
+            this.backGroundWExifLoad.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWExifLoad_ProgressChanged);
+            this.backGroundWExifLoad.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWExifLoad_RunWorkerCompleted);
+            //
+            // backGroundWExifApply
+            //
+            this.backGroundWExifApply.WorkerReportsProgress = true;
+            this.backGroundWExifApply.WorkerSupportsCancellation = true;
+            this.backGroundWExifApply.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWExifApply_DoWork);
+            this.backGroundWExifApply.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWExifApply_ProgressChanged);
+            this.backGroundWExifApply.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWExifApply_RunWorkerCompleted);
             // 
             // tabDupFinder
             // 
@@ -774,13 +806,11 @@
             this.tabSortRenaming.ResumeLayout(false);
             this.tabSortRenaming.PerformLayout();
             this.tabExifDateChange.ResumeLayout(false);
-            this.gbDesiredDate.ResumeLayout(false);
-            this.gbDesiredDate.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudYear)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudHours)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudMinutes)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudDay)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudMonth)).EndInit();
+            this.tabExifDateChange.PerformLayout();
+            this.gbExifDate.ResumeLayout(false);
+            this.gbExifDate.PerformLayout();
+            this.gbExifLocation.ResumeLayout(false);
+            this.gbExifLocation.PerformLayout();
             this.tabDupFinder.ResumeLayout(false);
             this.tabDupFinder.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -808,23 +838,32 @@
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tabSortRenaming;
         private System.Windows.Forms.TabPage tabExifDateChange;
-        private System.Windows.Forms.NumericUpDown nudMinutes;
-        private System.Windows.Forms.NumericUpDown nudHours;
-        private System.Windows.Forms.Button btnAdjustTime;
-        private System.Windows.Forms.Label lblDay;
-        private System.Windows.Forms.NumericUpDown nudDay;
-        private System.Windows.Forms.Label lblMonth;
-        private System.Windows.Forms.NumericUpDown nudMonth;
-        private System.Windows.Forms.NumericUpDown nudYear;
-        private System.Windows.Forms.Label lblYear;
+        private System.Windows.Forms.Button btnLoadExif;
+        private System.Windows.Forms.CheckBox chkExifSubdirs;
+        private System.Windows.Forms.ListView lvExif;
+        private System.Windows.Forms.ColumnHeader colExifFile;
+        private System.Windows.Forms.ColumnHeader colExifDate;
+        private System.Windows.Forms.ColumnHeader colExifNewDate;
+        private System.Windows.Forms.ColumnHeader colExifLocation;
+        private System.Windows.Forms.GroupBox gbExifDate;
+        private System.Windows.Forms.Label lblExifReference;
+        private System.Windows.Forms.Label lblExifCorrectDate;
+        private System.Windows.Forms.DateTimePicker dtpExifCorrectDate;
+        private System.Windows.Forms.Label lblExifOffset;
+        private System.Windows.Forms.Button btnExifApplyDate;
+        private System.Windows.Forms.GroupBox gbExifLocation;
+        private System.Windows.Forms.Label lblExifCoordinates;
+        private System.Windows.Forms.TextBox txtExifCoordinates;
+        private System.Windows.Forms.Button btnExifShowMap;
+        private System.Windows.Forms.CheckBox chkExifOverwriteLocation;
+        private System.Windows.Forms.Button btnExifApplyLocation;
+        private System.ComponentModel.BackgroundWorker backGroundWExifLoad;
+        private System.ComponentModel.BackgroundWorker backGroundWExifApply;
         private System.Windows.Forms.CheckBox chkIncludeSubdirectories;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.CheckBox chkFoldersYearMonth;
         private System.Windows.Forms.RadioButton rdbVideos;
         private System.Windows.Forms.RadioButton rdbPictures;
-        private System.Windows.Forms.Label lblMinute;
-        private System.Windows.Forms.Label lblHour;
-        private System.Windows.Forms.GroupBox gbDesiredDate;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.MenuStrip menuStrip2;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;

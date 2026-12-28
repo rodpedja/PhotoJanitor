@@ -79,11 +79,38 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Date taken.
+        /// </summary>
+        internal static string ColumnDateTaken {
+            get {
+                return ResourceManager.GetString("ColumnDateTaken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to File.
         /// </summary>
         internal static string ColumnFile {
             get {
                 return ResourceManager.GetString("ColumnFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location.
+        /// </summary>
+        internal static string ColumnLocation {
+            get {
+                return ResourceManager.GetString("ColumnLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New date.
+        /// </summary>
+        internal static string ColumnNewDate {
+            get {
+                return ResourceManager.GetString("ColumnNewDate", resourceCulture);
             }
         }
         
@@ -124,7 +151,7 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} pictures saved with the new date. {1} pictures were skipped (no EXIF date or error)..
+        ///   Looks up a localized string similar to {0} pictures updated. Errors: {1}..
         /// </summary>
         internal static string ExifCompleted {
             get {
@@ -133,11 +160,65 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The selected date does not exist.
+        ///   Looks up a localized string similar to The location {0} will be added to {1} pictures. The original files will be modified. Do you want to continue?.
         /// </summary>
-        internal static string InvalidDate {
+        internal static string ExifConfirmLocation {
             get {
-                return ResourceManager.GetString("InvalidDate", resourceCulture);
+                return ResourceManager.GetString("ExifConfirmLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is nothing to change in the checked pictures.
+        /// </summary>
+        internal static string ExifNothingToChange {
+            get {
+                return ResourceManager.GetString("ExifNothingToChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offset: {0}.
+        /// </summary>
+        internal static string ExifOffset {
+            get {
+                return ResourceManager.GetString("ExifOffset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reference: {0} ({1}).
+        /// </summary>
+        internal static string ExifReference {
+            get {
+                return ResourceManager.GetString("ExifReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} has no EXIF date, select another picture.
+        /// </summary>
+        internal static string ExifReferenceNoDate {
+            get {
+                return ResourceManager.GetString("ExifReferenceNoDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select in the list a picture whose real date you know.
+        /// </summary>
+        internal static string ExifSelectReference {
+            get {
+                return ResourceManager.GetString("ExifSelectReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The coordinates are not valid. Copy them from Google Maps, for example: 40.4168, -3.7038.
+        /// </summary>
+        internal static string InvalidCoordinates {
+            get {
+                return ResourceManager.GetString("InvalidCoordinates", resourceCulture);
             }
         }
         
@@ -151,7 +232,7 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A time span of {0} will be applied to all the pictures in the source folder. Do you want to continue ?.
+        ///   Looks up a localized string similar to A time span of {0} will be applied to {1} pictures. The original files will be modified. Do you want to continue?.
         /// </summary>
         internal static string MesDialogExifDateModification {
             get {
@@ -210,6 +291,24 @@ namespace MediaManager.Properties {
         internal static string ProgressDuplicates {
             get {
                 return ResourceManager.GetString("ProgressDuplicates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading {0} of {1}.
+        /// </summary>
+        internal static string ProgressReadingExif {
+            get {
+                return ResourceManager.GetString("ProgressReadingExif", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saving {0} of {1}.
+        /// </summary>
+        internal static string ProgressSavingExif {
+            get {
+                return ResourceManager.GetString("ProgressSavingExif", resourceCulture);
             }
         }
         

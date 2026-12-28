@@ -1,0 +1,165 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Text.RegularExpressions;
+using ExifLibrary;
+
+namespace MediaManager
+{
+    /// <summary>
+    /// Date taken and location of a picture.
+    /// </summary>
+    public class ExifPhoto
+    {
+        public string Path { get; set; }
+        public DateTime? DateTaken { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+
+        public bool HasLocation => Latitude.HasValue && Longitude.HasValue;
+    }
+
+    /// <summary>
+    /// Reads and changes the EXIF date and location of JPG pictures. Only the metadata is rewritten:
+    /// the compressed image is copied as it is, so the pictures do not lose quality.
+    /// </summary>
+    public static class ExifEditor
+    {
+        // GPS seconds are stored with 4 decimals (about 3 mm)
+        private const uint SecondsDenominator = 10000;
+
+        private static readonly ExifTag[] DateTags = { ExifTag.DateTimeOriginal, ExifTag.DateTimeDigitized, ExifTag.DateTime };
+
+        // "40.4168, -3.7038" as copied from Google Maps; also accepts ";" or spaces between the numbers
+        private static readonly Regex CoordinatesPattern = new Regex(
+            @"^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$", RegexOptions.CultureInvariant);
+
+        public static ExifPhoto Read(string path)
+        {
+            var file = ImageFile.FromFile(path);
+            var photo = new ExifPhoto { Path = path };
+
+            var date = (file.Properties.Get(ExifTag.DateTimeOriginal) ?? file.Properties.Get(ExifTag.DateTime)) as ExifDateTime;
+            photo.DateTaken = date?.Value;
+
+            var latitude = file.Properties.Get(ExifTag.GPSLatitude) as GPSLatitudeLongitude;
+            var longitude = file.Properties.Get(ExifTag.GPSLongitude) as GPSLatitudeLongitude;
+            if (latitude != null && longitude != null)
+            {
+                var south = (file.Properties.Get(ExifTag.GPSLatitudeRef) as ExifEnumProperty<GPSLatitudeRef>)?.Value == GPSLatitudeRef.South;
+                var west = (file.Properties.Get(ExifTag.GPSLongitudeRef) as ExifEnumProperty<GPSLongitudeRef>)?.Value == GPSLongitudeRef.West;
+                photo.Latitude = ToDegrees(latitude) * (south ? -1 : 1);
+                photo.Longitude = ToDegrees(longitude) * (west ? -1 : 1);
+            }
+            return photo;
+        }
+
+        /// <summary>
+        /// Moves every EXIF date of the picture (taken, digitized and modified) by the same offset.
+        /// </summary>
+        /// <returns>false if the picture has no EXIF date</returns>
+        public static bool ShiftDates(string path, TimeSpan offset)
+        {
+            var file = ImageFile.FromFile(path);
+            var changed = false;
+            foreach (var tag in DateTags)
+            {
+                if (file.Properties.Get(tag) is ExifDateTime date)
+                {
+                    file.Properties.Set(tag, date.Value + offset);
+                    changed = true;
+                }
+            }
+            if (changed)
+            {
+                Save(file, path);
+            }
+            return changed;
+        }
+
+        public static void SetLocation(string path, double latitude, double longitude)
+        {
+            var file = ImageFile.FromFile(path);
+            if (!file.Properties.Contains(ExifTag.GPSVersionID))
+            {
+                // Required by the standard; without it Windows ignores the coordinates
+                file.Properties.Set(new ExifByteArray(ExifTag.GPSVersionID, new byte[] { 2, 3, 0, 0 }));
+            }
+            file.Properties.Set(ToGps(ExifTag.GPSLatitude, latitude));
+            file.Properties.Set(ExifTag.GPSLatitudeRef, latitude < 0 ? GPSLatitudeRef.South : GPSLatitudeRef.North);
+            file.Properties.Set(ToGps(ExifTag.GPSLongitude, longitude));
+            file.Properties.Set(ExifTag.GPSLongitudeRef, longitude < 0 ? GPSLongitudeRef.West : GPSLongitudeRef.East);
+            Save(file, path);
+        }
+
+        public static bool TryParseCoordinates(string text, out double latitude, out double longitude)
+        {
+            latitude = longitude = 0;
+            var match = CoordinatesPattern.Match(text ?? string.Empty);
+            return match.Success
+                   && double.TryParse(match.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out latitude)
+                   && double.TryParse(match.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out longitude)
+                   && Math.Abs(latitude) <= 90 && Math.Abs(longitude) <= 180;
+        }
+
+        public static string FormatCoordinates(double latitude, double longitude)
+        {
+            return string.Format(CultureInfo.InvariantCulture, "{0:0.00000}, {1:0.00000}", latitude, longitude);
+        }
+
+        public static string GetMapUrl(double latitude, double longitude)
+        {
+            return string.Format(CultureInfo.InvariantCulture,
+                "https://www.google.com/maps/search/?api=1&query={0},{1}", latitude, longitude);
+        }
+
+        /// <summary>
+        /// "+1d 02:30:00", "-00:05:00"
+        /// </summary>
+        public static string FormatOffset(TimeSpan offset)
+        {
+            var sign = offset < TimeSpan.Zero ? "-" : "+";
+            var duration = offset.Duration();
+            return duration.Days > 0
+                ? $"{sign}{duration.Days}d {duration:hh\\:mm\\:ss}"
+                : $"{sign}{duration:hh\\:mm\\:ss}";
+        }
+
+        private static double ToDegrees(GPSLatitudeLongitude value)
+        {
+            return (double) value.Degrees + (double) value.Minutes / 60 + (double) value.Seconds / 3600;
+        }
+
+        private static GPSLatitudeLongitude ToGps(ExifTag tag, double coordinate)
+        {
+            // Integer arithmetic so that rounding never produces 60 seconds or 60 minutes
+            var total = (ulong) Math.Round(Math.Abs(coordinate) * 3600 * SecondsDenominator);
+            var degrees = (uint) (total / (3600UL * SecondsDenominator));
+            var minutes = (uint) (total / (60UL * SecondsDenominator) % 60);
+            var seconds = (uint) (total % (60UL * SecondsDenominator));
+            return new GPSLatitudeLongitude(tag, new[]
+            {
+                new MathEx.UFraction32(degrees, 1),
+                new MathEx.UFraction32(minutes, 1),
+                new MathEx.UFraction32(seconds, SecondsDenominator)
+            });
+        }
+
+        /// <summary>
+        /// Writes to a temporary file first, so the original is not left half written if something fails.
+        /// </summary>
+        private static void Save(ImageFile file, string path)
+        {
+            var temp = path + ".mmtmp";
+            try
+            {
+                file.Save(temp);
+                File.Copy(temp, path, true);
+            }
+            finally
+            {
+                File.Delete(temp);
+            }
+        }
+    }
+}

@@ -30,6 +30,8 @@ namespace MediaManager.Tests
                     Assert.AreEqual("Buscar capturas", ControlText(form, "btnFindScreenshots"));
                     Assert.AreEqual("Iniciar", ControlText(form, "btnStart"));
                     Assert.AreEqual("Motivo", ControlText(form, "colScreenshotReason"));
+                    Assert.AreEqual("Fecha y ubicacion EXIF", ControlText(form, "tabExifDateChange"));
+                    Assert.AreEqual("Nueva fecha", ControlText(form, "colExifNewDate"));
                 }
             });
         }
@@ -58,11 +60,15 @@ namespace MediaManager.Tests
         {
             var names = new[]
             {
-                "PathNotExist", "DestFolderRequired", "OperationFailed", "SortCompleted", "InvalidDate",
+                "PathNotExist", "DestFolderRequired", "OperationFailed", "SortCompleted",
                 "ExifCompleted", "MesDialogNoFiles", "MesDialogConfirmDelete", "DupAllCopiesSelected",
                 "DupNoneFound", "ScreenshotsNoneFound", "ScreenshotsConfirmMove", "ScreenshotsMoved",
                 "ColumnFile", "ColumnReason", "Cancel", "ProgressCancelling", "ProgressSearchingFiles",
-                "ProgressSorting", "ProgressDuplicates", "ProgressScreenshots", "ProgressCompleted"
+                "ProgressSorting", "ProgressDuplicates", "ProgressScreenshots", "ProgressCompleted",
+                "MesDialogExifDateModification", "TitleExifDateConfirmation", "ProgressReadingExif",
+                "ProgressSavingExif", "ExifSelectReference", "ExifReference", "ExifReferenceNoDate", "ExifOffset",
+                "ExifNothingToChange", "InvalidCoordinates", "ExifConfirmLocation", "ColumnDateTaken",
+                "ColumnNewDate", "ColumnLocation"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

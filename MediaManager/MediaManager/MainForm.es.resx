@@ -210,34 +210,10 @@
     <value>Videos</value>
   </data>
   <data name="tabExifDateChange.Text" xml:space="preserve">
-    <value>Editar Fecha Captura Exif</value>
+    <value>Fecha y ubicacion EXIF</value>
   </data>
   <data name="tabSortRenaming.Text" xml:space="preserve">
     <value>Ordenar y Renombrar</value>
-  </data>
-  <data name="btnAdjustTime.Text" xml:space="preserve">
-    <value>Ajustar Fecha y Hora</value>
-  </data>
-  <data name="btnSelectFile.Text" xml:space="preserve">
-    <value>Seleccionar Fichero...</value>
-  </data>
-  <data name="gbDesiredDate.Text" xml:space="preserve">
-    <value>Fecha Objetivo</value>
-  </data>
-  <data name="lblDay.Text" xml:space="preserve">
-    <value>Dia</value>
-  </data>
-  <data name="lblHour.Text" xml:space="preserve">
-    <value>Hora</value>
-  </data>
-  <data name="lblMinute.Text" xml:space="preserve">
-    <value>Minuto</value>
-  </data>
-  <data name="lblMonth.Text" xml:space="preserve">
-    <value>Mes</value>
-  </data>
-  <data name="lblYear.Text" xml:space="preserve">
-    <value>Año</value>
   </data>
   <data name="chkSeparateScreenshots.Text" xml:space="preserve">
     <value>Mover las capturas de pantalla a una carpeta "Screenshots"</value>
@@ -259,5 +235,35 @@
   </data>
   <data name="btnMoveScreenshots.Text" xml:space="preserve">
     <value>Mover seleccionados</value>
+  </data>
+  <data name="btnLoadExif.Text" xml:space="preserve">
+    <value>Cargar fotos</value>
+  </data>
+  <data name="chkExifSubdirs.Text" xml:space="preserve">
+    <value>Incluir subcarpetas</value>
+  </data>
+  <data name="gbExifDate.Text" xml:space="preserve">
+    <value>Corregir la fecha</value>
+  </data>
+  <data name="lblExifCorrectDate.Text" xml:space="preserve">
+    <value>Fecha real de esa foto:</value>
+  </data>
+  <data name="btnExifApplyDate.Text" xml:space="preserve">
+    <value>Aplicar a las fotos marcadas</value>
+  </data>
+  <data name="gbExifLocation.Text" xml:space="preserve">
+    <value>Añadir ubicacion</value>
+  </data>
+  <data name="lblExifCoordinates.Text" xml:space="preserve">
+    <value>Coordenadas (copialas de Google Maps):</value>
+  </data>
+  <data name="btnExifShowMap.Text" xml:space="preserve">
+    <value>Ver mapa</value>
+  </data>
+  <data name="chkExifOverwriteLocation.Text" xml:space="preserve">
+    <value>Reemplazar tambien las existentes</value>
+  </data>
+  <data name="btnExifApplyLocation.Text" xml:space="preserve">
+    <value>Aplicar a las fotos marcadas</value>
   </data>
 </root>
