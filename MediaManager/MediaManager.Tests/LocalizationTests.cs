@@ -71,7 +71,9 @@ namespace MediaManager.Tests
                 "ColumnNewDate", "ColumnLocation", "ProgressMovingScreenshots", "MenuCopy", "MenuCopyPath", "MenuOpen",
                 "MenuOpenFolder", "MenuCopyCoordinates", "MenuUseLocation", "MenuShowMap", "CheckAll", "UncheckAll",
                 "MesDialogConfirmDeletePermanent", "ProgressDeletingDuplicates", "DupDeleted",
-                "PreviewSelect", "PreviewLoading", "PreviewError"
+                "PreviewSelect", "PreviewLoading", "PreviewError", "ExifLocationFrom", "ExifPhotoWithoutLocation",
+                "ExifSelectLocationPhoto", "PictureFilesFilter", "ExifConfirmDateFromName", "ExifSomeWithoutDateInName",
+                "ExifNoDateInNames"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

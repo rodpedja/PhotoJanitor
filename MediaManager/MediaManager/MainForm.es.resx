@@ -263,4 +263,10 @@
   <data name="btnExifUncheckAll.Text" xml:space="preserve">
     <value>Desmarcar todos</value>
   </data>
+  <data name="btnExifLocationFromPhoto.Text" xml:space="preserve">
+    <value>Copiar la ubicacion de otra foto...</value>
+  </data>
+  <data name="btnExifDateFromName.Text" xml:space="preserve">
+    <value>Poner la fecha del nombre (fotos sin fecha)</value>
+  </data>
 </root>

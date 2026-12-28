@@ -81,6 +81,24 @@ namespace MediaManager.Tests
         }
 
         [TestMethod]
+        public void Date_of_a_picture_without_exif_is_taken_from_its_name()
+        {
+            var path = PathOf("IMG_20190714_123456.jpg");
+            TestImages.SaveJpg(path, 64, 48);
+
+            Assert.AreEqual(new DateTime(2019, 7, 14, 12, 34, 56), MainForm.GetDateTimeFromFile(new FileInfo(path)));
+        }
+
+        [TestMethod]
+        public void Exif_date_has_priority_over_the_name()
+        {
+            var path = PathOf("IMG_20190714_123456.jpg");
+            TestImages.SaveJpg(path, 64, 48, TestImages.CameraMetadata(new DateTime(2020, 1, 2, 3, 4, 5)));
+
+            Assert.AreEqual(new DateTime(2020, 1, 2, 3, 4, 5), MainForm.GetDateTimeFromFile(new FileInfo(path)));
+        }
+
+        [TestMethod]
         public void Date_falls_back_to_last_write_time_for_unreadable_files()
         {
             File.WriteAllText(PathOf("corrupt.jpg"), "not an image");

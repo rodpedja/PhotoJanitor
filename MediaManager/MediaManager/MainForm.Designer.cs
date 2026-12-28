@@ -60,12 +60,15 @@
             this.dtpExifCorrectDate = new System.Windows.Forms.DateTimePicker();
             this.lblExifOffset = new System.Windows.Forms.Label();
             this.btnExifApplyDate = new System.Windows.Forms.Button();
+            this.btnExifDateFromName = new System.Windows.Forms.Button();
             this.gbExifLocation = new System.Windows.Forms.GroupBox();
             this.lblExifCoordinates = new System.Windows.Forms.Label();
             this.txtExifCoordinates = new System.Windows.Forms.TextBox();
             this.btnExifShowMap = new System.Windows.Forms.Button();
             this.chkExifOverwriteLocation = new System.Windows.Forms.CheckBox();
             this.btnExifApplyLocation = new System.Windows.Forms.Button();
+            this.lblExifLocationSource = new System.Windows.Forms.Label();
+            this.btnExifLocationFromPhoto = new System.Windows.Forms.Button();
             this.backGroundWExifLoad = new System.ComponentModel.BackgroundWorker();
             this.backGroundWExifApply = new System.ComponentModel.BackgroundWorker();
             this.tabDupFinder = new System.Windows.Forms.TabPage();
@@ -352,7 +355,7 @@
             //
             this.splitExif.Panel2.Controls.Add(this.previewExif);
             this.splitExif.Panel2MinSize = 100;
-            this.splitExif.Size = new System.Drawing.Size(600, 180);
+            this.splitExif.Size = new System.Drawing.Size(600, 160);
             this.splitExif.SplitterDistance = 430;
             this.splitExif.TabIndex = 2;
             //
@@ -404,15 +407,16 @@
             //
             // gbExifDate
             //
+            this.gbExifDate.Controls.Add(this.btnExifDateFromName);
             this.gbExifDate.Controls.Add(this.btnExifApplyDate);
             this.gbExifDate.Controls.Add(this.lblExifOffset);
             this.gbExifDate.Controls.Add(this.dtpExifCorrectDate);
             this.gbExifDate.Controls.Add(this.lblExifCorrectDate);
             this.gbExifDate.Controls.Add(this.lblExifReference);
             this.gbExifDate.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.gbExifDate.Location = new System.Drawing.Point(13, 222);
+            this.gbExifDate.Location = new System.Drawing.Point(13, 202);
             this.gbExifDate.Name = "gbExifDate";
-            this.gbExifDate.Size = new System.Drawing.Size(300, 150);
+            this.gbExifDate.Size = new System.Drawing.Size(300, 170);
             this.gbExifDate.TabIndex = 3;
             this.gbExifDate.TabStop = false;
             this.gbExifDate.Text = "Correct the date";
@@ -427,7 +431,7 @@
             // lblExifCorrectDate
             //
             this.lblExifCorrectDate.AutoSize = true;
-            this.lblExifCorrectDate.Location = new System.Drawing.Point(8, 52);
+            this.lblExifCorrectDate.Location = new System.Drawing.Point(8, 50);
             this.lblExifCorrectDate.Name = "lblExifCorrectDate";
             this.lblExifCorrectDate.Size = new System.Drawing.Size(135, 13);
             this.lblExifCorrectDate.TabIndex = 1;
@@ -438,7 +442,7 @@
             this.dtpExifCorrectDate.CustomFormat = "yyyy-MM-dd HH:mm:ss";
             this.dtpExifCorrectDate.Enabled = false;
             this.dtpExifCorrectDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpExifCorrectDate.Location = new System.Drawing.Point(8, 68);
+            this.dtpExifCorrectDate.Location = new System.Drawing.Point(8, 66);
             this.dtpExifCorrectDate.Name = "dtpExifCorrectDate";
             this.dtpExifCorrectDate.Size = new System.Drawing.Size(180, 20);
             this.dtpExifCorrectDate.TabIndex = 2;
@@ -446,15 +450,25 @@
             //
             // lblExifOffset
             //
-            this.lblExifOffset.Location = new System.Drawing.Point(8, 94);
+            this.lblExifOffset.Location = new System.Drawing.Point(8, 90);
             this.lblExifOffset.Name = "lblExifOffset";
             this.lblExifOffset.Size = new System.Drawing.Size(284, 15);
             this.lblExifOffset.TabIndex = 3;
             //
+            // btnExifDateFromName
+            //
+            this.btnExifDateFromName.Location = new System.Drawing.Point(8, 138);
+            this.btnExifDateFromName.Name = "btnExifDateFromName";
+            this.btnExifDateFromName.Size = new System.Drawing.Size(284, 25);
+            this.btnExifDateFromName.TabIndex = 5;
+            this.btnExifDateFromName.Text = "Use the date in the file name (pictures without date)";
+            this.btnExifDateFromName.UseVisualStyleBackColor = true;
+            this.btnExifDateFromName.Click += new System.EventHandler(this.btnExifDateFromName_Click);
+            //
             // btnExifApplyDate
             //
             this.btnExifApplyDate.Enabled = false;
-            this.btnExifApplyDate.Location = new System.Drawing.Point(8, 116);
+            this.btnExifApplyDate.Location = new System.Drawing.Point(8, 108);
             this.btnExifApplyDate.Name = "btnExifApplyDate";
             this.btnExifApplyDate.Size = new System.Drawing.Size(284, 25);
             this.btnExifApplyDate.TabIndex = 4;
@@ -469,13 +483,41 @@
             this.gbExifLocation.Controls.Add(this.btnExifShowMap);
             this.gbExifLocation.Controls.Add(this.txtExifCoordinates);
             this.gbExifLocation.Controls.Add(this.lblExifCoordinates);
+            this.gbExifLocation.Controls.Add(this.lblExifLocationSource);
+            this.gbExifLocation.Controls.Add(this.btnExifLocationFromPhoto);
             this.gbExifLocation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.gbExifLocation.Location = new System.Drawing.Point(318, 222);
+            this.gbExifLocation.Location = new System.Drawing.Point(318, 202);
             this.gbExifLocation.Name = "gbExifLocation";
-            this.gbExifLocation.Size = new System.Drawing.Size(295, 150);
+            this.gbExifLocation.Size = new System.Drawing.Size(295, 170);
             this.gbExifLocation.TabIndex = 4;
+            this.gbExifLocation.AllowDrop = true;
             this.gbExifLocation.TabStop = false;
+            this.gbExifLocation.DragDrop += new System.Windows.Forms.DragEventHandler(this.ExifLocation_DragDrop);
+            this.gbExifLocation.DragEnter += new System.Windows.Forms.DragEventHandler(this.ExifLocation_DragEnter);
             this.gbExifLocation.Text = "Add location";
+            //
+            // lblExifLocationSource
+            //
+            this.lblExifLocationSource.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblExifLocationSource.AutoEllipsis = true;
+            this.lblExifLocationSource.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lblExifLocationSource.Location = new System.Drawing.Point(8, 60);
+            this.lblExifLocationSource.Name = "lblExifLocationSource";
+            this.lblExifLocationSource.Size = new System.Drawing.Size(279, 15);
+            this.lblExifLocationSource.TabIndex = 5;
+            //
+            // btnExifLocationFromPhoto
+            //
+            this.btnExifLocationFromPhoto.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExifLocationFromPhoto.Location = new System.Drawing.Point(8, 80);
+            this.btnExifLocationFromPhoto.Name = "btnExifLocationFromPhoto";
+            this.btnExifLocationFromPhoto.Size = new System.Drawing.Size(279, 25);
+            this.btnExifLocationFromPhoto.TabIndex = 6;
+            this.btnExifLocationFromPhoto.Text = "Copy the location of another picture...";
+            this.btnExifLocationFromPhoto.UseVisualStyleBackColor = true;
+            this.btnExifLocationFromPhoto.Click += new System.EventHandler(this.btnExifLocationFromPhoto_Click);
             //
             // lblExifCoordinates
             //
@@ -492,7 +534,11 @@
             this.txtExifCoordinates.Location = new System.Drawing.Point(8, 36);
             this.txtExifCoordinates.Name = "txtExifCoordinates";
             this.txtExifCoordinates.Size = new System.Drawing.Size(190, 20);
+            this.txtExifCoordinates.AllowDrop = true;
             this.txtExifCoordinates.TabIndex = 1;
+            this.txtExifCoordinates.TextChanged += new System.EventHandler(this.txtExifCoordinates_TextChanged);
+            this.txtExifCoordinates.DragDrop += new System.Windows.Forms.DragEventHandler(this.ExifLocation_DragDrop);
+            this.txtExifCoordinates.DragEnter += new System.Windows.Forms.DragEventHandler(this.ExifLocation_DragEnter);
             //
             // btnExifShowMap
             //
@@ -508,7 +554,7 @@
             // chkExifOverwriteLocation
             //
             this.chkExifOverwriteLocation.AutoSize = true;
-            this.chkExifOverwriteLocation.Location = new System.Drawing.Point(8, 64);
+            this.chkExifOverwriteLocation.Location = new System.Drawing.Point(8, 112);
             this.chkExifOverwriteLocation.Name = "chkExifOverwriteLocation";
             this.chkExifOverwriteLocation.Size = new System.Drawing.Size(180, 17);
             this.chkExifOverwriteLocation.TabIndex = 3;
@@ -518,7 +564,7 @@
             // btnExifApplyLocation
             //
             this.btnExifApplyLocation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.btnExifApplyLocation.Location = new System.Drawing.Point(8, 116);
+            this.btnExifApplyLocation.Location = new System.Drawing.Point(8, 136);
             this.btnExifApplyLocation.Name = "btnExifApplyLocation";
             this.btnExifApplyLocation.Size = new System.Drawing.Size(279, 25);
             this.btnExifApplyLocation.TabIndex = 4;
@@ -997,12 +1043,15 @@
         private System.Windows.Forms.DateTimePicker dtpExifCorrectDate;
         private System.Windows.Forms.Label lblExifOffset;
         private System.Windows.Forms.Button btnExifApplyDate;
+        private System.Windows.Forms.Button btnExifDateFromName;
         private System.Windows.Forms.GroupBox gbExifLocation;
         private System.Windows.Forms.Label lblExifCoordinates;
         private System.Windows.Forms.TextBox txtExifCoordinates;
         private System.Windows.Forms.Button btnExifShowMap;
         private System.Windows.Forms.CheckBox chkExifOverwriteLocation;
         private System.Windows.Forms.Button btnExifApplyLocation;
+        private System.Windows.Forms.Label lblExifLocationSource;
+        private System.Windows.Forms.Button btnExifLocationFromPhoto;
         private System.ComponentModel.BackgroundWorker backGroundWExifLoad;
         private System.ComponentModel.BackgroundWorker backGroundWExifApply;
         private System.Windows.Forms.CheckBox chkIncludeSubdirectories;

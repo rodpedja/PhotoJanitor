@@ -263,4 +263,10 @@
   <data name="btnExifUncheckAll.Text" xml:space="preserve">
     <value>Uncheck All</value>
   </data>
+  <data name="btnExifLocationFromPhoto.Text" xml:space="preserve">
+    <value>Copy the location of another picture...</value>
+  </data>
+  <data name="btnExifDateFromName.Text" xml:space="preserve">
+    <value>Use the date in the file name (pictures without date)</value>
+  </data>
 </root>

@@ -1,8 +1,12 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using ExifLibrary;
+// MetadataExtractor reads more formats than ExifLibrary (HEIC), but it is only used to read
+using GpsDirectory = MetadataExtractor.Formats.Exif.GpsDirectory;
+using ImageMetadataReader = MetadataExtractor.ImageMetadataReader;
 
 namespace MediaManager
 {
@@ -77,6 +81,19 @@ namespace MediaManager
             return changed;
         }
 
+        /// <summary>
+        /// Sets every EXIF date of the picture (taken, digitized and modified), creating them if the picture has none.
+        /// </summary>
+        public static void SetDateTaken(string path, DateTime date)
+        {
+            var file = ImageFile.FromFile(path);
+            foreach (var tag in DateTags)
+            {
+                file.Properties.Set(tag, date);
+            }
+            Save(file, path);
+        }
+
         public static void SetLocation(string path, double latitude, double longitude)
         {
             var file = ImageFile.FromFile(path);
@@ -90,6 +107,23 @@ namespace MediaManager
             file.Properties.Set(ToGps(ExifTag.GPSLongitude, longitude));
             file.Properties.Set(ExifTag.GPSLongitudeRef, longitude < 0 ? GPSLongitudeRef.West : GPSLongitudeRef.East);
             Save(file, path);
+        }
+
+        /// <summary>
+        /// Reads the GPS location of any picture (JPG, HEIC from iPhone, PNG, TIFF, RAW...) to copy it to other pictures.
+        /// </summary>
+        /// <returns>false if the picture has no location</returns>
+        public static bool TryReadLocation(string path, out double latitude, out double longitude)
+        {
+            latitude = longitude = 0;
+            var gps = ImageMetadataReader.ReadMetadata(path).OfType<GpsDirectory>().FirstOrDefault();
+            if (gps == null || !gps.TryGetGeoLocation(out var location) || location.IsZero)
+            {
+                return false;
+            }
+            latitude = location.Latitude;
+            longitude = location.Longitude;
+            return true;
         }
 
         public static bool TryParseCoordinates(string text, out double latitude, out double longitude)

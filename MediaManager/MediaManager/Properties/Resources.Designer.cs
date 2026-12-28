@@ -178,11 +178,38 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The date in the file name will be set to {0} pictures without EXIF date. The original files will be modified. Do you want to continue?.
+        /// </summary>
+        internal static string ExifConfirmDateFromName {
+            get {
+                return ResourceManager.GetString("ExifConfirmDateFromName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The location {0} will be added to {1} pictures. The original files will be modified. Do you want to continue?.
         /// </summary>
         internal static string ExifConfirmLocation {
             get {
                 return ResourceManager.GetString("ExifConfirmLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location of {0}.
+        /// </summary>
+        internal static string ExifLocationFrom {
+            get {
+                return ResourceManager.GetString("ExifLocationFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None of the checked pictures without EXIF date has a date in its name.
+        /// </summary>
+        internal static string ExifNoDateInNames {
+            get {
+                return ResourceManager.GetString("ExifNoDateInNames", resourceCulture);
             }
         }
         
@@ -205,6 +232,15 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} has no GPS location.
+        /// </summary>
+        internal static string ExifPhotoWithoutLocation {
+            get {
+                return ResourceManager.GetString("ExifPhotoWithoutLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reference: {0} ({1}).
         /// </summary>
         internal static string ExifReference {
@@ -223,11 +259,29 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select a picture with location.
+        /// </summary>
+        internal static string ExifSelectLocationPhoto {
+            get {
+                return ResourceManager.GetString("ExifSelectLocationPhoto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select in the list a picture whose real date you know.
         /// </summary>
         internal static string ExifSelectReference {
             get {
                 return ResourceManager.GetString("ExifSelectReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} checked pictures without date have no date in their name and will not be changed..
+        /// </summary>
+        internal static string ExifSomeWithoutDateInName {
+            get {
+                return ResourceManager.GetString("ExifSomeWithoutDateInName", resourceCulture);
             }
         }
         
@@ -354,6 +408,15 @@ namespace MediaManager.Properties {
         internal static string PathNotExist {
             get {
                 return ResourceManager.GetString("PathNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pictures|*.jpg;*.jpeg;*.heic;*.heif;*.png;*.tif;*.tiff;*.dng;*.cr2;*.cr3;*.nef;*.arw|All files|*.*.
+        /// </summary>
+        internal static string PictureFilesFilter {
+            get {
+                return ResourceManager.GetString("PictureFilesFilter", resourceCulture);
             }
         }
         

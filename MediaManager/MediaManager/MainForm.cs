@@ -223,7 +223,8 @@ namespace MediaManager
             {
                 Log.Warn($"Could not read the date taken of {file.FullName}: {ex.Message}");
             }
-            return file.LastWriteTime;
+            // Pictures without EXIF date (e.g. received by WhatsApp) often have the date in their name
+            return FileNameDate.TryGetDate(file, out var nameDate) ? nameDate : file.LastWriteTime;
         }
 
         private static string GetNameBasedOnDate(DateTime dt, string extension)
@@ -337,6 +338,11 @@ namespace MediaManager
 
         private bool _exifReferenceUpdatePending;
 
+        // Picture the coordinates were copied from, null if they were typed
+        private string _exifLocationSource;
+
+        private readonly ToolTip toolTip = new ToolTip();
+
         /// <summary>
         /// Change applied by backGroundWExifApply: a date offset or a location.
         /// </summary>
@@ -344,6 +350,7 @@ namespace MediaManager
         {
             public List<string> Paths;
             public TimeSpan? Offset;
+            public bool DateFromName;
             public double Latitude;
             public double Longitude;
         }
@@ -559,6 +566,74 @@ namespace MediaManager
             }
         }
 
+        private void btnExifLocationFromPhoto_Click(object sender, EventArgs e)
+        {
+            using (var dialog = new OpenFileDialog
+            {
+                Title = GetString("ExifSelectLocationPhoto"),
+                Filter = GetString("PictureFilesFilter")
+            })
+            {
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    CopyLocationFromPhoto(dialog.FileName);
+                }
+            }
+        }
+
+        private void ExifLocation_DragEnter(object sender, DragEventArgs e)
+        {
+            e.Effect = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
+        }
+
+        private void ExifLocation_DragDrop(object sender, DragEventArgs e)
+        {
+            var files = e.Data.GetData(DataFormats.FileDrop) as string[];
+            if (files != null && files.Length > 0)
+            {
+                CopyLocationFromPhoto(files[0]);
+            }
+        }
+
+        /// <summary>
+        /// Takes the coordinates of a picture that has them (e.g. the original taken with the phone) to apply them
+        /// to pictures without location (e.g. received by WhatsApp, which removes the metadata).
+        /// </summary>
+        private void CopyLocationFromPhoto(string path)
+        {
+            try
+            {
+                if (!ExifEditor.TryReadLocation(path, out var latitude, out var longitude))
+                {
+                    MessageBox.Show(string.Format(GetString("ExifPhotoWithoutLocation"), Path.GetFileName(path)));
+                    return;
+                }
+                txtExifCoordinates.Text = ExifEditor.FormatCoordinates(latitude, longitude);
+                // After setting the text, because editing the coordinates clears the source
+                _exifLocationSource = path;
+                UpdateExifLocationSource();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        private void txtExifCoordinates_TextChanged(object sender, EventArgs e)
+        {
+            // Coordinates typed by hand no longer come from the picture
+            _exifLocationSource = null;
+            UpdateExifLocationSource();
+        }
+
+        private void UpdateExifLocationSource()
+        {
+            lblExifLocationSource.Text = _exifLocationSource == null
+                ? string.Empty
+                : string.Format(GetString("ExifLocationFrom"), Path.GetFileName(_exifLocationSource));
+            toolTip.SetToolTip(lblExifLocationSource, _exifLocationSource);
+        }
+
         private void btnExifShowMap_Click(object sender, EventArgs e)
         {
             if (!ExifEditor.TryParseCoordinates(txtExifCoordinates.Text, out var latitude, out var longitude))
@@ -587,6 +662,37 @@ namespace MediaManager
             }
 
             backGroundWExifApply.RunWorkerAsync(new ExifUpdate { Paths = paths, Offset = offset });
+            ShowProgressDialog();
+        }
+
+        /// <summary>
+        /// Gives the checked pictures without EXIF date the date in their name (e.g. IMG-20190714-WA0001.jpg).
+        /// </summary>
+        private void btnExifDateFromName_Click(object sender, EventArgs e)
+        {
+            var withoutDate = GetCheckedExifPhotos().Where(p => !p.DateTaken.HasValue).ToList();
+            var paths = withoutDate
+                .Where(p => FileNameDate.TryParse(Path.GetFileName(p.Path), out _, out _))
+                .Select(p => p.Path)
+                .ToList();
+            if (paths.Count == 0)
+            {
+                MessageBox.Show(GetString("ExifNoDateInNames"));
+                return;
+            }
+
+            var message = string.Format(GetString("ExifConfirmDateFromName"), paths.Count);
+            if (withoutDate.Count > paths.Count)
+            {
+                message = string.Format(GetString("ExifSomeWithoutDateInName"), withoutDate.Count - paths.Count) + " " + message;
+            }
+            if (MessageBox.Show(message, GetString("TitleExifDateConfirmation"), MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            backGroundWExifApply.RunWorkerAsync(new ExifUpdate { Paths = paths, DateFromName = true });
             ShowProgressDialog();
         }
 
@@ -622,7 +728,7 @@ namespace MediaManager
         private void backGroundWExifApply_DoWork(object sender, DoWorkEventArgs e)
         {
             var update = (ExifUpdate) e.Argument;
-            var result = new ExifUpdateResult { DatesChanged = update.Offset.HasValue };
+            var result = new ExifUpdateResult { DatesChanged = update.Offset.HasValue || update.DateFromName };
 
             for (var i = 0; i < update.Paths.Count && !backGroundWExifApply.CancellationPending; i++)
             {
@@ -636,6 +742,16 @@ namespace MediaManager
                     {
                         ExifEditor.ShiftDates(path, update.Offset.Value);
                         Log.Info($"Date shifted {ExifEditor.FormatOffset(update.Offset.Value)}: {path}");
+                    }
+                    else if (update.DateFromName)
+                    {
+                        // Taken here and not when the button is clicked, because the time may come from the file
+                        if (!FileNameDate.TryGetDate(new FileInfo(path), out var date))
+                        {
+                            throw new InvalidOperationException($"{path} has no date in its name");
+                        }
+                        ExifEditor.SetDateTaken(path, date);
+                        Log.Info($"Date {date:yyyy-MM-dd HH:mm:ss} taken from the file name: {path}");
                     }
                     else
                     {
@@ -936,6 +1052,7 @@ namespace MediaManager
                 lblExifReference.Text = GetString("ExifSelectReference");
             }
             lblExifOffset.Text = string.Format(GetString("ExifOffset"), ExifEditor.FormatOffset(GetExifOffset()));
+            UpdateExifLocationSource();
             foreach (var preview in new[] { previewScreenshot, previewExif })
             {
                 preview.EmptyText = GetString("PreviewSelect");

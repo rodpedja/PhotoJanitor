@@ -286,4 +286,25 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="PreviewError" xml:space="preserve">
     <value>No se puede mostrar la vista previa</value>
   </data>
+  <data name="ExifLocationFrom" xml:space="preserve">
+    <value>Ubicacion de {0}</value>
+  </data>
+  <data name="ExifPhotoWithoutLocation" xml:space="preserve">
+    <value>{0} no tiene ubicacion GPS</value>
+  </data>
+  <data name="ExifSelectLocationPhoto" xml:space="preserve">
+    <value>Selecciona una foto con ubicacion</value>
+  </data>
+  <data name="PictureFilesFilter" xml:space="preserve">
+    <value>Fotos|*.jpg;*.jpeg;*.heic;*.heif;*.png;*.tif;*.tiff;*.dng;*.cr2;*.cr3;*.nef;*.arw|Todos los ficheros|*.*</value>
+  </data>
+  <data name="ExifConfirmDateFromName" xml:space="preserve">
+    <value>Se pondra la fecha del nombre del fichero a {0} fotos sin fecha EXIF. Se modificaran los ficheros originales. Desea continuar?</value>
+  </data>
+  <data name="ExifSomeWithoutDateInName" xml:space="preserve">
+    <value>{0} fotos marcadas sin fecha no tienen la fecha en el nombre y no se cambiaran.</value>
+  </data>
+  <data name="ExifNoDateInNames" xml:space="preserve">
+    <value>Ninguna de las fotos marcadas sin fecha EXIF tiene la fecha en el nombre</value>
+  </data>
 </root>

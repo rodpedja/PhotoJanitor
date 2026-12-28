@@ -286,4 +286,25 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="PreviewError" xml:space="preserve">
     <value>The preview cannot be shown</value>
   </data>
+  <data name="ExifLocationFrom" xml:space="preserve">
+    <value>Location of {0}</value>
+  </data>
+  <data name="ExifPhotoWithoutLocation" xml:space="preserve">
+    <value>{0} has no GPS location</value>
+  </data>
+  <data name="ExifSelectLocationPhoto" xml:space="preserve">
+    <value>Select a picture with location</value>
+  </data>
+  <data name="PictureFilesFilter" xml:space="preserve">
+    <value>Pictures|*.jpg;*.jpeg;*.heic;*.heif;*.png;*.tif;*.tiff;*.dng;*.cr2;*.cr3;*.nef;*.arw|All files|*.*</value>
+  </data>
+  <data name="ExifConfirmDateFromName" xml:space="preserve">
+    <value>The date in the file name will be set to {0} pictures without EXIF date. The original files will be modified. Do you want to continue?</value>
+  </data>
+  <data name="ExifSomeWithoutDateInName" xml:space="preserve">
+    <value>{0} checked pictures without date have no date in their name and will not be changed.</value>
+  </data>
+  <data name="ExifNoDateInNames" xml:space="preserve">
+    <value>None of the checked pictures without EXIF date has a date in its name</value>
+  </data>
 </root>

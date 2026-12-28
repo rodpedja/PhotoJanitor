@@ -76,6 +76,21 @@ namespace MediaManager.Tests
         }
 
         [TestMethod]
+        public void Date_is_added_to_a_picture_without_exif()
+        {
+            var path = Path.Combine(_folder, "IMG-20190714-WA0001.jpg");
+            TestImages.SaveJpg(path, 64, 48);
+            var before = DecodePixels(path);
+            var date = new DateTime(2019, 7, 14, 18, 25, 3);
+
+            ExifEditor.SetDateTaken(path, date);
+
+            Assert.AreEqual(date, ExifEditor.Read(path).DateTaken);
+            Assert.AreEqual(date, DateTime.Parse(WindowsMetadata(path).DateTaken));
+            CollectionAssert.AreEqual(before, DecodePixels(path));
+        }
+
+        [TestMethod]
         public void Changing_the_date_does_not_recompress_the_image()
         {
             var path = CameraPhoto();
@@ -176,6 +191,54 @@ namespace MediaManager.Tests
             Assert.IsTrue(ExifEditor.TryParseCoordinates(text, out var lat, out var lon));
             Assert.AreEqual(latitude, lat, 0.0000001);
             Assert.AreEqual(longitude, lon, 0.0000001);
+        }
+
+        [TestMethod]
+        public void Reads_the_location_written_by_another_program()
+        {
+            // GPS written by Windows (WIC), not by ExifEditor: 40° 25' 0.39" N, 3° 42' 13.644" W
+            var path = Path.Combine(_folder, "phone.jpg");
+            var metadata = new BitmapMetadata("jpg");
+            metadata.SetQuery("/app1/ifd/gps/{ushort=0}", new byte[] { 2, 3, 0, 0 });
+            metadata.SetQuery("/app1/ifd/gps/{ushort=1}", "N");
+            metadata.SetQuery("/app1/ifd/gps/{ushort=2}", new[] { Rational(40, 1), Rational(25, 1), Rational(39, 100) });
+            metadata.SetQuery("/app1/ifd/gps/{ushort=3}", "W");
+            metadata.SetQuery("/app1/ifd/gps/{ushort=4}", new[] { Rational(3, 1), Rational(42, 1), Rational(13644, 1000) });
+            TestImages.SaveJpg(path, 64, 48, metadata);
+
+            Assert.IsTrue(ExifEditor.TryReadLocation(path, out var latitude, out var longitude));
+            Assert.AreEqual(40.416775, latitude, 0.000001);
+            Assert.AreEqual(-3.703790, longitude, 0.000001);
+        }
+
+        // WIC stores EXIF rationals as a 64-bit value: denominator in the high half, numerator in the low half
+        private static ulong Rational(uint numerator, uint denominator)
+        {
+            return ((ulong) denominator << 32) | numerator;
+        }
+
+        [TestMethod]
+        public void Picture_without_location_has_nothing_to_copy()
+        {
+            Assert.IsFalse(ExifEditor.TryReadLocation(CameraPhoto(), out _, out _));
+        }
+
+        [TestMethod]
+        public void Location_of_a_phone_picture_is_copied_to_a_whatsapp_picture()
+        {
+            var phone = CameraPhoto("IMG_1234.jpg");
+            ExifEditor.SetLocation(phone, -33.856784, 151.215297);
+            // WhatsApp removes all the metadata
+            var whatsapp = Path.Combine(_folder, "IMG-20190714-WA0001.jpg");
+            TestImages.SaveJpg(whatsapp, 64, 48);
+            Assert.IsFalse(ExifEditor.Read(whatsapp).HasLocation);
+
+            Assert.IsTrue(ExifEditor.TryReadLocation(phone, out var latitude, out var longitude));
+            ExifEditor.SetLocation(whatsapp, latitude, longitude);
+
+            var copy = ExifEditor.Read(whatsapp);
+            Assert.AreEqual(-33.856784, copy.Latitude.Value, 0.000001);
+            Assert.AreEqual(151.215297, copy.Longitude.Value, 0.000001);
         }
 
         [TestMethod]
