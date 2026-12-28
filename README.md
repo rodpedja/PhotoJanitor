@@ -22,6 +22,8 @@ Fixes the JPG pictures of the source folder. Only the metadata is rewritten, so 
 ### Duplicate Finder
 Finds identical files (same content, compared with a SHA-1 hash) in the source folder and its subfolders. The selected copies are sent to the Recycle Bin; the application never lets you delete every copy of a file.
 
+> **Note:** network folders (a NAS, `\\server\share`) and removable drives have no Windows Recycle Bin, so duplicates deleted there are removed permanently. The application warns about it before deleting.
+
 ### Screenshots
 Finds the screenshots in the source folder and moves the selected ones to a separate folder (by default `<source folder>\Screenshots`). A file is considered a screenshot when:
 - Its name follows the pattern used by phones, Windows or macOS (`Screenshot_...`, `Screen Shot ...`, `Captura de pantalla ...`, etc.).

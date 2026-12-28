@@ -74,7 +74,6 @@
             this.tvDups = new System.Windows.Forms.TreeView();
             this.btnFindDuplicates = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.menuStrip2 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.languageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -83,6 +82,7 @@
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backGroundWDupFiles = new System.ComponentModel.BackgroundWorker();
+            this.backGroundWDeleteDups = new System.ComponentModel.BackgroundWorker();
             this.opFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.chkSeparateScreenshots = new System.Windows.Forms.CheckBox();
             this.tabScreenshots = new System.Windows.Forms.TabPage();
@@ -114,6 +114,7 @@
             // 
             // btnSelectFolderSrc
             // 
+            this.btnSelectFolderSrc.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
             this.btnSelectFolderSrc.Location = new System.Drawing.Point(368, 4);
             this.btnSelectFolderSrc.Margin = new System.Windows.Forms.Padding(2);
             this.btnSelectFolderSrc.Name = "btnSelectFolderSrc";
@@ -125,6 +126,7 @@
             // 
             // txtSrcFolder
             // 
+            this.txtSrcFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.txtSrcFolder.Location = new System.Drawing.Point(4, 8);
             this.txtSrcFolder.Margin = new System.Windows.Forms.Padding(2);
             this.txtSrcFolder.Name = "txtSrcFolder";
@@ -145,6 +147,7 @@
             // 
             // txtDestFolder
             // 
+            this.txtDestFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.txtDestFolder.Location = new System.Drawing.Point(13, 16);
             this.txtDestFolder.Margin = new System.Windows.Forms.Padding(2);
             this.txtDestFolder.Name = "txtDestFolder";
@@ -154,6 +157,7 @@
             // 
             // btnSelectFolderDest
             // 
+            this.btnSelectFolderDest.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
             this.btnSelectFolderDest.Location = new System.Drawing.Point(377, 11);
             this.btnSelectFolderDest.Margin = new System.Windows.Forms.Padding(2);
             this.btnSelectFolderDest.Name = "btnSelectFolderDest";
@@ -197,12 +201,11 @@
             // 
             // tabControl1
             // 
-            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.tabControl1.Controls.Add(this.tabSortRenaming);
             this.tabControl1.Controls.Add(this.tabExifDateChange);
             this.tabControl1.Controls.Add(this.tabDupFinder);
             this.tabControl1.Controls.Add(this.tabScreenshots);
+            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.tabControl1.Location = new System.Drawing.Point(8, 68);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl1.Name = "tabControl1";
@@ -321,8 +324,6 @@
             //
             // lvExif
             //
-            this.lvExif.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.lvExif.CheckBoxes = true;
             this.lvExif.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.colExifFile,
@@ -331,6 +332,7 @@
             this.colExifLocation});
             this.lvExif.FullRowSelect = true;
             this.lvExif.HideSelection = false;
+            this.lvExif.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.lvExif.Location = new System.Drawing.Point(13, 38);
             this.lvExif.Name = "lvExif";
             this.lvExif.ShowItemToolTips = true;
@@ -369,6 +371,7 @@
             this.gbExifDate.Controls.Add(this.dtpExifCorrectDate);
             this.gbExifDate.Controls.Add(this.lblExifCorrectDate);
             this.gbExifDate.Controls.Add(this.lblExifReference);
+            this.gbExifDate.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             this.gbExifDate.Location = new System.Drawing.Point(13, 222);
             this.gbExifDate.Name = "gbExifDate";
             this.gbExifDate.Size = new System.Drawing.Size(300, 150);
@@ -428,6 +431,7 @@
             this.gbExifLocation.Controls.Add(this.btnExifShowMap);
             this.gbExifLocation.Controls.Add(this.txtExifCoordinates);
             this.gbExifLocation.Controls.Add(this.lblExifCoordinates);
+            this.gbExifLocation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.gbExifLocation.Location = new System.Drawing.Point(318, 222);
             this.gbExifLocation.Name = "gbExifLocation";
             this.gbExifLocation.Size = new System.Drawing.Size(295, 150);
@@ -437,6 +441,7 @@
             //
             // lblExifCoordinates
             //
+            this.lblExifCoordinates.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.lblExifCoordinates.Location = new System.Drawing.Point(8, 18);
             this.lblExifCoordinates.Name = "lblExifCoordinates";
             this.lblExifCoordinates.Size = new System.Drawing.Size(279, 15);
@@ -445,6 +450,7 @@
             //
             // txtExifCoordinates
             //
+            this.txtExifCoordinates.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.txtExifCoordinates.Location = new System.Drawing.Point(8, 36);
             this.txtExifCoordinates.Name = "txtExifCoordinates";
             this.txtExifCoordinates.Size = new System.Drawing.Size(190, 20);
@@ -452,6 +458,7 @@
             //
             // btnExifShowMap
             //
+            this.btnExifShowMap.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
             this.btnExifShowMap.Location = new System.Drawing.Point(203, 34);
             this.btnExifShowMap.Name = "btnExifShowMap";
             this.btnExifShowMap.Size = new System.Drawing.Size(84, 24);
@@ -472,6 +479,7 @@
             //
             // btnExifApplyLocation
             //
+            this.btnExifApplyLocation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.btnExifApplyLocation.Location = new System.Drawing.Point(8, 116);
             this.btnExifApplyLocation.Name = "btnExifApplyLocation";
             this.btnExifApplyLocation.Size = new System.Drawing.Size(279, 25);
@@ -515,6 +523,7 @@
             // btnSelectAll
             // 
             this.btnSelectAll.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnSelectAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             this.btnSelectAll.Location = new System.Drawing.Point(179, 349);
             this.btnSelectAll.Margin = new System.Windows.Forms.Padding(2);
             this.btnSelectAll.Name = "btnSelectAll";
@@ -547,6 +556,7 @@
             // btnDeleteDups
             // 
             this.btnDeleteDups.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnDeleteDups.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             this.btnDeleteDups.Location = new System.Drawing.Point(13, 349);
             this.btnDeleteDups.Margin = new System.Windows.Forms.Padding(2);
             this.btnDeleteDups.Name = "btnDeleteDups";
@@ -558,9 +568,8 @@
             // 
             // tvDups
             // 
-            this.tvDups.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.tvDups.CheckBoxes = true;
+            this.tvDups.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.tvDups.Location = new System.Drawing.Point(13, 54);
             this.tvDups.Name = "tvDups";
             this.tvDups.Size = new System.Drawing.Size(546, 290);
@@ -582,18 +591,12 @@
             // 
             this.panel1.Controls.Add(this.txtSrcFolder);
             this.panel1.Controls.Add(this.btnSelectFolderSrc);
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.panel1.Location = new System.Drawing.Point(8, 24);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(635, 39);
             this.panel1.TabIndex = 11;
             // 
-            // menuStrip1
-            // 
-            this.menuStrip1.Location = new System.Drawing.Point(0, 24);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(651, 24);
-            this.menuStrip1.TabIndex = 12;
-            this.menuStrip1.Text = "menuStrip1";
             // 
             // menuStrip2
             // 
@@ -659,7 +662,15 @@
             this.backGroundWDupFiles.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWDupFiles_DoWork);
             this.backGroundWDupFiles.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWDupFiles_ProgressChanged);
             this.backGroundWDupFiles.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWDupFiles_RunWorkerCompleted);
-            // 
+            //
+            // backGroundWDeleteDups
+            //
+            this.backGroundWDeleteDups.WorkerReportsProgress = true;
+            this.backGroundWDeleteDups.WorkerSupportsCancellation = true;
+            this.backGroundWDeleteDups.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backGroundWDeleteDups_DoWork);
+            this.backGroundWDeleteDups.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.backGroundWDeleteDups_ProgressChanged);
+            this.backGroundWDeleteDups.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.backGroundWDeleteDups_RunWorkerCompleted);
+            //
             // opFileDialog
             // 
             this.opFileDialog.FileName = "openFileDialog";
@@ -752,8 +763,6 @@
             // 
             // lvScreenshots
             // 
-            this.lvScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.lvScreenshots.CheckBoxes = true;
             this.lvScreenshots.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.colScreenshotFile,
@@ -761,6 +770,7 @@
             this.lvScreenshots.FullRowSelect = true;
             this.lvScreenshots.HideSelection = false;
             this.lvScreenshots.ShowItemToolTips = true;
+            this.lvScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.lvScreenshots.Location = new System.Drawing.Point(13, 110);
             this.lvScreenshots.Name = "lvScreenshots";
             this.lvScreenshots.Size = new System.Drawing.Size(600, 234);
@@ -781,6 +791,7 @@
             // 
             // btnMoveScreenshots
             // 
+            this.btnMoveScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             this.btnMoveScreenshots.Location = new System.Drawing.Point(13, 349);
             this.btnMoveScreenshots.Margin = new System.Windows.Forms.Padding(2);
             this.btnMoveScreenshots.Name = "btnMoveScreenshots";
@@ -792,6 +803,7 @@
             //
             // btnScreenshotsCheckAll
             //
+            this.btnScreenshotsCheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             this.btnScreenshotsCheckAll.Location = new System.Drawing.Point(180, 349);
             this.btnScreenshotsCheckAll.Name = "btnScreenshotsCheckAll";
             this.btnScreenshotsCheckAll.Size = new System.Drawing.Size(120, 25);
@@ -802,6 +814,7 @@
             //
             // btnScreenshotsUncheckAll
             //
+            this.btnScreenshotsUncheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             this.btnScreenshotsUncheckAll.Location = new System.Drawing.Point(305, 349);
             this.btnScreenshotsUncheckAll.Name = "btnScreenshotsUncheckAll";
             this.btnScreenshotsUncheckAll.Size = new System.Drawing.Size(120, 25);
@@ -812,6 +825,7 @@
             //
             // btnExifCheckAll
             //
+            this.btnExifCheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
             this.btnExifCheckAll.Location = new System.Drawing.Point(368, 8);
             this.btnExifCheckAll.Name = "btnExifCheckAll";
             this.btnExifCheckAll.Size = new System.Drawing.Size(120, 25);
@@ -822,6 +836,7 @@
             //
             // btnExifUncheckAll
             //
+            this.btnExifUncheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
             this.btnExifUncheckAll.Location = new System.Drawing.Point(493, 8);
             this.btnExifUncheckAll.Name = "btnExifUncheckAll";
             this.btnExifUncheckAll.Size = new System.Drawing.Size(120, 25);
@@ -853,10 +868,10 @@
             this.ClientSize = new System.Drawing.Size(651, 500);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.menuStrip2);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
+            this.MinimumSize = new System.Drawing.Size(667, 539);
             this.Name = "MainForm";
             this.Text = "Media Manager";
             this.tabControl1.ResumeLayout(false);
@@ -921,7 +936,6 @@
         private System.Windows.Forms.CheckBox chkFoldersYearMonth;
         private System.Windows.Forms.RadioButton rdbVideos;
         private System.Windows.Forms.RadioButton rdbPictures;
-        private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.MenuStrip menuStrip2;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem languageToolStripMenuItem;
@@ -934,6 +948,7 @@
         private System.Windows.Forms.TreeView tvDups;
         private System.Windows.Forms.Button btnDeleteDups;
         private System.ComponentModel.BackgroundWorker backGroundWDupFiles;
+        private System.ComponentModel.BackgroundWorker backGroundWDeleteDups;
         private System.Windows.Forms.OpenFileDialog opFileDialog;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtSearchPattern;

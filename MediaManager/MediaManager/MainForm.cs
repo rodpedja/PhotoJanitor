@@ -14,9 +14,6 @@ using System.Windows.Forms;
 using System.Windows.Media.Imaging;
 using log4net;
 using MediaManager.Properties;
-using FileSystem = Microsoft.VisualBasic.FileIO.FileSystem;
-using RecycleOption = Microsoft.VisualBasic.FileIO.RecycleOption;
-using UIOption = Microsoft.VisualBasic.FileIO.UIOption;
 
 namespace MediaManager
 {
@@ -66,9 +63,11 @@ namespace MediaManager
             UpdateColumnHeaders();
             AddListCommands(lvScreenshots);
             AddExifLocationCommands(AddListCommands(lvExif));
+            lvScreenshots.Resize += (s, e) => FillFirstColumn(lvScreenshots);
+            lvExif.Resize += (s, e) => FillFirstColumn(lvExif);
             _frmProgBar.CancelRequested += (s, e) =>
             {
-                foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWScreenshots, backGroundWMoveScreenshots, backGroundWExifLoad, backGroundWExifApply })
+                foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWDeleteDups, backGroundWScreenshots, backGroundWMoveScreenshots, backGroundWExifLoad, backGroundWExifApply })
                 {
                     if (worker.IsBusy)
                     {
@@ -723,8 +722,8 @@ namespace MediaManager
 
         private void btnDeleteDups_Click(object sender, EventArgs e)
         {
-            var checkedCount = GetCheckedDuplicates().Count();
-            if (checkedCount == 0)
+            var paths = GetCheckedDuplicates().Select(n => n.Text).ToList();
+            if (paths.Count == 0)
             {
                 return;
             }
@@ -736,32 +735,99 @@ namespace MediaManager
                 return;
             }
 
-            if (MessageBox.Show(string.Format(GetString("MesDialogConfirmDelete"), checkedCount), Text,
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            // Network and removable folders have no Recycle Bin: the user must know the files cannot be recovered
+            var permanent = paths.Count(p => !RecycleBin.IsAvailable(p));
+            var message = permanent == 0
+                ? string.Format(GetString("MesDialogConfirmDelete"), paths.Count)
+                : string.Format(GetString("MesDialogConfirmDeletePermanent"), paths.Count, permanent);
+            if (MessageBox.Show(message, Text, MessageBoxButtons.YesNo,
+                    permanent == 0 ? MessageBoxIcon.Question : MessageBoxIcon.Warning) != DialogResult.Yes)
             {
                 return;
             }
 
+            backGroundWDeleteDups.RunWorkerAsync(paths);
+            ShowProgressDialog();
+        }
+
+        private void backGroundWDeleteDups_DoWork(object sender, DoWorkEventArgs e)
+        {
+            var paths = (List<string>) e.Argument;
+            var deleted = new List<string>();
+            var errors = 0;
+
+            // The shell (Recycle Bin) must be called from an STA thread, and BackgroundWorker threads are MTA
+            var thread = new Thread(() =>
+            {
+                // One shell operation per batch: sending files one by one takes about a quarter of a second each
+                const int batchSize = 25;
+                for (var i = 0; i < paths.Count && !backGroundWDeleteDups.CancellationPending; i += batchSize)
+                {
+                    var batch = paths.Skip(i).Take(batchSize).ToList();
+                    backGroundWDeleteDups.ReportProgress((i + batch.Count) * 100 / paths.Count, Tuple.Create(
+                        string.Format(GetString("ProgressDeletingDuplicates"), i + batch.Count, paths.Count),
+                        Path.GetFileName(batch[0])));
+                    RecycleBin.Delete(batch);
+
+                    foreach (var path in batch)
+                    {
+                        try
+                        {
+                            // If the batch failed for some file, it is retried alone to know which one fails
+                            if (File.Exists(path))
+                            {
+                                RecycleBin.Delete(path);
+                            }
+                            Log.Info($"Duplicate deleted: {path}");
+                            deleted.Add(path);
+                        }
+                        catch (Exception ex)
+                        {
+                            errors++;
+                            Log.Error($"Could not delete {path}", ex);
+                        }
+                    }
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+
+            e.Result = Tuple.Create(deleted, errors);
+        }
+
+        private void backGroundWDeleteDups_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            ShowWorkerProgress(e);
+        }
+
+        private void backGroundWDeleteDups_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            _frmProgBar.Finish();
+
+            if (e.Error != null)
+            {
+                ShowError(e.Error);
+                return;
+            }
+
+            var result = (Tuple<List<string>, int>) e.Result;
+            var deleted = new HashSet<string>(result.Item1, StringComparer.OrdinalIgnoreCase);
+            tvDups.BeginUpdate();
             foreach (var group in tvDups.Nodes.Cast<TreeNode>().ToList())
             {
-                foreach (var node in group.Nodes.Cast<TreeNode>().Where(n => n.Checked).ToList())
+                foreach (var node in group.Nodes.Cast<TreeNode>().Where(n => deleted.Contains(n.Text)).ToList())
                 {
-                    try
-                    {
-                        FileSystem.DeleteFile(node.Text, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
-                        Log.Info($"Duplicate sent to the recycle bin: {node.Text}");
-                        node.Remove();
-                    }
-                    catch (Exception ex)
-                    {
-                        ShowError(ex);
-                    }
+                    node.Remove();
                 }
                 if (group.Nodes.Count < 2)
                 {
                     group.Remove();
                 }
             }
+            tvDups.EndUpdate();
+
+            MessageBox.Show(string.Format(GetString("DupDeleted"), deleted.Count, result.Item2));
         }
 
         private void backGroundWDupFiles_DoWork(object sender, DoWorkEventArgs e)
@@ -1097,6 +1163,15 @@ namespace MediaManager
             {
                 Clipboard.SetText(text);
             }
+        }
+
+        /// <summary>
+        /// The file column takes the space left by the other columns, so it grows with the window.
+        /// </summary>
+        private static void FillFirstColumn(ListView list)
+        {
+            var others = list.Columns.Cast<ColumnHeader>().Skip(1).Sum(c => c.Width);
+            list.Columns[0].Width = Math.Max(150, list.ClientSize.Width - others - 4);
         }
 
         private static void SetAllChecked(ListView list, bool value)

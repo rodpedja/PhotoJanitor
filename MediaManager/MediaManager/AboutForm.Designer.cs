@@ -29,38 +29,33 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutForm));
-            this.btnDonate = new System.Windows.Forms.Button();
             this.txtAbout = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
-            // 
-            // btnDonate
-            // 
-            this.btnDonate.Location = new System.Drawing.Point(197, 226);
-            this.btnDonate.Name = "btnDonate";
-            this.btnDonate.Size = new System.Drawing.Size(75, 23);
-            this.btnDonate.TabIndex = 0;
-            this.btnDonate.Text = "Donate";
-            this.btnDonate.UseVisualStyleBackColor = true;
-            this.btnDonate.Click += new System.EventHandler(this.btnDonate_Click);
-            // 
+            //
             // txtAbout
-            // 
+            //
             this.txtAbout.Location = new System.Drawing.Point(12, 12);
             this.txtAbout.Multiline = true;
             this.txtAbout.Name = "txtAbout";
-            this.txtAbout.Size = new System.Drawing.Size(260, 208);
+            this.txtAbout.ReadOnly = true;
+            this.txtAbout.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtAbout.Size = new System.Drawing.Size(260, 237);
             this.txtAbout.TabIndex = 1;
             this.txtAbout.Text = resources.GetString("txtAbout.Text");
-            // 
+            //
             // AboutForm
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(284, 261);
             this.Controls.Add(this.txtAbout);
-            this.Controls.Add(this.btnDonate);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "AboutForm";
-            this.Text = "AboutForm";
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Media Manager";
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -68,7 +63,6 @@
 
         #endregion
 
-        private System.Windows.Forms.Button btnDonate;
         private System.Windows.Forms.TextBox txtAbout;
     }
 }

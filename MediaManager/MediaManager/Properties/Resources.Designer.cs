@@ -61,7 +61,7 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Media Manager is a free (really free, i.e. the source code is available) program made to manage your pictures and small videos.  The tool was first released by Rodrigo Garcia in 2015, and since then has received small improvements.  It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken. It also allows you to modify the date taken EXIF info and to detect duplicates.
+        ///   Looks up a localized string similar to Media Manager is a free (really free, i.e. the source code is available) program made to manage your pictures and small videos.  The tool was first released by Rodrigo Garcia in 2015, and since then has received small improvements.  It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken, fix their EXIF date and location, detect duplicates and separate the screenshots..
         /// </summary>
         internal static string AboutMessage {
             get {
@@ -147,6 +147,15 @@ namespace MediaManager.Properties {
         internal static string DupAllCopiesSelected {
             get {
                 return ResourceManager.GetString("DupAllCopiesSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} files deleted. Errors: {1}..
+        /// </summary>
+        internal static string DupDeleted {
+            get {
+                return ResourceManager.GetString("DupDeleted", resourceCulture);
             }
         }
         
@@ -304,6 +313,15 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} files will be deleted. {1} of them are in a network or removable folder, which has no Recycle Bin, so they will be deleted permanently. Do you want to continue?.
+        /// </summary>
+        internal static string MesDialogConfirmDeletePermanent {
+            get {
+                return ResourceManager.GetString("MesDialogConfirmDeletePermanent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A time span of {0} will be applied to {1} pictures. The original files will be modified. Do you want to continue?.
         /// </summary>
         internal static string MesDialogExifDateModification {
@@ -354,6 +372,15 @@ namespace MediaManager.Properties {
         internal static string ProgressCompleted {
             get {
                 return ResourceManager.GetString("ProgressCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleting {0} of {1}.
+        /// </summary>
+        internal static string ProgressDeletingDuplicates {
+            get {
+                return ResourceManager.GetString("ProgressDeletingDuplicates", resourceCulture);
             }
         }
         

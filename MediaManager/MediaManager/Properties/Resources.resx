@@ -122,7 +122,7 @@
 
 The tool was first released by Rodrigo Garcia in 2015, and since then has received small improvements.
 
-It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken. It also allows you to modify the date taken EXIF info and to detect duplicates</value>
+It is a simple c# application that allows you to organize your pictures in folders by the year and month that they were taken, fix their EXIF date and location, detect duplicates and separate the screenshots.</value>
   </data>
   <data name="MesDialogExifDateModification" xml:space="preserve">
     <value>A time span of {0} will be applied to {1} pictures. The original files will be modified. Do you want to continue?</value>
@@ -267,5 +267,14 @@ It is a simple c# application that allows you to organize your pictures in folde
   </data>
   <data name="UncheckAll" xml:space="preserve">
     <value>Uncheck all</value>
+  </data>
+  <data name="MesDialogConfirmDeletePermanent" xml:space="preserve">
+    <value>{0} files will be deleted. {1} of them are in a network or removable folder, which has no Recycle Bin, so they will be deleted permanently. Do you want to continue?</value>
+  </data>
+  <data name="ProgressDeletingDuplicates" xml:space="preserve">
+    <value>Deleting {0} of {1}</value>
+  </data>
+  <data name="DupDeleted" xml:space="preserve">
+    <value>{0} files deleted. Errors: {1}.</value>
   </data>
 </root>

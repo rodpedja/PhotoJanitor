@@ -122,7 +122,7 @@
 
 La herramienta fue publicada por primera vez por Rodrigo Garcia en 2015, y desde entonces se han hecho pequeñas mejoras.
 
-Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por el año y mes en que fueron hechas. También permite modificar la informacion EXIF de captura y detectar duplicados.</value>
+Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por el año y mes en que fueron hechas, corregir su fecha y ubicacion EXIF, detectar duplicados y separar las capturas de pantalla.</value>
   </data>
   <data name="MesDialogExifDateModification" xml:space="preserve">
     <value>Se aplicara un desfase de {0} a {1} fotos. Se modificaran los ficheros originales. Desea continuar?</value>
@@ -267,5 +267,14 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   </data>
   <data name="UncheckAll" xml:space="preserve">
     <value>Desmarcar todos</value>
+  </data>
+  <data name="MesDialogConfirmDeletePermanent" xml:space="preserve">
+    <value>Se borraran {0} ficheros. {1} de ellos estan en una carpeta de red o extraible, que no tiene Papelera de reciclaje, asi que se borraran definitivamente. Desea continuar?</value>
+  </data>
+  <data name="ProgressDeletingDuplicates" xml:space="preserve">
+    <value>Borrando {0} de {1}</value>
+  </data>
+  <data name="DupDeleted" xml:space="preserve">
+    <value>{0} ficheros borrados. Errores: {1}.</value>
   </data>
 </root>

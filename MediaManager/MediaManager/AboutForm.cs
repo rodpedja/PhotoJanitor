@@ -18,12 +18,11 @@ namespace MediaManager
         public AboutForm()
         {
             InitializeComponent();
-            txtAbout.Text = Resources.ResourceManager.GetString("AboutMessage", GlobalUICulture);
-        }
-
-        private void btnDonate_Click(object sender, EventArgs e)
-        {
-            System.Diagnostics.Process.Start("https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=WAHYD2GXHY8AC");
+            // The text box only breaks lines with \r\n, and the resources store just \n
+            txtAbout.Text = Resources.ResourceManager.GetString("AboutMessage", GlobalUICulture)
+                .Replace("\r\n", "\n").Replace("\n", "\r\n");
+            // Otherwise the whole text appears selected when the window opens
+            Shown += (s, e) => txtAbout.Select(0, 0);
         }
 
         public CultureInfo GlobalUICulture
