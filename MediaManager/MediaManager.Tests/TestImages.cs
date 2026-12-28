@@ -49,6 +49,45 @@ namespace MediaManager.Tests
             File.WriteAllBytes(path, bytes.Take(afterIhdr).Concat(chunk).Concat(bytes.Skip(afterIhdr)).ToArray());
         }
 
+        /// <summary>
+        /// Inserts an XMP packet in an iTXt chunk after IHDR, as iOS does in its screenshots.
+        /// </summary>
+        public static void AddPngXmp(string path, string xmp)
+        {
+            var bytes = File.ReadAllBytes(path);
+            var data = Encoding.ASCII.GetBytes("XML:com.adobe.xmp\0\0\0\0\0").Concat(Encoding.UTF8.GetBytes(xmp)).ToArray();
+            var chunk = new byte[12 + data.Length];
+            WriteBigEndian(chunk, 0, (uint) data.Length);
+            Buffer.BlockCopy(Encoding.ASCII.GetBytes("iTXt"), 0, chunk, 4, 4);
+            Buffer.BlockCopy(data, 0, chunk, 8, data.Length);
+            WriteBigEndian(chunk, 8 + data.Length, Crc32(chunk, 4, 4 + data.Length));
+
+            const int afterIhdr = 8 + 25;
+            File.WriteAllBytes(path, bytes.Take(afterIhdr).Concat(chunk).Concat(bytes.Skip(afterIhdr)).ToArray());
+        }
+
+        /// <summary>
+        /// Types of the chunks of a PNG, checking that every CRC is right.
+        /// </summary>
+        public static string[] PngChunks(string path)
+        {
+            var b = File.ReadAllBytes(path);
+            var types = new System.Collections.Generic.List<string>();
+            for (var i = 8; i + 12 <= b.Length;)
+            {
+                var length = (b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3];
+                var type = Encoding.ASCII.GetString(b, i + 4, 4);
+                var crc = (uint) ((b[i + 8 + length] << 24) | (b[i + 9 + length] << 16) | (b[i + 10 + length] << 8) | b[i + 11 + length]);
+                if (crc != Crc32(b, i + 4, 4 + length))
+                {
+                    throw new InvalidDataException($"Wrong CRC in the {type} chunk");
+                }
+                types.Add(type);
+                i += 12 + length;
+            }
+            return types.ToArray();
+        }
+
         private static void Save(string path, int width, int height, BitmapEncoder encoder, BitmapMetadata metadata)
         {
             var pixels = new byte[width * height * 3];

@@ -40,7 +40,11 @@ namespace MediaManager
 
         public static ExifPhoto Read(string path)
         {
-            var file = ImageFile.FromFile(path);
+            return ToPhoto(Open(path, out _), path);
+        }
+
+        private static ExifPhoto ToPhoto(ImageFile file, string path)
+        {
             var photo = new ExifPhoto { Path = path };
 
             var date = (file.Properties.Get(ExifTag.DateTimeOriginal) ?? file.Properties.Get(ExifTag.DateTime)) as ExifDateTime;
@@ -64,7 +68,7 @@ namespace MediaManager
         /// <returns>false if the picture has no EXIF date</returns>
         public static bool ShiftDates(string path, TimeSpan offset)
         {
-            var file = ImageFile.FromFile(path);
+            var file = Open(path, out var png);
             var changed = false;
             foreach (var tag in DateTags)
             {
@@ -76,7 +80,7 @@ namespace MediaManager
             }
             if (changed)
             {
-                Save(file, path);
+                Save(file, path, png);
             }
             return changed;
         }
@@ -86,17 +90,17 @@ namespace MediaManager
         /// </summary>
         public static void SetDateTaken(string path, DateTime date)
         {
-            var file = ImageFile.FromFile(path);
+            var file = Open(path, out var png);
             foreach (var tag in DateTags)
             {
                 file.Properties.Set(tag, date);
             }
-            Save(file, path);
+            Save(file, path, png);
         }
 
         public static void SetLocation(string path, double latitude, double longitude)
         {
-            var file = ImageFile.FromFile(path);
+            var file = Open(path, out var png);
             if (!file.Properties.Contains(ExifTag.GPSVersionID))
             {
                 // Required by the standard; without it Windows ignores the coordinates
@@ -106,7 +110,7 @@ namespace MediaManager
             file.Properties.Set(ExifTag.GPSLatitudeRef, latitude < 0 ? GPSLatitudeRef.South : GPSLatitudeRef.North);
             file.Properties.Set(ToGps(ExifTag.GPSLongitude, longitude));
             file.Properties.Set(ExifTag.GPSLongitudeRef, longitude < 0 ? GPSLongitudeRef.West : GPSLongitudeRef.East);
-            Save(file, path);
+            Save(file, path, png);
         }
 
         /// <summary>
@@ -180,14 +184,45 @@ namespace MediaManager
         }
 
         /// <summary>
+        /// The EXIF of the picture, ready to be read or edited with ExifLibrary.
+        /// </summary>
+        /// <param name="png">The PNG file, whose EXIF is edited in a JPG in memory; null for JPG pictures</param>
+        private static ImageFile Open(string path, out byte[] png)
+        {
+            if (PngExif.IsPng(path))
+            {
+                // ExifLibrary opens PNG files but does not keep the EXIF changes in them
+                png = File.ReadAllBytes(path);
+                return ImageFile.FromBuffer(PngExif.ToJpegContainer(png));
+            }
+            png = null;
+            return ImageFile.FromFile(path);
+        }
+
+        /// <summary>
         /// Writes to a temporary file first, so the original is not left half written if something fails.
         /// </summary>
-        private static void Save(ImageFile file, string path)
+        private static void Save(ImageFile file, string path, byte[] png)
         {
             var temp = path + ".mmtmp";
             try
             {
-                file.Save(temp);
+                if (png == null)
+                {
+                    file.Save(temp);
+                }
+                else
+                {
+                    using (var container = new MemoryStream())
+                    {
+                        file.Save(container);
+                        var updated = PngExif.FromJpegContainer(png, container.ToArray());
+                        // Windows Explorer only reads the XMP of PNG files, so the same values are written there too
+                        var photo = ToPhoto(file, path);
+                        updated = PngExif.SetXmp(updated, photo.DateTaken, photo.Latitude, photo.Longitude);
+                        File.WriteAllBytes(temp, updated);
+                    }
+                }
                 File.Copy(temp, path, true);
             }
             finally

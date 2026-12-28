@@ -208,6 +208,15 @@ namespace MediaManager
         {
             try
             {
+                // Windows does not read the EXIF of PNG files (only their XMP)
+                if (PngExif.IsPng(file.FullName))
+                {
+                    var pngDate = ExifEditor.Read(file.FullName).DateTaken;
+                    if (pngDate.HasValue)
+                    {
+                        return pngDate.Value;
+                    }
+                }
                 using (var fs = new FileStream(file.FullName, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     var frame = BitmapFrame.Create(fs,
@@ -384,8 +393,8 @@ namespace MediaManager
         {
             var args = (Tuple<string, bool>) e.Argument;
             ReportSearchingFiles(backGroundWExifLoad, args.Item1);
-            // Only JPG pictures can be modified without recompressing them
-            var files = GetFiles(args.Item1, new[] { "jpg", "jpeg" }, args.Item2);
+            // Only JPG and PNG pictures can be modified without recompressing them
+            var files = GetFiles(args.Item1, new[] { "jpg", "jpeg", "png" }, args.Item2);
 
             var photos = new List<ExifPhoto>();
             for (var i = 0; i < files.Count && !backGroundWExifLoad.CancellationPending; i++)

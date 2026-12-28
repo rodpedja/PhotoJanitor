@@ -15,12 +15,14 @@ Moves or copies pictures and videos from a source folder to a destination folder
 - Never overwrites a file: name collisions get a `_01`, `_02`... suffix.
 
 ### Exif Date and Location
-Fixes the JPG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality.
+Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality.
 - **Date:** for pictures taken with a camera that had the wrong clock. Select a picture whose real date you know and enter that date; the same offset is applied to all the checked pictures, so they keep their order and the time between them. The list shows the new date of each picture before applying it.
 - **Date from the file name:** pictures received by WhatsApp have no EXIF date, but their name has the day (`IMG-20190714-WA0001.jpg`). *Use the date in the file name* writes it in the checked pictures without date. It also understands the names of Android, Pixel, Samsung, Telegram, Signal and WhatsApp desktop; when the name has no time, the time of the file is used if it is from the same day, otherwise midday.
 - **Location:** adds GPS coordinates to the checked pictures that do not have them (optionally also replacing existing ones). Copy the coordinates from Google Maps (right click on the map), e.g. `40.4168, -3.7038`. Double click a picture in the list to open its location on the map.
 - **Location of another picture:** to give a location to pictures received by WhatsApp (which removes the metadata), use *Copy the location of another picture...* or drag that picture onto the coordinates box: its coordinates are copied from the original (JPG, iPhone HEIC, PNG, TIFF or RAW).
 - **Preview:** the selected picture is shown next to the list.
+
+> **PNG pictures:** the EXIF is written in the `eXIf` chunk of the PNG standard, and the date and location are also written as XMP. Windows Explorer shows the date of a PNG, but it never shows the location of PNG files; photo applications that read the EXIF of PNG files (digiKam, ExifTool, XnView...) show both.
 
 ### Duplicate Finder
 Finds identical files (same content, compared with a SHA-1 hash) in the source folder and, optionally, its subfolders. Each group shows the file name, the number of copies and their size, with the biggest groups first; select a copy to see a preview.
