@@ -64,6 +64,7 @@ namespace MediaManager
             AddListCommands(lvScreenshots);
             AddExifLocationCommands(AddListCommands(lvExif));
             lvScreenshots.Resize += (s, e) => FillFirstColumn(lvScreenshots);
+            lvScreenshots.SelectedIndexChanged += (s, e) => UpdateScreenshotPreview();
             lvExif.Resize += (s, e) => FillFirstColumn(lvExif);
             _frmProgBar.CancelRequested += (s, e) =>
             {
@@ -499,6 +500,7 @@ namespace MediaManager
             }
             dtpExifCorrectDate.Enabled = hasDate;
             btnExifApplyDate.Enabled = hasDate;
+            previewExif.ShowFile(reference?.Path);
             UpdateExifOffset();
         }
 
@@ -934,6 +936,21 @@ namespace MediaManager
                 lblExifReference.Text = GetString("ExifSelectReference");
             }
             lblExifOffset.Text = string.Format(GetString("ExifOffset"), ExifEditor.FormatOffset(GetExifOffset()));
+            foreach (var preview in new[] { previewScreenshot, previewExif })
+            {
+                preview.EmptyText = GetString("PreviewSelect");
+                preview.LoadingText = GetString("PreviewLoading");
+                preview.ErrorText = GetString("PreviewError");
+                preview.RefreshMessage();
+            }
+        }
+
+        /// <summary>
+        /// Shows the selected screenshot, so the doubtful ones can be reviewed before moving them.
+        /// </summary>
+        private void UpdateScreenshotPreview()
+        {
+            previewScreenshot.ShowFile(lvScreenshots.SelectedItems.Count == 1 ? GetItemPath(lvScreenshots.SelectedItems[0]) : null);
         }
 
         private string GetReasonText(ScreenshotReason reason)
@@ -962,6 +979,7 @@ namespace MediaManager
             }
 
             lvScreenshots.Items.Clear();
+            UpdateScreenshotPreview();
             btnFindScreenshots.Enabled = false;
             backGroundWScreenshots.RunWorkerAsync(new ScreenshotSearch
             {
@@ -1112,6 +1130,7 @@ namespace MediaManager
                 lvScreenshots.Items.Remove(item);
             }
             lvScreenshots.EndUpdate();
+            UpdateScreenshotPreview();
 
             MessageBox.Show(string.Format(GetString("ScreenshotsMoved"), moved.Count, result.Item1, result.Item3));
         }

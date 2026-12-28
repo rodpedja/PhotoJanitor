@@ -277,4 +277,13 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="DupDeleted" xml:space="preserve">
     <value>{0} ficheros borrados. Errores: {1}.</value>
   </data>
+  <data name="PreviewSelect" xml:space="preserve">
+    <value>Selecciona una foto para verla</value>
+  </data>
+  <data name="PreviewLoading" xml:space="preserve">
+    <value>Cargando...</value>
+  </data>
+  <data name="PreviewError" xml:space="preserve">
+    <value>No se puede mostrar la vista previa</value>
+  </data>
 </root>

@@ -70,7 +70,8 @@ namespace MediaManager.Tests
                 "ExifNothingToChange", "InvalidCoordinates", "ExifConfirmLocation", "ColumnDateTaken",
                 "ColumnNewDate", "ColumnLocation", "ProgressMovingScreenshots", "MenuCopy", "MenuCopyPath", "MenuOpen",
                 "MenuOpenFolder", "MenuCopyCoordinates", "MenuUseLocation", "MenuShowMap", "CheckAll", "UncheckAll",
-                "MesDialogConfirmDeletePermanent", "ProgressDeletingDuplicates", "DupDeleted"
+                "MesDialogConfirmDeletePermanent", "ProgressDeletingDuplicates", "DupDeleted",
+                "PreviewSelect", "PreviewLoading", "PreviewError"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

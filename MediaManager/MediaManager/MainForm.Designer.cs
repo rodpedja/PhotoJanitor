@@ -48,6 +48,8 @@
             this.btnLoadExif = new System.Windows.Forms.Button();
             this.chkExifSubdirs = new System.Windows.Forms.CheckBox();
             this.lvExif = new System.Windows.Forms.ListView();
+            this.splitExif = new System.Windows.Forms.SplitContainer();
+            this.previewExif = new MediaManager.PreviewPanel();
             this.colExifFile = new System.Windows.Forms.ColumnHeader();
             this.colExifDate = new System.Windows.Forms.ColumnHeader();
             this.colExifNewDate = new System.Windows.Forms.ColumnHeader();
@@ -92,6 +94,8 @@
             this.chkScreenshotsSubdirs = new System.Windows.Forms.CheckBox();
             this.btnFindScreenshots = new System.Windows.Forms.Button();
             this.lvScreenshots = new System.Windows.Forms.ListView();
+            this.splitScreenshots = new System.Windows.Forms.SplitContainer();
+            this.previewScreenshot = new MediaManager.PreviewPanel();
             this.colScreenshotFile = new System.Windows.Forms.ColumnHeader();
             this.colScreenshotReason = new System.Windows.Forms.ColumnHeader();
             this.btnMoveScreenshots = new System.Windows.Forms.Button();
@@ -104,12 +108,20 @@
             this.tabControl1.SuspendLayout();
             this.tabSortRenaming.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitExif)).BeginInit();
+            this.splitExif.Panel1.SuspendLayout();
+            this.splitExif.Panel2.SuspendLayout();
+            this.splitExif.SuspendLayout();
             this.gbExifDate.SuspendLayout();
             this.gbExifLocation.SuspendLayout();
             this.tabDupFinder.SuspendLayout();
             this.panel1.SuspendLayout();
             this.menuStrip2.SuspendLayout();
             this.tabScreenshots.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitScreenshots)).BeginInit();
+            this.splitScreenshots.Panel1.SuspendLayout();
+            this.splitScreenshots.Panel2.SuspendLayout();
+            this.splitScreenshots.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnSelectFolderSrc
@@ -286,7 +298,7 @@
             // 
             this.tabExifDateChange.Controls.Add(this.gbExifLocation);
             this.tabExifDateChange.Controls.Add(this.gbExifDate);
-            this.tabExifDateChange.Controls.Add(this.lvExif);
+            this.tabExifDateChange.Controls.Add(this.splitExif);
             this.tabExifDateChange.Controls.Add(this.chkExifSubdirs);
             this.tabExifDateChange.Controls.Add(this.btnExifUncheckAll);
             this.tabExifDateChange.Controls.Add(this.btnExifCheckAll);
@@ -322,6 +334,34 @@
             this.chkExifSubdirs.Text = "Include Subdirectories";
             this.chkExifSubdirs.UseVisualStyleBackColor = true;
             //
+            // splitExif
+            //
+            this.splitExif.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.splitExif.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
+            this.splitExif.Location = new System.Drawing.Point(13, 38);
+            this.splitExif.Name = "splitExif";
+            //
+            // splitExif.Panel1
+            //
+            this.splitExif.Panel1.Controls.Add(this.lvExif);
+            this.splitExif.Panel1MinSize = 200;
+            //
+            // splitExif.Panel2
+            //
+            this.splitExif.Panel2.Controls.Add(this.previewExif);
+            this.splitExif.Panel2MinSize = 100;
+            this.splitExif.Size = new System.Drawing.Size(600, 180);
+            this.splitExif.SplitterDistance = 430;
+            this.splitExif.TabIndex = 2;
+            //
+            // previewExif
+            //
+            this.previewExif.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.previewExif.Name = "previewExif";
+            this.previewExif.TabIndex = 0;
+            //
             // lvExif
             //
             this.lvExif.CheckBoxes = true;
@@ -332,12 +372,10 @@
             this.colExifLocation});
             this.lvExif.FullRowSelect = true;
             this.lvExif.HideSelection = false;
-            this.lvExif.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.lvExif.Location = new System.Drawing.Point(13, 38);
+            this.lvExif.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lvExif.Name = "lvExif";
             this.lvExif.ShowItemToolTips = true;
-            this.lvExif.Size = new System.Drawing.Size(600, 180);
-            this.lvExif.TabIndex = 2;
+            this.lvExif.TabIndex = 0;
             this.lvExif.UseCompatibleStateImageBehavior = false;
             this.lvExif.View = System.Windows.Forms.View.Details;
             this.lvExif.ItemChecked += new System.Windows.Forms.ItemCheckedEventHandler(this.lvExif_ItemChecked);
@@ -352,12 +390,12 @@
             // colExifDate
             //
             this.colExifDate.Text = "Date taken";
-            this.colExifDate.Width = 125;
+            this.colExifDate.Width = 115;
             //
             // colExifNewDate
             //
             this.colExifNewDate.Text = "New date";
-            this.colExifNewDate.Width = 125;
+            this.colExifNewDate.Width = 115;
             //
             // colExifLocation
             //
@@ -692,7 +730,7 @@
             this.tabScreenshots.Controls.Add(this.btnScreenshotsUncheckAll);
             this.tabScreenshots.Controls.Add(this.btnScreenshotsCheckAll);
             this.tabScreenshots.Controls.Add(this.btnMoveScreenshots);
-            this.tabScreenshots.Controls.Add(this.lvScreenshots);
+            this.tabScreenshots.Controls.Add(this.splitScreenshots);
             this.tabScreenshots.Controls.Add(this.btnFindScreenshots);
             this.tabScreenshots.Controls.Add(this.chkScreenshotsSubdirs);
             this.tabScreenshots.Controls.Add(this.btnSelectScreenshotsFolder);
@@ -760,6 +798,34 @@
             this.btnFindScreenshots.Text = "Find Screenshots";
             this.btnFindScreenshots.UseVisualStyleBackColor = true;
             this.btnFindScreenshots.Click += new System.EventHandler(this.btnFindScreenshots_Click);
+            //
+            // splitScreenshots
+            //
+            this.splitScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.splitScreenshots.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
+            this.splitScreenshots.Location = new System.Drawing.Point(13, 110);
+            this.splitScreenshots.Name = "splitScreenshots";
+            //
+            // splitScreenshots.Panel1
+            //
+            this.splitScreenshots.Panel1.Controls.Add(this.lvScreenshots);
+            this.splitScreenshots.Panel1MinSize = 200;
+            //
+            // splitScreenshots.Panel2
+            //
+            this.splitScreenshots.Panel2.Controls.Add(this.previewScreenshot);
+            this.splitScreenshots.Panel2MinSize = 100;
+            this.splitScreenshots.Size = new System.Drawing.Size(600, 234);
+            this.splitScreenshots.SplitterDistance = 400;
+            this.splitScreenshots.TabIndex = 5;
+            //
+            // previewScreenshot
+            //
+            this.previewScreenshot.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.previewScreenshot.Name = "previewScreenshot";
+            this.previewScreenshot.TabIndex = 0;
             // 
             // lvScreenshots
             // 
@@ -770,11 +836,9 @@
             this.lvScreenshots.FullRowSelect = true;
             this.lvScreenshots.HideSelection = false;
             this.lvScreenshots.ShowItemToolTips = true;
-            this.lvScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.lvScreenshots.Location = new System.Drawing.Point(13, 110);
+            this.lvScreenshots.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lvScreenshots.Name = "lvScreenshots";
-            this.lvScreenshots.Size = new System.Drawing.Size(600, 234);
-            this.lvScreenshots.TabIndex = 5;
+            this.lvScreenshots.TabIndex = 0;
             this.lvScreenshots.UseCompatibleStateImageBehavior = false;
             this.lvScreenshots.View = System.Windows.Forms.View.Details;
             this.lvScreenshots.DoubleClick += new System.EventHandler(this.lvScreenshots_DoubleClick);
@@ -877,6 +941,10 @@
             this.tabControl1.ResumeLayout(false);
             this.tabSortRenaming.ResumeLayout(false);
             this.tabSortRenaming.PerformLayout();
+            this.splitExif.Panel1.ResumeLayout(false);
+            this.splitExif.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitExif)).EndInit();
+            this.splitExif.ResumeLayout(false);
             this.tabExifDateChange.ResumeLayout(false);
             this.tabExifDateChange.PerformLayout();
             this.gbExifDate.ResumeLayout(false);
@@ -889,6 +957,10 @@
             this.panel1.PerformLayout();
             this.menuStrip2.ResumeLayout(false);
             this.menuStrip2.PerformLayout();
+            this.splitScreenshots.Panel1.ResumeLayout(false);
+            this.splitScreenshots.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitScreenshots)).EndInit();
+            this.splitScreenshots.ResumeLayout(false);
             this.tabScreenshots.ResumeLayout(false);
             this.tabScreenshots.PerformLayout();
             this.ResumeLayout(false);
@@ -913,6 +985,8 @@
         private System.Windows.Forms.Button btnLoadExif;
         private System.Windows.Forms.CheckBox chkExifSubdirs;
         private System.Windows.Forms.ListView lvExif;
+        private System.Windows.Forms.SplitContainer splitExif;
+        private MediaManager.PreviewPanel previewExif;
         private System.Windows.Forms.ColumnHeader colExifFile;
         private System.Windows.Forms.ColumnHeader colExifDate;
         private System.Windows.Forms.ColumnHeader colExifNewDate;
@@ -961,6 +1035,8 @@
         private System.Windows.Forms.CheckBox chkScreenshotsSubdirs;
         private System.Windows.Forms.Button btnFindScreenshots;
         private System.Windows.Forms.ListView lvScreenshots;
+        private System.Windows.Forms.SplitContainer splitScreenshots;
+        private MediaManager.PreviewPanel previewScreenshot;
         private System.Windows.Forms.ColumnHeader colScreenshotFile;
         private System.Windows.Forms.ColumnHeader colScreenshotReason;
         private System.Windows.Forms.Button btnMoveScreenshots;

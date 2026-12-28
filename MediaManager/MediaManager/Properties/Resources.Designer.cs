@@ -358,6 +358,33 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The preview cannot be shown.
+        /// </summary>
+        internal static string PreviewError {
+            get {
+                return ResourceManager.GetString("PreviewError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading....
+        /// </summary>
+        internal static string PreviewLoading {
+            get {
+                return ResourceManager.GetString("PreviewLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a picture to see it.
+        /// </summary>
+        internal static string PreviewSelect {
+            get {
+                return ResourceManager.GetString("PreviewSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cancelling....
         /// </summary>
         internal static string ProgressCancelling {

@@ -277,4 +277,13 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="DupDeleted" xml:space="preserve">
     <value>{0} files deleted. Errors: {1}.</value>
   </data>
+  <data name="PreviewSelect" xml:space="preserve">
+    <value>Select a picture to see it</value>
+  </data>
+  <data name="PreviewLoading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="PreviewError" xml:space="preserve">
+    <value>The preview cannot be shown</value>
+  </data>
 </root>

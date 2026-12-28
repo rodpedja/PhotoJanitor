@@ -18,6 +18,7 @@ Moves or copies pictures and videos from a source folder to a destination folder
 Fixes the JPG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality.
 - **Date:** for pictures taken with a camera that had the wrong clock. Select a picture whose real date you know and enter that date; the same offset is applied to all the checked pictures, so they keep their order and the time between them. The list shows the new date of each picture before applying it.
 - **Location:** adds GPS coordinates to the checked pictures that do not have them (optionally also replacing existing ones). Copy the coordinates from Google Maps (right click on the map), e.g. `40.4168, -3.7038`. Double click a picture in the list to open its location on the map.
+- **Preview:** the selected picture is shown next to the list.
 
 ### Duplicate Finder
 Finds identical files (same content, compared with a SHA-1 hash) in the source folder and its subfolders. The selected copies are sent to the Recycle Bin; the application never lets you delete every copy of a file.
@@ -30,7 +31,7 @@ Finds the screenshots in the source folder and moves the selected ones to a sepa
 - Its metadata marks it as a screenshot (iPhone and Mac screenshots).
 - It has no camera information and is a PNG or has the exact size of a phone or monitor screen. These matches are shown unchecked so they can be reviewed before moving them.
 
-Double click a file to open it.
+Select a file to see a preview next to the list; double click it to open it.
 
 ### Lists
 In the Screenshots and Exif lists:
