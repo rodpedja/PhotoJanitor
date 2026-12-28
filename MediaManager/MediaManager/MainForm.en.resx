@@ -275,4 +275,7 @@
   <data name="btnDupUncheckAll.Text" xml:space="preserve">
     <value>Uncheck All</value>
   </data>
+  <data name="lblExifFavorites.Text" xml:space="preserve">
+    <value>Favorites:</value>
+  </data>
 </root>

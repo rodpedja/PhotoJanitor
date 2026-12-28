@@ -69,6 +69,10 @@
             this.btnExifApplyLocation = new System.Windows.Forms.Button();
             this.lblExifLocationSource = new System.Windows.Forms.Label();
             this.btnExifLocationFromPhoto = new System.Windows.Forms.Button();
+            this.lblExifFavorites = new System.Windows.Forms.Label();
+            this.cmbExifFavorites = new System.Windows.Forms.ComboBox();
+            this.btnExifSaveFavorite = new System.Windows.Forms.Button();
+            this.btnExifDeleteFavorite = new System.Windows.Forms.Button();
             this.backGroundWExifLoad = new System.ComponentModel.BackgroundWorker();
             this.backGroundWExifApply = new System.ComponentModel.BackgroundWorker();
             this.tabDupFinder = new System.Windows.Forms.TabPage();
@@ -368,7 +372,7 @@
             //
             this.splitExif.Panel2.Controls.Add(this.previewExif);
             this.splitExif.Panel2MinSize = 100;
-            this.splitExif.Size = new System.Drawing.Size(600, 160);
+            this.splitExif.Size = new System.Drawing.Size(600, 135);
             this.splitExif.SplitterDistance = 430;
             this.splitExif.TabIndex = 2;
             //
@@ -427,9 +431,9 @@
             this.gbExifDate.Controls.Add(this.lblExifCorrectDate);
             this.gbExifDate.Controls.Add(this.lblExifReference);
             this.gbExifDate.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.gbExifDate.Location = new System.Drawing.Point(13, 202);
+            this.gbExifDate.Location = new System.Drawing.Point(13, 177);
             this.gbExifDate.Name = "gbExifDate";
-            this.gbExifDate.Size = new System.Drawing.Size(300, 170);
+            this.gbExifDate.Size = new System.Drawing.Size(300, 195);
             this.gbExifDate.TabIndex = 3;
             this.gbExifDate.TabStop = false;
             this.gbExifDate.Text = "Correct the date";
@@ -470,7 +474,7 @@
             //
             // btnExifDateFromName
             //
-            this.btnExifDateFromName.Location = new System.Drawing.Point(8, 138);
+            this.btnExifDateFromName.Location = new System.Drawing.Point(8, 163);
             this.btnExifDateFromName.Name = "btnExifDateFromName";
             this.btnExifDateFromName.Size = new System.Drawing.Size(284, 25);
             this.btnExifDateFromName.TabIndex = 5;
@@ -481,7 +485,7 @@
             // btnExifApplyDate
             //
             this.btnExifApplyDate.Enabled = false;
-            this.btnExifApplyDate.Location = new System.Drawing.Point(8, 108);
+            this.btnExifApplyDate.Location = new System.Drawing.Point(8, 133);
             this.btnExifApplyDate.Name = "btnExifApplyDate";
             this.btnExifApplyDate.Size = new System.Drawing.Size(284, 25);
             this.btnExifApplyDate.TabIndex = 4;
@@ -495,13 +499,17 @@
             this.gbExifLocation.Controls.Add(this.chkExifOverwriteLocation);
             this.gbExifLocation.Controls.Add(this.btnExifShowMap);
             this.gbExifLocation.Controls.Add(this.txtExifCoordinates);
+            this.gbExifLocation.Controls.Add(this.lblExifFavorites);
+            this.gbExifLocation.Controls.Add(this.cmbExifFavorites);
+            this.gbExifLocation.Controls.Add(this.btnExifSaveFavorite);
+            this.gbExifLocation.Controls.Add(this.btnExifDeleteFavorite);
             this.gbExifLocation.Controls.Add(this.lblExifCoordinates);
             this.gbExifLocation.Controls.Add(this.lblExifLocationSource);
             this.gbExifLocation.Controls.Add(this.btnExifLocationFromPhoto);
             this.gbExifLocation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.gbExifLocation.Location = new System.Drawing.Point(318, 202);
+            this.gbExifLocation.Location = new System.Drawing.Point(318, 177);
             this.gbExifLocation.Name = "gbExifLocation";
-            this.gbExifLocation.Size = new System.Drawing.Size(295, 170);
+            this.gbExifLocation.Size = new System.Drawing.Size(295, 195);
             this.gbExifLocation.TabIndex = 4;
             this.gbExifLocation.AllowDrop = true;
             this.gbExifLocation.TabStop = false;
@@ -509,13 +517,55 @@
             this.gbExifLocation.DragEnter += new System.Windows.Forms.DragEventHandler(this.ExifLocation_DragEnter);
             this.gbExifLocation.Text = "Add location";
             //
+            // lblExifFavorites
+            //
+            this.lblExifFavorites.AutoSize = true;
+            this.lblExifFavorites.Location = new System.Drawing.Point(8, 21);
+            this.lblExifFavorites.Name = "lblExifFavorites";
+            this.lblExifFavorites.Size = new System.Drawing.Size(53, 13);
+            this.lblExifFavorites.TabIndex = 7;
+            this.lblExifFavorites.Text = "Favorites:";
+            //
+            // cmbExifFavorites
+            //
+            this.cmbExifFavorites.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));;
+            this.cmbExifFavorites.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbExifFavorites.Location = new System.Drawing.Point(75, 18);
+            this.cmbExifFavorites.Name = "cmbExifFavorites";
+            this.cmbExifFavorites.Size = new System.Drawing.Size(145, 21);
+            this.cmbExifFavorites.TabIndex = 8;
+            this.cmbExifFavorites.SelectionChangeCommitted += new System.EventHandler(this.cmbExifFavorites_SelectionChangeCommitted);
+            //
+            // btnExifSaveFavorite
+            //
+            this.btnExifSaveFavorite.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));;
+            this.btnExifSaveFavorite.Location = new System.Drawing.Point(225, 17);
+            this.btnExifSaveFavorite.Name = "btnExifSaveFavorite";
+            this.btnExifSaveFavorite.Size = new System.Drawing.Size(30, 23);
+            this.btnExifSaveFavorite.TabIndex = 9;
+            this.btnExifSaveFavorite.Text = "+";
+            this.btnExifSaveFavorite.UseVisualStyleBackColor = true;
+            this.btnExifSaveFavorite.Click += new System.EventHandler(this.btnExifSaveFavorite_Click);
+            //
+            // btnExifDeleteFavorite
+            //
+            this.btnExifDeleteFavorite.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));;
+            this.btnExifDeleteFavorite.Location = new System.Drawing.Point(258, 17);
+            this.btnExifDeleteFavorite.Name = "btnExifDeleteFavorite";
+            this.btnExifDeleteFavorite.Size = new System.Drawing.Size(30, 23);
+            this.btnExifDeleteFavorite.TabIndex = 10;
+            this.btnExifDeleteFavorite.Text = "-";
+            this.btnExifDeleteFavorite.UseVisualStyleBackColor = true;
+            this.btnExifDeleteFavorite.Click += new System.EventHandler(this.btnExifDeleteFavorite_Click);
+            //
             // lblExifLocationSource
             //
             this.lblExifLocationSource.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblExifLocationSource.AutoEllipsis = true;
             this.lblExifLocationSource.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblExifLocationSource.Location = new System.Drawing.Point(8, 60);
+            this.lblExifLocationSource.Location = new System.Drawing.Point(8, 86);
             this.lblExifLocationSource.Name = "lblExifLocationSource";
             this.lblExifLocationSource.Size = new System.Drawing.Size(279, 15);
             this.lblExifLocationSource.TabIndex = 5;
@@ -524,7 +574,7 @@
             //
             this.btnExifLocationFromPhoto.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnExifLocationFromPhoto.Location = new System.Drawing.Point(8, 80);
+            this.btnExifLocationFromPhoto.Location = new System.Drawing.Point(8, 104);
             this.btnExifLocationFromPhoto.Name = "btnExifLocationFromPhoto";
             this.btnExifLocationFromPhoto.Size = new System.Drawing.Size(279, 25);
             this.btnExifLocationFromPhoto.TabIndex = 6;
@@ -535,7 +585,7 @@
             // lblExifCoordinates
             //
             this.lblExifCoordinates.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.lblExifCoordinates.Location = new System.Drawing.Point(8, 18);
+            this.lblExifCoordinates.Location = new System.Drawing.Point(8, 46);
             this.lblExifCoordinates.Name = "lblExifCoordinates";
             this.lblExifCoordinates.Size = new System.Drawing.Size(279, 15);
             this.lblExifCoordinates.TabIndex = 0;
@@ -544,7 +594,7 @@
             // txtExifCoordinates
             //
             this.txtExifCoordinates.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.txtExifCoordinates.Location = new System.Drawing.Point(8, 36);
+            this.txtExifCoordinates.Location = new System.Drawing.Point(8, 62);
             this.txtExifCoordinates.Name = "txtExifCoordinates";
             this.txtExifCoordinates.Size = new System.Drawing.Size(190, 20);
             this.txtExifCoordinates.AllowDrop = true;
@@ -556,7 +606,7 @@
             // btnExifShowMap
             //
             this.btnExifShowMap.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
-            this.btnExifShowMap.Location = new System.Drawing.Point(203, 34);
+            this.btnExifShowMap.Location = new System.Drawing.Point(203, 60);
             this.btnExifShowMap.Name = "btnExifShowMap";
             this.btnExifShowMap.Size = new System.Drawing.Size(84, 24);
             this.btnExifShowMap.TabIndex = 2;
@@ -567,7 +617,7 @@
             // chkExifOverwriteLocation
             //
             this.chkExifOverwriteLocation.AutoSize = true;
-            this.chkExifOverwriteLocation.Location = new System.Drawing.Point(8, 112);
+            this.chkExifOverwriteLocation.Location = new System.Drawing.Point(8, 136);
             this.chkExifOverwriteLocation.Name = "chkExifOverwriteLocation";
             this.chkExifOverwriteLocation.Size = new System.Drawing.Size(180, 17);
             this.chkExifOverwriteLocation.TabIndex = 3;
@@ -577,7 +627,7 @@
             // btnExifApplyLocation
             //
             this.btnExifApplyLocation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.btnExifApplyLocation.Location = new System.Drawing.Point(8, 136);
+            this.btnExifApplyLocation.Location = new System.Drawing.Point(8, 160);
             this.btnExifApplyLocation.Name = "btnExifApplyLocation";
             this.btnExifApplyLocation.Size = new System.Drawing.Size(279, 25);
             this.btnExifApplyLocation.TabIndex = 4;
@@ -1174,6 +1224,10 @@
         private System.Windows.Forms.Button btnExifApplyLocation;
         private System.Windows.Forms.Label lblExifLocationSource;
         private System.Windows.Forms.Button btnExifLocationFromPhoto;
+        private System.Windows.Forms.Label lblExifFavorites;
+        private System.Windows.Forms.ComboBox cmbExifFavorites;
+        private System.Windows.Forms.Button btnExifSaveFavorite;
+        private System.Windows.Forms.Button btnExifDeleteFavorite;
         private System.ComponentModel.BackgroundWorker backGroundWExifLoad;
         private System.ComponentModel.BackgroundWorker backGroundWExifApply;
         private System.Windows.Forms.CheckBox chkIncludeSubdirectories;

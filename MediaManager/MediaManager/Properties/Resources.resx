@@ -334,4 +334,34 @@ It is a simple c# application that allows you to organize your pictures in folde
   <data name="DupCreated" xml:space="preserve">
     <value>(created {0})</value>
   </data>
+  <data name="FavoriteTitle" xml:space="preserve">
+    <value>Favorite location</value>
+  </data>
+  <data name="FavoriteNamePrompt" xml:space="preserve">
+    <value>Name of the place (e.g. Home):</value>
+  </data>
+  <data name="FavoriteReplace" xml:space="preserve">
+    <value>There is already a favorite called {0}. Do you want to replace its coordinates?</value>
+  </data>
+  <data name="FavoriteDeleteConfirm" xml:space="preserve">
+    <value>Delete the favorite {0}?</value>
+  </data>
+  <data name="FavoriteSelect" xml:space="preserve">
+    <value>Select a favorite in the list</value>
+  </data>
+  <data name="FavoriteSaveTooltip" xml:space="preserve">
+    <value>Save the coordinates as a favorite</value>
+  </data>
+  <data name="FavoriteDeleteTooltip" xml:space="preserve">
+    <value>Delete the selected favorite</value>
+  </data>
+  <data name="FavoritesFileTooltip" xml:space="preserve">
+    <value>Saved in {0}</value>
+  </data>
+  <data name="ExifLocationFavorite" xml:space="preserve">
+    <value>Favorite: {0}</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
 </root>

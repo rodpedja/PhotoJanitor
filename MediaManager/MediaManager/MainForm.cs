@@ -64,6 +64,7 @@ namespace MediaManager
             UpdateColumnHeaders();
             AddListCommands(lvScreenshots);
             AddDupCommands();
+            LoadFavorites();
             AddExifLocationCommands(AddListCommands(lvExif));
             lvScreenshots.Resize += (s, e) => FillFirstColumn(lvScreenshots);
             lvScreenshots.SelectedIndexChanged += (s, e) => UpdateScreenshotPreview();
@@ -354,6 +355,14 @@ namespace MediaManager
         // Picture the coordinates were copied from, null if they were typed
         private string _exifLocationSource;
 
+        // Favorite the coordinates were taken from, null if they were typed or copied from a picture
+        private string _exifLocationFavorite;
+
+        // Set while the coordinates are filled by code, so the source is not cleared
+        private bool _settingExifCoordinates;
+
+        private FavoriteLocations _favorites;
+
         private readonly ToolTip toolTip = new ToolTip();
 
         /// <summary>
@@ -621,10 +630,7 @@ namespace MediaManager
                     MessageBox.Show(string.Format(GetString("ExifPhotoWithoutLocation"), Path.GetFileName(path)));
                     return;
                 }
-                txtExifCoordinates.Text = ExifEditor.FormatCoordinates(latitude, longitude);
-                // After setting the text, because editing the coordinates clears the source
-                _exifLocationSource = path;
-                UpdateExifLocationSource();
+                SetExifCoordinates(latitude, longitude, path, null);
             }
             catch (Exception ex)
             {
@@ -632,20 +638,149 @@ namespace MediaManager
             }
         }
 
+        /// <summary>
+        /// Fills the coordinates and remembers where they come from: a picture or a favorite.
+        /// </summary>
+        private void SetExifCoordinates(double latitude, double longitude, string sourcePath, FavoriteLocation favorite)
+        {
+            _settingExifCoordinates = true;
+            txtExifCoordinates.Text = ExifEditor.FormatCoordinates(latitude, longitude);
+            _settingExifCoordinates = false;
+            _exifLocationSource = sourcePath;
+            _exifLocationFavorite = favorite?.Name;
+            cmbExifFavorites.SelectedItem = favorite;
+            UpdateExifLocationSource();
+        }
+
         private void txtExifCoordinates_TextChanged(object sender, EventArgs e)
         {
-            // Coordinates typed by hand no longer come from the picture
+            if (_settingExifCoordinates)
+            {
+                return;
+            }
+            // Coordinates typed by hand no longer come from the picture or the favorite
             _exifLocationSource = null;
+            _exifLocationFavorite = null;
+            cmbExifFavorites.SelectedIndex = -1;
             UpdateExifLocationSource();
         }
 
         private void UpdateExifLocationSource()
         {
-            lblExifLocationSource.Text = _exifLocationSource == null
-                ? string.Empty
-                : string.Format(GetString("ExifLocationFrom"), Path.GetFileName(_exifLocationSource));
+            if (_exifLocationFavorite != null)
+            {
+                lblExifLocationSource.Text = string.Format(GetString("ExifLocationFavorite"), _exifLocationFavorite);
+            }
+            else
+            {
+                lblExifLocationSource.Text = _exifLocationSource == null
+                    ? string.Empty
+                    : string.Format(GetString("ExifLocationFrom"), Path.GetFileName(_exifLocationSource));
+            }
             toolTip.SetToolTip(lblExifLocationSource, _exifLocationSource);
         }
+
+        #region Favorite locations
+
+        private void LoadFavorites()
+        {
+            try
+            {
+                _favorites = FavoriteLocations.Load(FavoriteLocations.DefaultPath);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Could not read the favorite locations of {FavoriteLocations.DefaultPath}", ex);
+                _favorites = FavoriteLocations.Load(null);
+            }
+            RefreshFavorites(null);
+        }
+
+        private void RefreshFavorites(FavoriteLocation selected)
+        {
+            cmbExifFavorites.Items.Clear();
+            cmbExifFavorites.Items.AddRange(_favorites.Items.Cast<object>().ToArray());
+            cmbExifFavorites.SelectedItem = selected;
+        }
+
+        private void cmbExifFavorites_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (cmbExifFavorites.SelectedItem is FavoriteLocation favorite)
+            {
+                SetExifCoordinates(favorite.Latitude, favorite.Longitude, null, favorite);
+            }
+        }
+
+        /// <summary>
+        /// Saves the coordinates of the box with a name, to use them again later.
+        /// </summary>
+        private void btnExifSaveFavorite_Click(object sender, EventArgs e)
+        {
+            if (!ExifEditor.TryParseCoordinates(txtExifCoordinates.Text, out var latitude, out var longitude))
+            {
+                MessageBox.Show(GetString("InvalidCoordinates"));
+                return;
+            }
+
+            var name = TextPrompt.Show(this, GetString("FavoriteTitle"), GetString("FavoriteNamePrompt"),
+                _exifLocationFavorite ?? string.Empty, GetString("Ok"), GetString("Cancel"));
+            if (name == null)
+            {
+                return;
+            }
+            var existing = _favorites.Find(name);
+            if (existing != null && MessageBox.Show(string.Format(GetString("FavoriteReplace"), existing.Name), Text,
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                var favorite = _favorites.Set(name, latitude, longitude);
+                _favorites.Save();
+                Log.Info($"Favorite location saved: {favorite.Name} = {ExifEditor.FormatCoordinates(latitude, longitude)}");
+                RefreshFavorites(favorite);
+                SetExifCoordinates(latitude, longitude, null, favorite);
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        private void btnExifDeleteFavorite_Click(object sender, EventArgs e)
+        {
+            if (!(cmbExifFavorites.SelectedItem is FavoriteLocation favorite))
+            {
+                MessageBox.Show(GetString("FavoriteSelect"));
+                return;
+            }
+            if (MessageBox.Show(string.Format(GetString("FavoriteDeleteConfirm"), favorite.Name), Text,
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                _favorites.Remove(favorite.Name);
+                _favorites.Save();
+                Log.Info($"Favorite location deleted: {favorite.Name}");
+                if (_exifLocationFavorite == favorite.Name)
+                {
+                    _exifLocationFavorite = null;
+                    UpdateExifLocationSource();
+                }
+                RefreshFavorites(null);
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
+        }
+
+        #endregion
 
         private void btnExifShowMap_Click(object sender, EventArgs e)
         {
@@ -1334,6 +1469,9 @@ namespace MediaManager
             }
             lblExifOffset.Text = string.Format(GetString("ExifOffset"), ExifEditor.FormatOffset(GetExifOffset()));
             UpdateExifLocationSource();
+            toolTip.SetToolTip(btnExifSaveFavorite, GetString("FavoriteSaveTooltip"));
+            toolTip.SetToolTip(btnExifDeleteFavorite, GetString("FavoriteDeleteTooltip"));
+            toolTip.SetToolTip(cmbExifFavorites, string.Format(GetString("FavoritesFileTooltip"), FavoriteLocations.DefaultPath));
             UpdateDupKeepRules();
             UpdateDupSummary();
             foreach (TreeNode group in tvDups.Nodes)
@@ -1708,7 +1846,7 @@ namespace MediaManager
             useLocation.Click += (s, e) =>
             {
                 var photo = withLocation().First();
-                txtExifCoordinates.Text = ExifEditor.FormatCoordinates(photo.Latitude.Value, photo.Longitude.Value);
+                SetExifCoordinates(photo.Latitude.Value, photo.Longitude.Value, photo.Path, null);
             };
             var showMap = new ToolStripMenuItem();
             showMap.Click += (s, e) =>

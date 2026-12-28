@@ -334,4 +334,34 @@ Es una simple aplicacion en C# que permite organizar tus fotos por carpetas, por
   <data name="DupCreated" xml:space="preserve">
     <value>(creado {0})</value>
   </data>
+  <data name="FavoriteTitle" xml:space="preserve">
+    <value>Ubicacion favorita</value>
+  </data>
+  <data name="FavoriteNamePrompt" xml:space="preserve">
+    <value>Nombre del lugar (p. ej. Casa):</value>
+  </data>
+  <data name="FavoriteReplace" xml:space="preserve">
+    <value>Ya hay una favorita llamada {0}. Desea cambiar sus coordenadas?</value>
+  </data>
+  <data name="FavoriteDeleteConfirm" xml:space="preserve">
+    <value>Borrar la favorita {0}?</value>
+  </data>
+  <data name="FavoriteSelect" xml:space="preserve">
+    <value>Selecciona una favorita de la lista</value>
+  </data>
+  <data name="FavoriteSaveTooltip" xml:space="preserve">
+    <value>Guardar las coordenadas como favorita</value>
+  </data>
+  <data name="FavoriteDeleteTooltip" xml:space="preserve">
+    <value>Borrar la favorita seleccionada</value>
+  </data>
+  <data name="FavoritesFileTooltip" xml:space="preserve">
+    <value>Guardadas en {0}</value>
+  </data>
+  <data name="ExifLocationFavorite" xml:space="preserve">
+    <value>Favorita: {0}</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
 </root>

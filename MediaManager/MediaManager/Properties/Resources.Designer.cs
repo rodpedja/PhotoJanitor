@@ -268,6 +268,15 @@ namespace MediaManager.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Favorite: {0}.
+        /// </summary>
+        internal static string ExifLocationFavorite {
+            get {
+                return ResourceManager.GetString("ExifLocationFavorite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Location of {0}.
         /// </summary>
         internal static string ExifLocationFrom {
@@ -354,6 +363,78 @@ namespace MediaManager.Properties {
         internal static string ExifSomeWithoutDateInName {
             get {
                 return ResourceManager.GetString("ExifSomeWithoutDateInName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the favorite {0}?.
+        /// </summary>
+        internal static string FavoriteDeleteConfirm {
+            get {
+                return ResourceManager.GetString("FavoriteDeleteConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the selected favorite.
+        /// </summary>
+        internal static string FavoriteDeleteTooltip {
+            get {
+                return ResourceManager.GetString("FavoriteDeleteTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name of the place (e.g. Home):.
+        /// </summary>
+        internal static string FavoriteNamePrompt {
+            get {
+                return ResourceManager.GetString("FavoriteNamePrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is already a favorite called {0}. Do you want to replace its coordinates?.
+        /// </summary>
+        internal static string FavoriteReplace {
+            get {
+                return ResourceManager.GetString("FavoriteReplace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the coordinates as a favorite.
+        /// </summary>
+        internal static string FavoriteSaveTooltip {
+            get {
+                return ResourceManager.GetString("FavoriteSaveTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a favorite in the list.
+        /// </summary>
+        internal static string FavoriteSelect {
+            get {
+                return ResourceManager.GetString("FavoriteSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved in {0}.
+        /// </summary>
+        internal static string FavoritesFileTooltip {
+            get {
+                return ResourceManager.GetString("FavoritesFileTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Favorite location.
+        /// </summary>
+        internal static string FavoriteTitle {
+            get {
+                return ResourceManager.GetString("FavoriteTitle", resourceCulture);
             }
         }
         
@@ -471,6 +552,15 @@ namespace MediaManager.Properties {
         internal static string MesDialogNoFiles {
             get {
                 return ResourceManager.GetString("MesDialogNoFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OK.
+        /// </summary>
+        internal static string Ok {
+            get {
+                return ResourceManager.GetString("Ok", resourceCulture);
             }
         }
         

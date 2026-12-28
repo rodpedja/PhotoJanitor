@@ -74,7 +74,9 @@ namespace MediaManager.Tests
                 "PreviewSelect", "PreviewLoading", "PreviewError", "ExifLocationFrom", "ExifPhotoWithoutLocation",
                 "ExifSelectLocationPhoto", "PictureFilesFilter", "ExifConfirmDateFromName", "ExifSomeWithoutDateInName",
                 "ExifNoDateInNames", "DupGroupTitle", "DupSummary", "DupKeepOldest", "DupKeepShortestPath",
-                "DupKeepInFolder", "DupKeepFirstFound", "DupGroupsWithoutCopyInFolder", "MenuKeepThis", "DupCreated"
+                "DupKeepInFolder", "DupKeepFirstFound", "DupGroupsWithoutCopyInFolder", "MenuKeepThis", "DupCreated", "FavoriteTitle", "FavoriteNamePrompt",
+                "FavoriteReplace", "FavoriteDeleteConfirm", "FavoriteSelect", "FavoriteSaveTooltip", "FavoriteDeleteTooltip",
+                "FavoritesFileTooltip", "ExifLocationFavorite", "Ok"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 
