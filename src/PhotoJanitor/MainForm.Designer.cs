@@ -360,7 +360,6 @@
             this.splitExif.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitExif.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
             this.splitExif.Location = new System.Drawing.Point(13, 38);
             this.splitExif.Name = "splitExif";
             //
@@ -374,7 +373,7 @@
             this.splitExif.Panel2.Controls.Add(this.previewExif);
             this.splitExif.Panel2MinSize = 100;
             this.splitExif.Size = new System.Drawing.Size(600, 135);
-            this.splitExif.SplitterDistance = 430;
+            this.splitExif.SplitterDistance = 370;
             this.splitExif.TabIndex = 2;
             //
             // previewExif
@@ -759,7 +758,6 @@
             this.splitDups.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));;
-            this.splitDups.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
             this.splitDups.Location = new System.Drawing.Point(13, 70);
             this.splitDups.Name = "splitDups";
             //
@@ -773,7 +771,7 @@
             this.splitDups.Panel2.Controls.Add(this.previewDup);
             this.splitDups.Panel2MinSize = 100;
             this.splitDups.Size = new System.Drawing.Size(600, 272);
-            this.splitDups.SplitterDistance = 400;
+            this.splitDups.SplitterDistance = 370;
             this.splitDups.TabIndex = 8;
             //
             // tvDups
@@ -1019,7 +1017,6 @@
             this.splitScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitScreenshots.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
             this.splitScreenshots.Location = new System.Drawing.Point(13, 110);
             this.splitScreenshots.Name = "splitScreenshots";
             //
@@ -1033,7 +1030,7 @@
             this.splitScreenshots.Panel2.Controls.Add(this.previewScreenshot);
             this.splitScreenshots.Panel2MinSize = 100;
             this.splitScreenshots.Size = new System.Drawing.Size(600, 234);
-            this.splitScreenshots.SplitterDistance = 400;
+            this.splitScreenshots.SplitterDistance = 370;
             this.splitScreenshots.TabIndex = 5;
             //
             // previewScreenshot

@@ -366,4 +366,19 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
   <data name="Ok" xml:space="preserve">
     <value>Aceptar</value>
   </data>
+  <data name="PreviewProperty" xml:space="preserve">
+    <value>Propiedad</value>
+  </data>
+  <data name="PreviewValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="PreviewFile" xml:space="preserve">
+    <value>Fichero</value>
+  </data>
+  <data name="PreviewSize" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="PreviewResolution" xml:space="preserve">
+    <value>Resolucion</value>
+  </data>
 </root>

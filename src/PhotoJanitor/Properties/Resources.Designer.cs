@@ -601,6 +601,15 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to File.
+        /// </summary>
+        internal static string PreviewFile {
+            get {
+                return ResourceManager.GetString("PreviewFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Loading....
         /// </summary>
         internal static string PreviewLoading {
@@ -610,11 +619,47 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Property.
+        /// </summary>
+        internal static string PreviewProperty {
+            get {
+                return ResourceManager.GetString("PreviewProperty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resolution.
+        /// </summary>
+        internal static string PreviewResolution {
+            get {
+                return ResourceManager.GetString("PreviewResolution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select a picture to see it.
         /// </summary>
         internal static string PreviewSelect {
             get {
                 return ResourceManager.GetString("PreviewSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Size.
+        /// </summary>
+        internal static string PreviewSize {
+            get {
+                return ResourceManager.GetString("PreviewSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        internal static string PreviewValue {
+            get {
+                return ResourceManager.GetString("PreviewValue", resourceCulture);
             }
         }
         

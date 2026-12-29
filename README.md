@@ -26,7 +26,7 @@ Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewrit
 - **Location:** adds GPS coordinates to the checked pictures that do not have them (optionally also replacing existing ones). Copy the coordinates from Google Maps (right click on the map), e.g. `40.4168, -3.7038`. Double click a picture in the list to open its location on the map.
 - **Location of another picture:** to give a location to pictures received by WhatsApp (which removes the metadata), use *Copy the location of another picture...* or drag that picture onto the coordinates box: its coordinates are copied from the original (JPG, iPhone HEIC, PNG, TIFF or RAW).
 - **Favorite locations:** for the places where many pictures are taken. **+** saves the coordinates of the box with a name (e.g. *Home*), **-** deletes the selected favorite, and choosing one in *Favorites* fills its coordinates. They are saved in a text file that can also be edited by hand, one place per line (`Home=40.41680, -3.70380`); see `FavoriteLocationsFile` below.
-- **Preview:** the selected picture is shown next to the list.
+- **Preview:** the selected picture is shown next to the list, with its file size, resolution and EXIF properties (camera, dates, exposure, GPS...) under it. Ctrl+C copies the selected properties.
 
 > **PNG pictures:** the EXIF is written in the `eXIf` chunk of the PNG standard, and the date and location are also written as XMP. Windows Explorer shows the date of a PNG, but it never shows the location of PNG files; photo applications that read the EXIF of PNG files (digiKam, ExifTool, XnView...) show both.
 

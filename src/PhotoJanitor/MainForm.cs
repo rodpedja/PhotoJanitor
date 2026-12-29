@@ -1484,6 +1484,11 @@ namespace PhotoJanitor
                 preview.EmptyText = GetString("PreviewSelect");
                 preview.LoadingText = GetString("PreviewLoading");
                 preview.ErrorText = GetString("PreviewError");
+                preview.PropertyText = GetString("PreviewProperty");
+                preview.ValueText = GetString("PreviewValue");
+                preview.FileText = GetString("PreviewFile");
+                preview.SizeText = GetString("PreviewSize");
+                preview.ResolutionText = GetString("PreviewResolution");
                 preview.RefreshMessage();
             }
         }

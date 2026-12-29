@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.Reflection;
 using System.Threading;
@@ -76,7 +76,8 @@ namespace PhotoJanitor.Tests
                 "ExifNoDateInNames", "DupGroupTitle", "DupSummary", "DupKeepOldest", "DupKeepShortestPath",
                 "DupKeepInFolder", "DupKeepFirstFound", "DupGroupsWithoutCopyInFolder", "MenuKeepThis", "DupCreated", "FavoriteTitle", "FavoriteNamePrompt",
                 "FavoriteReplace", "FavoriteDeleteConfirm", "FavoriteSelect", "FavoriteSaveTooltip", "FavoriteDeleteTooltip",
-                "FavoritesFileTooltip", "ExifLocationFavorite", "Ok"
+                "FavoritesFileTooltip", "ExifLocationFavorite", "Ok", "PreviewProperty", "PreviewValue", "PreviewFile",
+                "PreviewSize", "PreviewResolution"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 
