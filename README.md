@@ -4,7 +4,6 @@
 
 PhotoJanitor is a Windows desktop application to sort, rename and clean up photo and video collections: it puts the pictures in folders by date, fixes their EXIF date and location, finds duplicates and separates the screenshots.
 
-Created by **Rodrigo Garcia** in 2015 (until version 1 it was called *Media Manager*).
 
 ## Download
 Download the zip of the latest version from [Releases](https://github.com/rodpedja/PhotoJanitor/releases), unzip it in any folder (not in `C:\Program Files`, the application writes its log next to the executable) and run `PhotoJanitor.exe`.
