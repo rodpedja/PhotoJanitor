@@ -1094,7 +1094,7 @@ namespace PhotoJanitor
         }
 
         /// <summary>
-        /// All the copies of a group are identical, so a group shows its first copy.
+        /// All the copies of a group look the same, so a group shows its first copy.
         /// </summary>
         private void UpdateDupPreview()
         {
@@ -1270,6 +1270,7 @@ namespace PhotoJanitor
             public string Folder;
             public string[] Extensions;
             public bool IncludeSubdirectories;
+            public bool IgnoreMetadata;
         }
 
         private class DupSearchResult
@@ -1311,7 +1312,8 @@ namespace PhotoJanitor
             {
                 Folder = cmbSrcFolder.Text,
                 Extensions = GetDupExtensions((DuplicateFileType) Math.Max(cmbDupFileType.SelectedIndex, 0)),
-                IncludeSubdirectories = chkSubdirectories.Checked
+                IncludeSubdirectories = chkSubdirectories.Checked,
+                IgnoreMetadata = chkIgnoreMetadata.Checked
             });
             ShowProgressDialog();
         }
@@ -1493,7 +1495,7 @@ namespace PhotoJanitor
             ReportSearchingFiles(backGroundWDupFiles, search.Folder);
             var files = DuplicateFinder.GetFiles(search.Folder, search.Extensions, search.IncludeSubdirectories, cancel);
 
-            var step = 0;
+            var step = -1;
             var sinceStep = new Stopwatch();
             var sinceReport = new Stopwatch();
             result.Groups = DuplicateFinder.Find(files, progress =>
@@ -1511,7 +1513,7 @@ namespace PhotoJanitor
                 var status = GetDupStatus(progress, sinceStep.Elapsed, out var percentage);
                 backGroundWDupFiles.ReportProgress(percentage,
                     Tuple.Create(status, GetRelativePath(search.Folder, progress.File)));
-            }, cancel, result.Errors);
+            }, cancel, result.Errors, search.IgnoreMetadata);
 
             // e.Cancel is not set: the groups already confirmed are shown
             result.Cancelled = backGroundWDupFiles.CancellationPending;
@@ -1519,15 +1521,16 @@ namespace PhotoJanitor
         }
 
         /// <summary>
-        /// The first step advances by files and the second one, which reads them, by bytes.
+        /// The first steps advance by files and the last one, which reads them, by bytes.
         /// </summary>
         private string GetDupStatus(DuplicateProgress progress, TimeSpan elapsed, out int percentage)
         {
             var current = Math.Min(progress.FilesDone + 1, progress.FilesTotal);
-            if (progress.Step == 1)
+            if (progress.Step < 2)
             {
                 percentage = progress.FilesTotal == 0 ? 0 : Math.Min(100, progress.FilesDone * 100 / progress.FilesTotal);
-                return string.Format(GetString("ProgressDupSample"), current, progress.FilesTotal);
+                var key = progress.Step == 0 ? "ProgressDupHeaders" : "ProgressDupSample";
+                return string.Format(GetString(key), current, progress.FilesTotal);
             }
 
             percentage = progress.BytesTotal == 0 ? 0 : (int) Math.Min(100, progress.BytesDone * 100 / progress.BytesTotal);
@@ -1603,8 +1606,12 @@ namespace PhotoJanitor
         private string GetDupGroupTitle(TreeNode group)
         {
             var first = (FileInfo) group.Nodes[0].Tag;
-            return string.Format(GetString("DupGroupTitle"), first.Name, group.Nodes.Count,
+            var title = string.Format(GetString("DupGroupTitle"), first.Name, group.Nodes.Count,
                 DuplicateKeeper.FormatSize(first.Length, Culture));
+            // The copies to delete may have data that the others lack, such as the location
+            return ((DupFile) group.Tag).DiffersOnlyInMetadata(group.Nodes.Cast<TreeNode>().Select(n => (FileInfo) n.Tag))
+                ? string.Format(GetString("DupGroupOnlyMetadata"), title)
+                : title;
         }
 
         /// <summary>
@@ -1657,6 +1664,7 @@ namespace PhotoJanitor
             }
             lblExifOffset.Text = string.Format(GetString("ExifOffset"), ExifEditor.FormatOffset(GetExifOffset()));
             UpdateExifLocationSource();
+            toolTip.SetToolTip(chkIgnoreMetadata, GetString("DupIgnoreMetadataTooltip"));
             toolTip.SetToolTip(btnExifSaveFavorite, GetString("FavoriteSaveTooltip"));
             toolTip.SetToolTip(btnExifDeleteFavorite, GetString("FavoriteDeleteTooltip"));
             toolTip.SetToolTip(cmbExifFavorites, string.Format(GetString("FavoritesFileTooltip"), FavoriteLocations.DefaultPath));

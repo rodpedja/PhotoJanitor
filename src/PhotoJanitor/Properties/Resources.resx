@@ -450,4 +450,13 @@ MIT license. Source code: https://github.com/rodpedja/PhotoJanitor</value>
   <data name="MesDialogConfirmDeleteOnePermanent" xml:space="preserve">
     <value>{0} is in a network or removable folder, which has no Recycle Bin, so it will be deleted permanently. Do you want to continue?</value>
   </data>
+  <data name="DupGroupOnlyMetadata" xml:space="preserve">
+    <value>{0} · different metadata</value>
+  </data>
+  <data name="DupIgnoreMetadataTooltip" xml:space="preserve">
+    <value>JPG photos with the same picture are duplicates even if their date, location or other data differ</value>
+  </data>
+  <data name="ProgressDupHeaders" xml:space="preserve">
+    <value>Reading the photo headers: {0} of {1}</value>
+  </data>
 </root>

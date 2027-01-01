@@ -24,7 +24,8 @@ namespace PhotoJanitor
             { "CopyFiles", chkCopyFiles },
             { "Subdirectories", chkSubdirectories },
             { "FoldersYearMonth", chkFoldersYearMonth },
-            { "SeparateScreenshots", chkSeparateScreenshots }
+            { "SeparateScreenshots", chkSeparateScreenshots },
+            { "IgnoreMetadata", chkIgnoreMetadata }
         };
 
         private Dictionary<string, SplitContainer> RememberedSplitters => new Dictionary<string, SplitContainer>

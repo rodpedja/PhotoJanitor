@@ -81,6 +81,7 @@
             this.tvDups = new System.Windows.Forms.TreeView();
             this.btnFindDuplicates = new System.Windows.Forms.Button();
             this.lblDupKeep = new System.Windows.Forms.Label();
+            this.chkIgnoreMetadata = new System.Windows.Forms.CheckBox();
             this.cmbDupKeep = new System.Windows.Forms.ComboBox();
             this.txtDupKeepFolder = new System.Windows.Forms.TextBox();
             this.btnDupKeepFolder = new System.Windows.Forms.Button();
@@ -680,6 +681,7 @@
             this.tabDupFinder.Controls.Add(this.lblDupKeep);
             this.tabDupFinder.Controls.Add(this.cmbDupFileType);
             this.tabDupFinder.Controls.Add(this.lblDupFileType);
+            this.tabDupFinder.Controls.Add(this.chkIgnoreMetadata);
             this.tabDupFinder.Controls.Add(this.btnFindDuplicates);
             this.tabDupFinder.Location = new System.Drawing.Point(4, 22);
             this.tabDupFinder.Name = "tabDupFinder";
@@ -715,6 +717,16 @@
             this.cmbDupFileType.Size = new System.Drawing.Size(110, 21);
             this.cmbDupFileType.TabIndex = 2;
             this.cmbDupFileType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            //
+            // chkIgnoreMetadata
+            //
+            this.chkIgnoreMetadata.AutoSize = true;
+            this.chkIgnoreMetadata.Location = new System.Drawing.Point(385, 12);
+            this.chkIgnoreMetadata.Name = "chkIgnoreMetadata";
+            this.chkIgnoreMetadata.Size = new System.Drawing.Size(106, 17);
+            this.chkIgnoreMetadata.TabIndex = 3;
+            this.chkIgnoreMetadata.Text = "Ignore metadata";
+            this.chkIgnoreMetadata.UseVisualStyleBackColor = true;
             //
             // lblDupKeep
             //
@@ -1246,6 +1258,7 @@
         private System.Windows.Forms.ComboBox cmbDupFileType;
         private System.Windows.Forms.Button btnSelectAll;
         private System.Windows.Forms.Label lblDupKeep;
+        private System.Windows.Forms.CheckBox chkIgnoreMetadata;
         private System.Windows.Forms.ComboBox cmbDupKeep;
         private System.Windows.Forms.TextBox txtDupKeepFolder;
         private System.Windows.Forms.Button btnDupKeepFolder;

@@ -35,9 +35,11 @@ Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewrit
 > **PNG pictures:** the EXIF is written in the `eXIf` chunk of the PNG standard, and the date and location are also written as XMP. Windows Explorer shows the date of a PNG, but it never shows the location of PNG files; photo applications that read the EXIF of PNG files (digiKam, ExifTool, XnView...) show both.
 
 ### Duplicate Finder
-Finds identical files (same content, compared with a SHA-1 hash) in the source folder and, optionally, its subfolders, among the photos, the videos, both or all the files (*File type*). Each group shows the file name, the number of copies and their size, with the biggest groups first; select a copy to see a preview.
+Finds identical files (same content, compared with a SHA-1 hash; see *Ignore metadata* below) in the source folder and, optionally, its subfolders, among the photos, the videos, both or all the files (*File type*). Each group shows the file name, the number of copies and their size, with the biggest groups first; select a copy to see a preview.
 
 To read as little as possible, which matters on a network folder, only files with the same size are compared, first by their beginning and end; only the ones that are still equal are read completely. The progress shows the step, the speed and the time left. Real duplicates have to be read completely, so big videos in a NAS still take time; if the search is cancelled, the groups already confirmed are shown.
+
+With **Ignore metadata**, two JPG photos with the same picture are duplicates even if their date, location, camera or other data differ, e.g. a copy that was given a location afterwards. Only the beginning of each photo is read to discard the different ones; the orientation must be the same. Groups whose copies are not exactly equal say *different metadata*: check which copy has the data you want before deleting the others, because *Mark Copies* does not look at it. The other files must still be identical.
 
 - **Mark Copies** marks every copy except the one to keep in each group, chosen with *Keep in each group*:
   - *The oldest one*: the copy created first. Windows keeps the modified date when copying a file, but not the creation date, so the original is usually the oldest one.
@@ -46,7 +48,7 @@ To read as little as possible, which matters on a network folder, only files wit
   - *The first one found*.
 - Right click a copy to copy its path, open it, open its folder, **delete** it (also with the Del key), or **keep this one** (marks the other copies of the group).
 - The selected copies are sent to the Recycle Bin; the application never lets you delete every copy of a file. The bottom line shows how many copies are marked and the space they will free.
-- Only identical files are found: a picture resized or recompressed (e.g. sent by WhatsApp) or with modified metadata is not a duplicate.
+- A picture resized or recompressed (e.g. sent by WhatsApp) is not a duplicate.
 
 > **Note:** network folders (a NAS, `\\server\share`) and removable drives have no Windows Recycle Bin, so duplicates deleted there are removed permanently. The application warns about it before deleting.
 

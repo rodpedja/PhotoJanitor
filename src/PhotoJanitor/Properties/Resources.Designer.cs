@@ -232,6 +232,15 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} · different metadata.
+        /// </summary>
+        internal static string DupGroupOnlyMetadata {
+            get {
+                return ResourceManager.GetString("DupGroupOnlyMetadata", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} groups have no copy in the chosen folder: nothing has been marked in them..
         /// </summary>
         internal static string DupGroupsWithoutCopyInFolder {
@@ -246,6 +255,15 @@ namespace PhotoJanitor.Properties {
         internal static string DupGroupTitle {
             get {
                 return ResourceManager.GetString("DupGroupTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JPG photos with the same picture are duplicates even if their date, location or other data differ.
+        /// </summary>
+        internal static string DupIgnoreMetadataTooltip {
+            get {
+                return ResourceManager.GetString("DupIgnoreMetadataTooltip", resourceCulture);
             }
         }
         
@@ -858,6 +876,15 @@ namespace PhotoJanitor.Properties {
         internal static string ProgressDeletingDuplicates {
             get {
                 return ResourceManager.GetString("ProgressDeletingDuplicates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the photo headers: {0} of {1}.
+        /// </summary>
+        internal static string ProgressDupHeaders {
+            get {
+                return ResourceManager.GetString("ProgressDupHeaders", resourceCulture);
             }
         }
         

@@ -450,4 +450,13 @@ Licencia MIT. Código fuente: https://github.com/rodpedja/PhotoJanitor</value>
   <data name="MesDialogConfirmDeleteOnePermanent" xml:space="preserve">
     <value>{0} está en una carpeta de red o extraíble, que no tiene Papelera de reciclaje, así que se borrará definitivamente. ¿Desea continuar?</value>
   </data>
+  <data name="DupGroupOnlyMetadata" xml:space="preserve">
+    <value>{0} · metadatos distintos</value>
+  </data>
+  <data name="DupIgnoreMetadataTooltip" xml:space="preserve">
+    <value>Las fotos JPG con la misma imagen son duplicadas aunque cambien la fecha, la ubicación u otros datos</value>
+  </data>
+  <data name="ProgressDupHeaders" xml:space="preserve">
+    <value>Leyendo las cabeceras de las fotos: {0} de {1}</value>
+  </data>
 </root>

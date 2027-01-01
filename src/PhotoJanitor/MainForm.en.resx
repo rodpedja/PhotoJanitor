@@ -278,4 +278,7 @@
   <data name="exitToolStripMenuItem.Text" xml:space="preserve">
     <value>Exit</value>
   </data>
+  <data name="chkIgnoreMetadata.Text" xml:space="preserve">
+    <value>Ignore metadata</value>
+  </data>
 </root>
