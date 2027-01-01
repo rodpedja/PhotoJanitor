@@ -52,4 +52,13 @@ jobs:
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create ${{ github.ref_name }} PhotoJanitor-${{ steps.version.outputs.version }}.zip --title "PhotoJanitor ${{ steps.version.outputs.version }}" --generate-notes
+        shell: pwsh
+        run: |
+          $zip = 'PhotoJanitor-${{ steps.version.outputs.version }}.zip'
+          # The release already exists when it is created from the GitHub web, which also creates the tag
+          gh release view ${{ github.ref_name }} *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload ${{ github.ref_name }} $zip --clobber
+          } else {
+            gh release create ${{ github.ref_name }} $zip --title "PhotoJanitor ${{ steps.version.outputs.version }}" --generate-notes
+          }
