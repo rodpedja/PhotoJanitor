@@ -438,4 +438,16 @@ Licencia MIT. Código fuente: https://github.com/rodpedja/PhotoJanitor</value>
   <data name="ScreenshotsCount" xml:space="preserve">
     <value>{0} capturas · {1} marcadas</value>
   </data>
+  <data name="MenuDelete" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="KeyDelete" xml:space="preserve">
+    <value>Supr</value>
+  </data>
+  <data name="MesDialogConfirmDeleteOne" xml:space="preserve">
+    <value>Se enviará {0} a la Papelera de reciclaje. ¿Desea continuar?</value>
+  </data>
+  <data name="MesDialogConfirmDeleteOnePermanent" xml:space="preserve">
+    <value>{0} está en una carpeta de red o extraíble, que no tiene Papelera de reciclaje, así que se borrará definitivamente. ¿Desea continuar?</value>
+  </data>
 </root>

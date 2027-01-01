@@ -81,7 +81,8 @@ namespace PhotoJanitor.Tests
                 "DupFileTypePhotos", "DupFileTypeVideos", "DupFileTypePhotosAndVideos", "DupFileTypeAll",
                 "ProgressDupSample", "ProgressDupRead", "ProgressDupSpeed", "DupCancelled", "DupCancelledNoResults",
                 "FilesNotRead", "ViewLog", "Close", "ExifFilterAll", "ExifFilterWithoutLocation", "ExifFilterWithoutDate",
-                "ExifFilterWithLocation", "ExifCount", "ExifCountFiltered", "ScreenshotsCount", "ExifReadOnly"
+                "ExifFilterWithLocation", "ExifCount", "ExifCountFiltered", "ScreenshotsCount", "ExifReadOnly",
+                "MenuDelete", "KeyDelete", "MesDialogConfirmDeleteOne", "MesDialogConfirmDeleteOnePermanent"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

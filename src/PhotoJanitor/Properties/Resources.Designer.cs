@@ -583,6 +583,15 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Del.
+        /// </summary>
+        internal static string KeyDelete {
+            get {
+                return ResourceManager.GetString("KeyDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copy.
         /// </summary>
         internal static string MenuCopy {
@@ -606,6 +615,15 @@ namespace PhotoJanitor.Properties {
         internal static string MenuCopyPath {
             get {
                 return ResourceManager.GetString("MenuCopyPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        internal static string MenuDelete {
+            get {
+                return ResourceManager.GetString("MenuDelete", resourceCulture);
             }
         }
         
@@ -660,6 +678,24 @@ namespace PhotoJanitor.Properties {
         internal static string MesDialogConfirmDelete {
             get {
                 return ResourceManager.GetString("MesDialogConfirmDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} will be sent to the Recycle Bin. Do you want to continue?.
+        /// </summary>
+        internal static string MesDialogConfirmDeleteOne {
+            get {
+                return ResourceManager.GetString("MesDialogConfirmDeleteOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is in a network or removable folder, which has no Recycle Bin, so it will be deleted permanently. Do you want to continue?.
+        /// </summary>
+        internal static string MesDialogConfirmDeleteOnePermanent {
+            get {
+                return ResourceManager.GetString("MesDialogConfirmDeleteOnePermanent", resourceCulture);
             }
         }
         

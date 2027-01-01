@@ -44,7 +44,7 @@ To read as little as possible, which matters on a network folder, only files wit
   - *The one with the shortest path*: copies are usually in subfolders such as "Copy" or "Backup".
   - *The one in the folder*: the copy inside the chosen folder; groups without a copy there are not marked.
   - *The first one found*.
-- Right click a copy to copy its path, open it, open its folder or **keep this one** (marks the other copies of the group).
+- Right click a copy to copy its path, open it, open its folder, **delete** it (also with the Del key), or **keep this one** (marks the other copies of the group).
 - The selected copies are sent to the Recycle Bin; the application never lets you delete every copy of a file. The bottom line shows how many copies are marked and the space they will free.
 - Only identical files are found: a picture resized or recompressed (e.g. sent by WhatsApp) or with modified metadata is not a duplicate.
 
@@ -66,7 +66,7 @@ In the Screenshots and Exif lists:
 - The line above the list counts the files, the checked ones and, in the Exif list, the ones without location or date.
 - The Exif list can show **only the pictures without location**, without date or with location. The buttons of the tab apply only to the checked pictures that are shown.
 - **Check All / Uncheck All** buttons.
-- **Right click** to copy the selected rows (full path and the other columns, ready to paste in Excel), copy only the paths, open the file or its folder, and check or uncheck all. In the Exif list it can also copy the coordinates of a picture, use them for other pictures or show them on the map.
+- **Right click** to copy the selected rows (full path and the other columns, ready to paste in Excel), copy only the paths, open the file or its folder, and check or uncheck all. **Delete** (or the Del key) removes the selected pictures after asking for confirmation. In the Exif list it can also copy the coordinates of a picture, use them for other pictures or show them on the map.
 - **Ctrl+C** copies the selected rows and **Ctrl+A** selects all of them.
 
 ### Languages

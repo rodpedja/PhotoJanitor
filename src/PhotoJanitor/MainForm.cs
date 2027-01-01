@@ -1162,6 +1162,8 @@ namespace PhotoJanitor
             open.Click += (s, e) => OpenFile(GetNodePath(tvDups.SelectedNode));
             var openFolder = new ToolStripMenuItem();
             openFolder.Click += (s, e) => OpenFolder(GetNodePath(tvDups.SelectedNode));
+            var delete = new ToolStripMenuItem();
+            delete.Click += (s, e) => DeleteSelectedDuplicate();
             var keepThis = new ToolStripMenuItem();
             keepThis.Click += (s, e) => KeepSelectedDuplicate();
             var markCopies = new ToolStripMenuItem();
@@ -1172,18 +1174,20 @@ namespace PhotoJanitor
             var menu = new ContextMenuStrip();
             menu.Items.AddRange(new ToolStripItem[]
             {
-                copyPath, open, openFolder, new ToolStripSeparator(), keepThis, new ToolStripSeparator(), markCopies, uncheckAll
+                copyPath, open, openFolder, delete, new ToolStripSeparator(), keepThis, new ToolStripSeparator(), markCopies, uncheckAll
             });
             menu.Opening += (s, e) =>
             {
                 copyPath.Text = GetString("MenuCopyPath");
                 open.Text = GetString("MenuOpen");
                 openFolder.Text = GetString("MenuOpenFolder");
+                delete.Text = GetString("MenuDelete");
+                delete.ShortcutKeyDisplayString = GetString("KeyDelete");
                 keepThis.Text = GetString("MenuKeepThis");
                 markCopies.Text = btnSelectAll.Text;
                 uncheckAll.Text = btnDupUncheckAll.Text;
                 var isCopy = GetNodePath(tvDups.SelectedNode) != null;
-                copyPath.Enabled = open.Enabled = openFolder.Enabled = keepThis.Enabled = isCopy;
+                copyPath.Enabled = open.Enabled = openFolder.Enabled = delete.Enabled = keepThis.Enabled = isCopy;
                 markCopies.Enabled = uncheckAll.Enabled = tvDups.Nodes.Count > 0;
             };
             tvDups.ContextMenuStrip = menu;
@@ -1195,7 +1199,21 @@ namespace PhotoJanitor
                     CopyToClipboard(GetNodePath(tvDups.SelectedNode));
                     e.Handled = true;
                 }
+                else if (e.KeyData == Keys.Delete)
+                {
+                    DeleteSelectedDuplicate();
+                    e.Handled = true;
+                }
             };
+        }
+
+        private void DeleteSelectedDuplicate()
+        {
+            var path = GetNodePath(tvDups.SelectedNode);
+            if (path != null)
+            {
+                DeletePhotos(new List<string> { path });
+            }
         }
 
         /// <summary>
@@ -1301,13 +1319,37 @@ namespace PhotoJanitor
                 return;
             }
 
+            DeletePhotos(paths);
+        }
+
+        /// <summary>
+        /// Deletes the files after asking for confirmation and removes them from the lists.
+        /// </summary>
+        private void DeletePhotos(List<string> paths)
+        {
+            if (paths.Count == 0)
+            {
+                return;
+            }
+
             // Network and removable folders have no Recycle Bin: the user must know the files cannot be recovered
             var permanent = paths.Count(p => !RecycleBin.IsAvailable(p));
-            var message = permanent == 0
-                ? string.Format(GetString("MesDialogConfirmDelete"), paths.Count)
-                : string.Format(GetString("MesDialogConfirmDeletePermanent"), paths.Count, permanent);
+            string message;
+            if (paths.Count == 1)
+            {
+                var key = permanent == 0 ? "MesDialogConfirmDeleteOne" : "MesDialogConfirmDeleteOnePermanent";
+                message = string.Format(GetString(key), paths[0]);
+            }
+            else
+            {
+                message = permanent == 0
+                    ? string.Format(GetString("MesDialogConfirmDelete"), paths.Count)
+                    : string.Format(GetString("MesDialogConfirmDeletePermanent"), paths.Count, permanent);
+            }
+            // Pressing Del and Enter by mistake must not delete something that cannot be recovered
             if (MessageBox.Show(message, Text, MessageBoxButtons.YesNo,
-                    permanent == 0 ? MessageBoxIcon.Question : MessageBoxIcon.Warning) != DialogResult.Yes)
+                    permanent == 0 ? MessageBoxIcon.Question : MessageBoxIcon.Warning,
+                    permanent == 0 ? MessageBoxDefaultButton.Button1 : MessageBoxDefaultButton.Button2) != DialogResult.Yes)
             {
                 return;
             }
@@ -1344,7 +1386,7 @@ namespace PhotoJanitor
                             {
                                 RecycleBin.Delete(path);
                             }
-                            Log.Info($"Duplicate deleted: {path}");
+                            Log.Info($"Deleted: {path}");
                             deleted.Add(path);
                         }
                         catch (Exception ex)
@@ -1379,6 +1421,17 @@ namespace PhotoJanitor
 
             var result = (Tuple<List<string>, List<FileError>>) e.Result;
             var deleted = new HashSet<string>(result.Item1, StringComparer.OrdinalIgnoreCase);
+            RemoveDeletedPhotos(deleted);
+
+            // Nothing to tell when a single picture is deleted: its row disappears
+            if (deleted.Count != 1 || result.Item2.Count > 0)
+            {
+                ShowResult(string.Format(GetString("DupDeleted"), deleted.Count, result.Item2.Count), result.Item2);
+            }
+        }
+
+        private void RemoveDeletedPhotos(HashSet<string> deleted)
+        {
             tvDups.BeginUpdate();
             foreach (var group in tvDups.Nodes.Cast<TreeNode>().ToList())
             {
@@ -1399,7 +1452,20 @@ namespace PhotoJanitor
             UpdateDupSummary();
             UpdateDupPreview();
 
-            ShowResult(string.Format(GetString("DupDeleted"), deleted.Count, result.Item2.Count), result.Item2);
+            _exifItems.RemoveAll(i => deleted.Contains(GetItemPath(i)));
+            foreach (var list in new[] { lvScreenshots, lvExif })
+            {
+                // Rows are removed instead of filling the list again, which would lose the scroll position
+                list.BeginUpdate();
+                foreach (var item in list.Items.Cast<ListViewItem>().Where(i => deleted.Contains(GetItemPath(i))).ToList())
+                {
+                    list.Items.Remove(item);
+                }
+                list.EndUpdate();
+            }
+            UpdateScreenshotPreview();
+            UpdateExifReference();
+            UpdateCounts();
         }
 
         private void backGroundWDupFiles_DoWork(object sender, DoWorkEventArgs e)
@@ -1913,6 +1979,9 @@ namespace PhotoJanitor
             open.Click += (s, e) => OpenFile(GetItemPath(selected().First()));
             var openFolder = new ToolStripMenuItem();
             openFolder.Click += (s, e) => OpenFolder(GetItemPath(selected().First()));
+            Action deleteSelected = () => DeletePhotos(selected().Select(GetItemPath).ToList());
+            var delete = new ToolStripMenuItem();
+            delete.Click += (s, e) => deleteSelected();
             var checkAll = new ToolStripMenuItem();
             checkAll.Click += (s, e) => SetAllChecked(list, true);
             var uncheckAll = new ToolStripMenuItem();
@@ -1921,7 +1990,7 @@ namespace PhotoJanitor
             var menu = new ContextMenuStrip();
             menu.Items.AddRange(new ToolStripItem[]
             {
-                copy, copyPath, new ToolStripSeparator(), open, openFolder, new ToolStripSeparator(), checkAll, uncheckAll
+                copy, copyPath, new ToolStripSeparator(), open, openFolder, delete, new ToolStripSeparator(), checkAll, uncheckAll
             });
             menu.Opening += (s, e) =>
             {
@@ -1929,9 +1998,11 @@ namespace PhotoJanitor
                 copyPath.Text = GetString("MenuCopyPath");
                 open.Text = GetString("MenuOpen");
                 openFolder.Text = GetString("MenuOpenFolder");
+                delete.Text = GetString("MenuDelete");
+                delete.ShortcutKeyDisplayString = GetString("KeyDelete");
                 checkAll.Text = GetString("CheckAll");
                 uncheckAll.Text = GetString("UncheckAll");
-                copy.Enabled = copyPath.Enabled = list.SelectedItems.Count > 0;
+                copy.Enabled = copyPath.Enabled = delete.Enabled = list.SelectedItems.Count > 0;
                 open.Enabled = openFolder.Enabled = list.SelectedItems.Count == 1;
                 checkAll.Enabled = uncheckAll.Enabled = list.Items.Count > 0;
             };
@@ -1952,6 +2023,11 @@ namespace PhotoJanitor
                         item.Selected = true;
                     }
                     list.EndUpdate();
+                    e.Handled = true;
+                }
+                else if (e.KeyData == Keys.Delete)
+                {
+                    deleteSelected();
                     e.Handled = true;
                 }
             };

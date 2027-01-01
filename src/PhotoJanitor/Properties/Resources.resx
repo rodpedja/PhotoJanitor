@@ -438,4 +438,16 @@ MIT license. Source code: https://github.com/rodpedja/PhotoJanitor</value>
   <data name="ScreenshotsCount" xml:space="preserve">
     <value>{0} screenshots · {1} checked</value>
   </data>
+  <data name="MenuDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="KeyDelete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="MesDialogConfirmDeleteOne" xml:space="preserve">
+    <value>{0} will be sent to the Recycle Bin. Do you want to continue?</value>
+  </data>
+  <data name="MesDialogConfirmDeleteOnePermanent" xml:space="preserve">
+    <value>{0} is in a network or removable folder, which has no Recycle Bin, so it will be deleted permanently. Do you want to continue?</value>
+  </data>
 </root>

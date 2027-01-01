@@ -6,7 +6,7 @@
     <RootNamespace>PhotoJanitor</RootNamespace>
     <AssemblyName>PhotoJanitor</AssemblyName>
     <!-- The GitHub workflow replaces it with the version of the release (tag v2.1.0 -> 2.1.0) -->
-    <Version>2.1.1</Version>
+    <Version>2.2.0</Version>
     <Product>PhotoJanitor</Product>
     <Description>Sorts, renames and cleans up photo collections</Description>
     <Authors>Rodrigo Garcia</Authors>
