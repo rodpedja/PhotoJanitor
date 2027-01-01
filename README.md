@@ -10,6 +10,11 @@ Download the zip of the latest version from [Releases](https://github.com/rodped
 
 ## Features
 
+### Folders and settings
+- Choose the source folder with the Windows folder dialog, type it, pick one of the last ten from the list, or **drag a folder** from the Explorer onto the window.
+- The folders, options, language, window size, open tab and splitter positions are remembered for the next time.
+- When an operation cannot process some files, they are listed with the reason, with buttons to copy the list and open the log.
+
 ### Sort and Renaming
 Moves or copies pictures and videos from a source folder to a destination folder:
 - Renames each file with the date it was taken (`yyyyMMdd_HHmmss.ext`), read from the EXIF metadata or, if missing, from the file name (`IMG-20190714-WA0001.jpg`, `IMG_20190714_123456.jpg`...) or the file's last write time.
@@ -30,7 +35,9 @@ Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewrit
 > **PNG pictures:** the EXIF is written in the `eXIf` chunk of the PNG standard, and the date and location are also written as XMP. Windows Explorer shows the date of a PNG, but it never shows the location of PNG files; photo applications that read the EXIF of PNG files (digiKam, ExifTool, XnView...) show both.
 
 ### Duplicate Finder
-Finds identical files (same content, compared with a SHA-1 hash) in the source folder and, optionally, its subfolders. Each group shows the file name, the number of copies and their size, with the biggest groups first; select a copy to see a preview.
+Finds identical files (same content, compared with a SHA-1 hash) in the source folder and, optionally, its subfolders, among the photos, the videos, both or all the files (*File type*). Each group shows the file name, the number of copies and their size, with the biggest groups first; select a copy to see a preview.
+
+To read as little as possible, which matters on a network folder, only files with the same size are compared, first by their beginning and end; only the ones that are still equal are read completely. The progress shows the step, the speed and the time left. Real duplicates have to be read completely, so big videos in a NAS still take time; if the search is cancelled, the groups already confirmed are shown.
 
 - **Mark Copies** marks every copy except the one to keep in each group, chosen with *Keep in each group*:
   - *The oldest one*: the copy created first. Windows keeps the modified date when copying a file, but not the creation date, so the original is usually the oldest one.
@@ -55,6 +62,9 @@ Select a file to see a preview next to the list; double click it to open it.
 
 ### Lists
 In the Screenshots and Exif lists:
+- **Click a column header** to sort by it, and again to reverse the order.
+- The line above the list counts the files, the checked ones and, in the Exif list, the ones without location or date.
+- The Exif list can show **only the pictures without location**, without date or with location. The buttons of the tab apply only to the checked pictures that are shown.
 - **Check All / Uncheck All** buttons.
 - **Right click** to copy the selected rows (full path and the other columns, ready to paste in Excel), copy only the paths, open the file or its folder, and check or uncheck all. In the Exif list it can also copy the coordinates of a picture, use them for other pictures or show them on the map.
 - **Ctrl+C** copies the selected rows and **Ctrl+A** selects all of them.
@@ -76,7 +86,7 @@ The application is in `src/PhotoJanitor` and the solution can also be opened wit
 ```
 dotnet test PhotoJanitor.sln
 ```
-The tests in `tests/PhotoJanitor.Tests` cover the screenshot detection, the EXIF and PNG metadata, the duplicates, the file naming, the favorite locations and the translations. They run in GitHub Actions on every push.
+The tests in `tests/PhotoJanitor.Tests` cover the screenshot detection, the EXIF and PNG metadata, the duplicates, the file naming, the favorite locations, the remembered settings, the lists and the translations. They run in GitHub Actions on every push.
 
 ## Releases
 Pushing a tag `vX.Y.Z` builds that version, runs the tests and publishes a release with the zip of the application:
@@ -95,6 +105,7 @@ The settings are in `App.config` (`PhotoJanitor.exe.config` once built):
 | `DefaultSrcFolder` | Source folder shown at startup |
 | `DefaultDestFolder` | Destination folder shown at startup |
 | `DefaultCultureInfo` | Language at startup (`es-ES` or `en-US`) |
+| `SettingsFile` | Where the folders, options and window size are remembered. Empty: `%APPDATA%\PhotoJanitor\Settings.txt`; a relative path is relative to the folder of `PhotoJanitor.exe` |
 | `FavoriteLocationsFile` | File of the favorite locations. Empty: `%APPDATA%\PhotoJanitor\FavoriteLocations.txt` (the favorites of Media Manager are copied there the first time); a relative path is relative to the folder of `PhotoJanitor.exe` |
 
 The log is written to `logs\PhotoJanitor.log`, in the folder of `PhotoJanitor.exe`.

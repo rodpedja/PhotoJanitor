@@ -52,6 +52,20 @@ namespace PhotoJanitor
 
             foreach (Control ctl in parent.Controls)
                 ApplyResources(ctl, culture);
+
+            // The items of a menu are not controls
+            if (parent is ToolStrip strip)
+                ApplyResources(strip.Items, culture);
+        }
+
+        private void ApplyResources(ToolStripItemCollection items, CultureInfo culture)
+        {
+            foreach (ToolStripItem item in items)
+            {
+                resManager.ApplyResources(item, item.Name, culture);
+                if (item is ToolStripDropDownItem dropDown)
+                    ApplyResources(dropDown.DropDownItems, culture);
+            }
         }
 
         protected void OnCultureChanged()

@@ -145,7 +145,7 @@ MIT license. Source code: https://github.com/rodpedja/PhotoJanitor</value>
     <value>An error occurred: {0}</value>
   </data>
   <data name="SortCompleted" xml:space="preserve">
-    <value>{0} files processed ({1} screenshots separated). Errors: {2}. See the log for details.</value>
+    <value>{0} files processed ({1} screenshots separated). Errors: {2}.</value>
   </data>
   <data name="ExifCompleted" xml:space="preserve">
     <value>{0} pictures updated. Errors: {1}.</value>
@@ -194,9 +194,6 @@ MIT license. Source code: https://github.com/rodpedja/PhotoJanitor</value>
   </data>
   <data name="ProgressSorting" xml:space="preserve">
     <value>Processing {0} of {1}</value>
-  </data>
-  <data name="ProgressDuplicates" xml:space="preserve">
-    <value>Comparing {0} of {1}</value>
   </data>
   <data name="ProgressScreenshots" xml:space="preserve">
     <value>Checking {0} of {1} ({2} screenshots found)</value>
@@ -380,5 +377,62 @@ MIT license. Source code: https://github.com/rodpedja/PhotoJanitor</value>
   </data>
   <data name="PreviewResolution" xml:space="preserve">
     <value>Resolution</value>
+  </data>
+  <data name="DupFileTypePhotos" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="DupFileTypeVideos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="DupFileTypePhotosAndVideos" xml:space="preserve">
+    <value>Photos and videos</value>
+  </data>
+  <data name="DupFileTypeAll" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="ProgressDupSample" xml:space="preserve">
+    <value>Step 1 of 2: comparing {0} of {1}</value>
+  </data>
+  <data name="ProgressDupRead" xml:space="preserve">
+    <value>Step 2 of 2: reading {0} of {1}</value>
+  </data>
+  <data name="ProgressDupSpeed" xml:space="preserve">
+    <value>{0} · {1}/s · {2} left</value>
+  </data>
+  <data name="DupCancelled" xml:space="preserve">
+    <value>Search cancelled: only the groups already confirmed are shown.</value>
+  </data>
+  <data name="DupCancelledNoResults" xml:space="preserve">
+    <value>Search cancelled before any duplicate was confirmed.</value>
+  </data>
+  <data name="FilesNotRead" xml:space="preserve">
+    <value>Files that could not be read: {0}</value>
+  </data>
+  <data name="ViewLog" xml:space="preserve">
+    <value>View log</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ExifFilterAll" xml:space="preserve">
+    <value>All pictures</value>
+  </data>
+  <data name="ExifFilterWithoutLocation" xml:space="preserve">
+    <value>Only without location</value>
+  </data>
+  <data name="ExifFilterWithoutDate" xml:space="preserve">
+    <value>Only without date</value>
+  </data>
+  <data name="ExifFilterWithLocation" xml:space="preserve">
+    <value>Only with location</value>
+  </data>
+  <data name="ExifCount" xml:space="preserve">
+    <value>{0} pictures · {1} checked · {2} without location · {3} without date</value>
+  </data>
+  <data name="ExifCountFiltered" xml:space="preserve">
+    <value>{4} of {0} pictures · {1} checked · {2} without location · {3} without date</value>
+  </data>
+  <data name="ScreenshotsCount" xml:space="preserve">
+    <value>{0} screenshots · {1} checked</value>
   </data>
 </root>

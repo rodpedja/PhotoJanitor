@@ -30,7 +30,7 @@ namespace PhotoJanitor.Tests
                     Assert.AreEqual("Buscar capturas", ControlText(form, "btnFindScreenshots"));
                     Assert.AreEqual("Iniciar", ControlText(form, "btnStart"));
                     Assert.AreEqual("Motivo", ControlText(form, "colScreenshotReason"));
-                    Assert.AreEqual("Fecha y ubicacion EXIF", ControlText(form, "tabExifDateChange"));
+                    Assert.AreEqual("Fecha y ubicación EXIF", ControlText(form, "tabExifDateChange"));
                     Assert.AreEqual("Nueva fecha", ControlText(form, "colExifNewDate"));
                 }
             });
@@ -64,7 +64,7 @@ namespace PhotoJanitor.Tests
                 "ExifCompleted", "MesDialogNoFiles", "MesDialogConfirmDelete", "DupAllCopiesSelected",
                 "DupNoneFound", "ScreenshotsNoneFound", "ScreenshotsConfirmMove", "ScreenshotsMoved",
                 "ColumnFile", "ColumnReason", "Cancel", "ProgressCancelling", "ProgressSearchingFiles",
-                "ProgressSorting", "ProgressDuplicates", "ProgressScreenshots", "ProgressCompleted",
+                "ProgressSorting", "ProgressScreenshots", "ProgressCompleted",
                 "MesDialogExifDateModification", "TitleExifDateConfirmation", "ProgressReadingExif",
                 "ProgressSavingExif", "ExifSelectReference", "ExifReference", "ExifReferenceNoDate", "ExifOffset",
                 "ExifNothingToChange", "InvalidCoordinates", "ExifConfirmLocation", "ColumnDateTaken",
@@ -77,7 +77,11 @@ namespace PhotoJanitor.Tests
                 "DupKeepInFolder", "DupKeepFirstFound", "DupGroupsWithoutCopyInFolder", "MenuKeepThis", "DupCreated", "FavoriteTitle", "FavoriteNamePrompt",
                 "FavoriteReplace", "FavoriteDeleteConfirm", "FavoriteSelect", "FavoriteSaveTooltip", "FavoriteDeleteTooltip",
                 "FavoritesFileTooltip", "ExifLocationFavorite", "Ok", "PreviewProperty", "PreviewValue", "PreviewFile",
-                "PreviewSize", "PreviewResolution"
+                "PreviewSize", "PreviewResolution",
+                "DupFileTypePhotos", "DupFileTypeVideos", "DupFileTypePhotosAndVideos", "DupFileTypeAll",
+                "ProgressDupSample", "ProgressDupRead", "ProgressDupSpeed", "DupCancelled", "DupCancelledNoResults",
+                "FilesNotRead", "ViewLog", "Close", "ExifFilterAll", "ExifFilterWithoutLocation", "ExifFilterWithoutDate",
+                "ExifFilterWithLocation", "ExifCount", "ExifCountFiltered", "ScreenshotsCount"
             };
             var reasons = new[] { ScreenshotReason.FileName, ScreenshotReason.Metadata, ScreenshotReason.ScreenFormat };
 

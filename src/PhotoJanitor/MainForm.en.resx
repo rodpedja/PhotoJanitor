@@ -260,8 +260,8 @@
   <data name="btnExifDateFromName.Text" xml:space="preserve">
     <value>Use the date in the file name (pictures without date)</value>
   </data>
-  <data name="label1.Text" xml:space="preserve">
-    <value>Search Pattern</value>
+  <data name="lblDupFileType.Text" xml:space="preserve">
+    <value>File type:</value>
   </data>
   <data name="btnSelectAll.Text" xml:space="preserve">
     <value>Mark Copies</value>
@@ -277,5 +277,14 @@
   </data>
   <data name="lblExifFavorites.Text" xml:space="preserve">
     <value>Favorites:</value>
+  </data>
+  <data name="languageToolStripMenuItem.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="aboutToolStripMenuItem.Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="exitToolStripMenuItem.Text" xml:space="preserve">
+    <value>Exit</value>
   </data>
 </root>

@@ -153,7 +153,7 @@
     <value>50, 20</value>
   </data>
   <data name="fileToolStripMenuItem.Text" xml:space="preserve">
-    <value>Menu</value>
+    <value>Menú</value>
   </data>
   <data name="btnDeleteDups.Text" xml:space="preserve">
     <value>Borrar</value>
@@ -168,7 +168,7 @@
     <value>Iniciar</value>
   </data>
   <data name="chkCopyFiles.Text" xml:space="preserve">
-    <value>Copiar Ficheros (se creara una nueva copia de cada fichero)</value>
+    <value>Copiar Ficheros (se creará una nueva copia de cada fichero)</value>
   </data>
   <data name="chkFoldersYearMonth.Text" xml:space="preserve">
     <value>Poner los ficheros en carpetas por año y mes</value>
@@ -177,16 +177,16 @@
     <value>Incluir subdirectorios al buscar en la carpeta Origen</value>
   </data>
   <data name="chkRename.Text" xml:space="preserve">
-    <value>Renombrar ficheros con informacion sobre la fecha</value>
+    <value>Renombrar ficheros con información sobre la fecha</value>
   </data>
   <data name="rdbPictures.Text" xml:space="preserve">
     <value>Fotos</value>
   </data>
   <data name="rdbVideos.Text" xml:space="preserve">
-    <value>Videos</value>
+    <value>Vídeos</value>
   </data>
   <data name="tabExifDateChange.Text" xml:space="preserve">
-    <value>Fecha y ubicacion EXIF</value>
+    <value>Fecha y ubicación EXIF</value>
   </data>
   <data name="tabSortRenaming.Text" xml:space="preserve">
     <value>Ordenar y Renombrar</value>
@@ -198,7 +198,7 @@
     <value>Capturas de pantalla</value>
   </data>
   <data name="lblScreenshotsFolder.Text" xml:space="preserve">
-    <value>Mover las capturas a (vacio = carpeta origen\Screenshots)</value>
+    <value>Mover las capturas a (vacío = carpeta origen\Screenshots)</value>
   </data>
   <data name="btnSelectScreenshotsFolder.Text" xml:space="preserve">
     <value>Seleccionar carpeta...</value>
@@ -228,16 +228,16 @@
     <value>Aplicar a las fotos marcadas</value>
   </data>
   <data name="gbExifLocation.Text" xml:space="preserve">
-    <value>Añadir ubicacion</value>
+    <value>Añadir ubicación</value>
   </data>
   <data name="lblExifCoordinates.Text" xml:space="preserve">
-    <value>Coordenadas (copialas de Google Maps):</value>
+    <value>Coordenadas (cópialas de Google Maps):</value>
   </data>
   <data name="btnExifShowMap.Text" xml:space="preserve">
     <value>Ver mapa</value>
   </data>
   <data name="chkExifOverwriteLocation.Text" xml:space="preserve">
-    <value>Reemplazar tambien las existentes</value>
+    <value>Reemplazar también las existentes</value>
   </data>
   <data name="btnExifApplyLocation.Text" xml:space="preserve">
     <value>Aplicar a las fotos marcadas</value>
@@ -255,13 +255,13 @@
     <value>Desmarcar todos</value>
   </data>
   <data name="btnExifLocationFromPhoto.Text" xml:space="preserve">
-    <value>Copiar la ubicacion de otra foto...</value>
+    <value>Copiar la ubicación de otra foto...</value>
   </data>
   <data name="btnExifDateFromName.Text" xml:space="preserve">
     <value>Poner la fecha del nombre (fotos sin fecha)</value>
   </data>
-  <data name="label1.Text" xml:space="preserve">
-    <value>Patron de busqueda</value>
+  <data name="lblDupFileType.Text" xml:space="preserve">
+    <value>Tipo de ficheros:</value>
   </data>
   <data name="btnSelectAll.Text" xml:space="preserve">
     <value>Marcar copias</value>
@@ -277,5 +277,14 @@
   </data>
   <data name="lblExifFavorites.Text" xml:space="preserve">
     <value>Favoritas:</value>
+  </data>
+  <data name="languageToolStripMenuItem.Text" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="aboutToolStripMenuItem.Text" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="exitToolStripMenuItem.Text" xml:space="preserve">
+    <value>Salir</value>
   </data>
 </root>

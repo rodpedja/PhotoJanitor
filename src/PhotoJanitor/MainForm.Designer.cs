@@ -30,10 +30,9 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.btnSelectFolderSrc = new System.Windows.Forms.Button();
-            this.txtSrcFolder = new System.Windows.Forms.TextBox();
+            this.cmbSrcFolder = new System.Windows.Forms.ComboBox();
             this.btnStart = new System.Windows.Forms.Button();
-            this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.txtDestFolder = new System.Windows.Forms.TextBox();
+            this.cmbDestFolder = new System.Windows.Forms.ComboBox();
             this.btnSelectFolderDest = new System.Windows.Forms.Button();
             this.chkRename = new System.Windows.Forms.CheckBox();
             this.chkCopyFiles = new System.Windows.Forms.CheckBox();
@@ -77,8 +76,8 @@
             this.backGroundWExifApply = new System.ComponentModel.BackgroundWorker();
             this.tabDupFinder = new System.Windows.Forms.TabPage();
             this.btnSelectAll = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtSearchPattern = new System.Windows.Forms.TextBox();
+            this.lblDupFileType = new System.Windows.Forms.Label();
+            this.cmbDupFileType = new System.Windows.Forms.ComboBox();
             this.btnDeleteDups = new System.Windows.Forms.Button();
             this.tvDups = new System.Windows.Forms.TreeView();
             this.btnFindDuplicates = new System.Windows.Forms.Button();
@@ -122,6 +121,9 @@
             this.btnScreenshotsUncheckAll = new System.Windows.Forms.Button();
             this.btnExifCheckAll = new System.Windows.Forms.Button();
             this.btnExifUncheckAll = new System.Windows.Forms.Button();
+            this.cmbExifFilter = new System.Windows.Forms.ComboBox();
+            this.lblExifCount = new System.Windows.Forms.Label();
+            this.lblScreenshotsCount = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabSortRenaming.SuspendLayout();
             this.tabExifDateChange.SuspendLayout();
@@ -157,15 +159,15 @@
             this.btnSelectFolderSrc.UseVisualStyleBackColor = true;
             this.btnSelectFolderSrc.Click += new System.EventHandler(this.btnSelectFolder_Click);
             // 
-            // txtSrcFolder
+            // cmbSrcFolder
             // 
-            this.txtSrcFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.txtSrcFolder.Location = new System.Drawing.Point(4, 8);
-            this.txtSrcFolder.Margin = new System.Windows.Forms.Padding(2);
-            this.txtSrcFolder.Name = "txtSrcFolder";
-            this.txtSrcFolder.Size = new System.Drawing.Size(361, 20);
-            this.txtSrcFolder.TabIndex = 1;
-            this.txtSrcFolder.Text = "c:\\temp";
+            this.cmbSrcFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+            this.cmbSrcFolder.Location = new System.Drawing.Point(4, 8);
+            this.cmbSrcFolder.Margin = new System.Windows.Forms.Padding(2);
+            this.cmbSrcFolder.Name = "cmbSrcFolder";
+            this.cmbSrcFolder.Size = new System.Drawing.Size(361, 21);
+            this.cmbSrcFolder.TabIndex = 1;
+            this.cmbSrcFolder.Text = "c:\\temp";
             // 
             // btnStart
             // 
@@ -178,15 +180,15 @@
             this.btnStart.UseVisualStyleBackColor = true;
             this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
             // 
-            // txtDestFolder
+            // cmbDestFolder
             // 
-            this.txtDestFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.txtDestFolder.Location = new System.Drawing.Point(13, 16);
-            this.txtDestFolder.Margin = new System.Windows.Forms.Padding(2);
-            this.txtDestFolder.Name = "txtDestFolder";
-            this.txtDestFolder.Size = new System.Drawing.Size(361, 20);
-            this.txtDestFolder.TabIndex = 4;
-            this.txtDestFolder.Text = "C:\\Users\\rjs\\Desktop\\Focus";
+            this.cmbDestFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+            this.cmbDestFolder.Location = new System.Drawing.Point(13, 16);
+            this.cmbDestFolder.Margin = new System.Windows.Forms.Padding(2);
+            this.cmbDestFolder.Name = "cmbDestFolder";
+            this.cmbDestFolder.Size = new System.Drawing.Size(361, 21);
+            this.cmbDestFolder.TabIndex = 4;
+            this.cmbDestFolder.Text = "C:\\Users\\rjs\\Desktop\\Focus";
             // 
             // btnSelectFolderDest
             // 
@@ -243,7 +245,7 @@
             this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(635, 424);
+            this.tabControl1.Size = new System.Drawing.Size(635, 450);
             this.tabControl1.TabIndex = 10;
             // 
             // tabSortRenaming
@@ -257,12 +259,12 @@
             this.tabSortRenaming.Controls.Add(this.chkCopyFiles);
             this.tabSortRenaming.Controls.Add(this.btnSelectFolderDest);
             this.tabSortRenaming.Controls.Add(this.chkRename);
-            this.tabSortRenaming.Controls.Add(this.txtDestFolder);
+            this.tabSortRenaming.Controls.Add(this.cmbDestFolder);
             this.tabSortRenaming.Location = new System.Drawing.Point(4, 22);
             this.tabSortRenaming.Margin = new System.Windows.Forms.Padding(2);
             this.tabSortRenaming.Name = "tabSortRenaming";
             this.tabSortRenaming.Padding = new System.Windows.Forms.Padding(2);
-            this.tabSortRenaming.Size = new System.Drawing.Size(627, 398);
+            this.tabSortRenaming.Size = new System.Drawing.Size(627, 424);
             this.tabSortRenaming.TabIndex = 0;
             this.tabSortRenaming.Text = "Sort and Renaming";
             this.tabSortRenaming.UseVisualStyleBackColor = true;
@@ -324,11 +326,13 @@
             this.tabExifDateChange.Controls.Add(this.btnExifUncheckAll);
             this.tabExifDateChange.Controls.Add(this.btnExifCheckAll);
             this.tabExifDateChange.Controls.Add(this.btnLoadExif);
+            this.tabExifDateChange.Controls.Add(this.cmbExifFilter);
+            this.tabExifDateChange.Controls.Add(this.lblExifCount);
             this.tabExifDateChange.Location = new System.Drawing.Point(4, 22);
             this.tabExifDateChange.Margin = new System.Windows.Forms.Padding(2);
             this.tabExifDateChange.Name = "tabExifDateChange";
             this.tabExifDateChange.Padding = new System.Windows.Forms.Padding(2);
-            this.tabExifDateChange.Size = new System.Drawing.Size(627, 398);
+            this.tabExifDateChange.Size = new System.Drawing.Size(627, 424);
             this.tabExifDateChange.TabIndex = 1;
             this.tabExifDateChange.Text = "Exif Date and Location";
             this.tabExifDateChange.UseVisualStyleBackColor = true;
@@ -360,7 +364,7 @@
             this.splitExif.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitExif.Location = new System.Drawing.Point(13, 38);
+            this.splitExif.Location = new System.Drawing.Point(13, 64);
             this.splitExif.Name = "splitExif";
             //
             // splitExif.Panel1
@@ -431,7 +435,7 @@
             this.gbExifDate.Controls.Add(this.lblExifCorrectDate);
             this.gbExifDate.Controls.Add(this.lblExifReference);
             this.gbExifDate.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.gbExifDate.Location = new System.Drawing.Point(13, 177);
+            this.gbExifDate.Location = new System.Drawing.Point(13, 203);
             this.gbExifDate.Name = "gbExifDate";
             this.gbExifDate.Size = new System.Drawing.Size(300, 195);
             this.gbExifDate.TabIndex = 3;
@@ -507,7 +511,7 @@
             this.gbExifLocation.Controls.Add(this.lblExifLocationSource);
             this.gbExifLocation.Controls.Add(this.btnExifLocationFromPhoto);
             this.gbExifLocation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-            this.gbExifLocation.Location = new System.Drawing.Point(318, 177);
+            this.gbExifLocation.Location = new System.Drawing.Point(318, 203);
             this.gbExifLocation.Name = "gbExifLocation";
             this.gbExifLocation.Size = new System.Drawing.Size(295, 195);
             this.gbExifLocation.TabIndex = 4;
@@ -635,6 +639,35 @@
             this.btnExifApplyLocation.UseVisualStyleBackColor = true;
             this.btnExifApplyLocation.Click += new System.EventHandler(this.btnExifApplyLocation_Click);
             //
+            // cmbExifFilter
+            //
+            this.cmbExifFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbExifFilter.Location = new System.Drawing.Point(13, 38);
+            this.cmbExifFilter.Name = "cmbExifFilter";
+            this.cmbExifFilter.Size = new System.Drawing.Size(162, 21);
+            this.cmbExifFilter.TabIndex = 7;
+            this.cmbExifFilter.SelectedIndexChanged += new System.EventHandler(this.cmbExifFilter_SelectedIndexChanged);
+            //
+            // lblExifCount
+            //
+            this.lblExifCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+            this.lblExifCount.AutoEllipsis = true;
+            this.lblExifCount.Location = new System.Drawing.Point(182, 38);
+            this.lblExifCount.Name = "lblExifCount";
+            this.lblExifCount.Size = new System.Drawing.Size(431, 21);
+            this.lblExifCount.TabIndex = 8;
+            this.lblExifCount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblScreenshotsCount
+            //
+            this.lblScreenshotsCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+            this.lblScreenshotsCount.AutoEllipsis = true;
+            this.lblScreenshotsCount.Location = new System.Drawing.Point(182, 80);
+            this.lblScreenshotsCount.Name = "lblScreenshotsCount";
+            this.lblScreenshotsCount.Size = new System.Drawing.Size(431, 25);
+            this.lblScreenshotsCount.TabIndex = 9;
+            this.lblScreenshotsCount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
             // backGroundWExifLoad
             //
             this.backGroundWExifLoad.WorkerReportsProgress = true;
@@ -663,13 +696,13 @@
             this.tabDupFinder.Controls.Add(this.cmbDupKeep);
             this.tabDupFinder.Controls.Add(this.lblDupKeep);
             this.tabDupFinder.Controls.Add(this.chkDupSubdirs);
-            this.tabDupFinder.Controls.Add(this.txtSearchPattern);
-            this.tabDupFinder.Controls.Add(this.label1);
+            this.tabDupFinder.Controls.Add(this.cmbDupFileType);
+            this.tabDupFinder.Controls.Add(this.lblDupFileType);
             this.tabDupFinder.Controls.Add(this.btnFindDuplicates);
             this.tabDupFinder.Location = new System.Drawing.Point(4, 22);
             this.tabDupFinder.Name = "tabDupFinder";
             this.tabDupFinder.Padding = new System.Windows.Forms.Padding(3);
-            this.tabDupFinder.Size = new System.Drawing.Size(627, 398);
+            this.tabDupFinder.Size = new System.Drawing.Size(627, 424);
             this.tabDupFinder.TabIndex = 2;
             this.tabDupFinder.Text = "Duplicate Finder";
             this.tabDupFinder.UseVisualStyleBackColor = true;
@@ -684,22 +717,22 @@
             this.btnFindDuplicates.UseVisualStyleBackColor = true;
             this.btnFindDuplicates.Click += new System.EventHandler(this.btnFindDuplicates_Click);
             //
-            // label1
+            // lblDupFileType
             //
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(155, 14);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(78, 13);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "Search Pattern";
+            this.lblDupFileType.AutoSize = true;
+            this.lblDupFileType.Location = new System.Drawing.Point(155, 14);
+            this.lblDupFileType.Name = "lblDupFileType";
+            this.lblDupFileType.Size = new System.Drawing.Size(78, 13);
+            this.lblDupFileType.TabIndex = 1;
+            this.lblDupFileType.Text = "File type:";
             //
-            // txtSearchPattern
+            // cmbDupFileType
             //
-            this.txtSearchPattern.Location = new System.Drawing.Point(270, 10);
-            this.txtSearchPattern.Name = "txtSearchPattern";
-            this.txtSearchPattern.Size = new System.Drawing.Size(100, 20);
-            this.txtSearchPattern.TabIndex = 2;
-            this.txtSearchPattern.Text = "*.*";
+            this.cmbDupFileType.Location = new System.Drawing.Point(262, 10);
+            this.cmbDupFileType.Name = "cmbDupFileType";
+            this.cmbDupFileType.Size = new System.Drawing.Size(110, 21);
+            this.cmbDupFileType.TabIndex = 2;
+            this.cmbDupFileType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             //
             // chkDupSubdirs
             //
@@ -770,7 +803,7 @@
             //
             this.splitDups.Panel2.Controls.Add(this.previewDup);
             this.splitDups.Panel2MinSize = 100;
-            this.splitDups.Size = new System.Drawing.Size(600, 272);
+            this.splitDups.Size = new System.Drawing.Size(600, 298);
             this.splitDups.SplitterDistance = 370;
             this.splitDups.TabIndex = 8;
             //
@@ -797,7 +830,7 @@
             // btnDeleteDups
             //
             this.btnDeleteDups.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));;
-            this.btnDeleteDups.Location = new System.Drawing.Point(13, 349);
+            this.btnDeleteDups.Location = new System.Drawing.Point(13, 375);
             this.btnDeleteDups.Name = "btnDeleteDups";
             this.btnDeleteDups.Size = new System.Drawing.Size(150, 25);
             this.btnDeleteDups.TabIndex = 9;
@@ -808,7 +841,7 @@
             // btnSelectAll
             //
             this.btnSelectAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));;
-            this.btnSelectAll.Location = new System.Drawing.Point(168, 349);
+            this.btnSelectAll.Location = new System.Drawing.Point(168, 375);
             this.btnSelectAll.Name = "btnSelectAll";
             this.btnSelectAll.Size = new System.Drawing.Size(130, 25);
             this.btnSelectAll.TabIndex = 10;
@@ -819,7 +852,7 @@
             // btnDupUncheckAll
             //
             this.btnDupUncheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));;
-            this.btnDupUncheckAll.Location = new System.Drawing.Point(303, 349);
+            this.btnDupUncheckAll.Location = new System.Drawing.Point(303, 375);
             this.btnDupUncheckAll.Name = "btnDupUncheckAll";
             this.btnDupUncheckAll.Size = new System.Drawing.Size(130, 25);
             this.btnDupUncheckAll.TabIndex = 11;
@@ -832,7 +865,7 @@
             this.lblDupSummary.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));;
             this.lblDupSummary.AutoEllipsis = true;
-            this.lblDupSummary.Location = new System.Drawing.Point(440, 349);
+            this.lblDupSummary.Location = new System.Drawing.Point(440, 375);
             this.lblDupSummary.Name = "lblDupSummary";
             this.lblDupSummary.Size = new System.Drawing.Size(173, 25);
             this.lblDupSummary.TabIndex = 12;
@@ -840,7 +873,7 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.txtSrcFolder);
+            this.panel1.Controls.Add(this.cmbSrcFolder);
             this.panel1.Controls.Add(this.btnSelectFolderSrc);
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.panel1.Location = new System.Drawing.Point(8, 24);
@@ -949,10 +982,11 @@
             this.tabScreenshots.Controls.Add(this.btnSelectScreenshotsFolder);
             this.tabScreenshots.Controls.Add(this.txtScreenshotsFolder);
             this.tabScreenshots.Controls.Add(this.lblScreenshotsFolder);
+            this.tabScreenshots.Controls.Add(this.lblScreenshotsCount);
             this.tabScreenshots.Location = new System.Drawing.Point(4, 22);
             this.tabScreenshots.Name = "tabScreenshots";
             this.tabScreenshots.Padding = new System.Windows.Forms.Padding(3);
-            this.tabScreenshots.Size = new System.Drawing.Size(627, 398);
+            this.tabScreenshots.Size = new System.Drawing.Size(627, 424);
             this.tabScreenshots.TabIndex = 4;
             this.tabScreenshots.Text = "Screenshots";
             this.tabScreenshots.UseVisualStyleBackColor = true;
@@ -1029,7 +1063,7 @@
             //
             this.splitScreenshots.Panel2.Controls.Add(this.previewScreenshot);
             this.splitScreenshots.Panel2MinSize = 100;
-            this.splitScreenshots.Size = new System.Drawing.Size(600, 234);
+            this.splitScreenshots.Size = new System.Drawing.Size(600, 260);
             this.splitScreenshots.SplitterDistance = 370;
             this.splitScreenshots.TabIndex = 5;
             //
@@ -1074,7 +1108,7 @@
             // btnMoveScreenshots
             // 
             this.btnMoveScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.btnMoveScreenshots.Location = new System.Drawing.Point(13, 349);
+            this.btnMoveScreenshots.Location = new System.Drawing.Point(13, 375);
             this.btnMoveScreenshots.Margin = new System.Windows.Forms.Padding(2);
             this.btnMoveScreenshots.Name = "btnMoveScreenshots";
             this.btnMoveScreenshots.Size = new System.Drawing.Size(162, 25);
@@ -1086,7 +1120,7 @@
             // btnScreenshotsCheckAll
             //
             this.btnScreenshotsCheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.btnScreenshotsCheckAll.Location = new System.Drawing.Point(180, 349);
+            this.btnScreenshotsCheckAll.Location = new System.Drawing.Point(180, 375);
             this.btnScreenshotsCheckAll.Name = "btnScreenshotsCheckAll";
             this.btnScreenshotsCheckAll.Size = new System.Drawing.Size(120, 25);
             this.btnScreenshotsCheckAll.TabIndex = 7;
@@ -1097,7 +1131,7 @@
             // btnScreenshotsUncheckAll
             //
             this.btnScreenshotsUncheckAll.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-            this.btnScreenshotsUncheckAll.Location = new System.Drawing.Point(305, 349);
+            this.btnScreenshotsUncheckAll.Location = new System.Drawing.Point(305, 375);
             this.btnScreenshotsUncheckAll.Name = "btnScreenshotsUncheckAll";
             this.btnScreenshotsUncheckAll.Size = new System.Drawing.Size(120, 25);
             this.btnScreenshotsUncheckAll.TabIndex = 8;
@@ -1147,13 +1181,13 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(651, 500);
+            this.ClientSize = new System.Drawing.Size(651, 526);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.menuStrip2);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
-            this.MinimumSize = new System.Drawing.Size(667, 539);
+            this.MinimumSize = new System.Drawing.Size(667, 565);
             this.Name = "MainForm";
             this.Text = "PhotoJanitor";
             this.tabControl1.ResumeLayout(false);
@@ -1193,10 +1227,9 @@
         #endregion
 
         private System.Windows.Forms.Button btnSelectFolderSrc;
-        private System.Windows.Forms.TextBox txtSrcFolder;
+        private System.Windows.Forms.ComboBox cmbSrcFolder;
         private System.Windows.Forms.Button btnStart;
-        private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
-        private System.Windows.Forms.TextBox txtDestFolder;
+        private System.Windows.Forms.ComboBox cmbDestFolder;
         private System.Windows.Forms.Button btnSelectFolderDest;
         private System.Windows.Forms.CheckBox chkRename;
         private System.Windows.Forms.CheckBox chkCopyFiles;
@@ -1253,8 +1286,8 @@
         private System.ComponentModel.BackgroundWorker backGroundWDupFiles;
         private System.ComponentModel.BackgroundWorker backGroundWDeleteDups;
         private System.Windows.Forms.OpenFileDialog opFileDialog;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtSearchPattern;
+        private System.Windows.Forms.Label lblDupFileType;
+        private System.Windows.Forms.ComboBox cmbDupFileType;
         private System.Windows.Forms.Button btnSelectAll;
         private System.Windows.Forms.CheckBox chkDupSubdirs;
         private System.Windows.Forms.Label lblDupKeep;
@@ -1285,6 +1318,9 @@
         private System.Windows.Forms.Button btnScreenshotsUncheckAll;
         private System.Windows.Forms.Button btnExifCheckAll;
         private System.Windows.Forms.Button btnExifUncheckAll;
+        private System.Windows.Forms.ComboBox cmbExifFilter;
+        private System.Windows.Forms.Label lblExifCount;
+        private System.Windows.Forms.Label lblScreenshotsCount;
     }
 }
 

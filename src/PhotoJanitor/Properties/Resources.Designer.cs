@@ -88,6 +88,15 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        internal static string Close {
+            get {
+                return ResourceManager.GetString("Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Date taken.
         /// </summary>
         internal static string ColumnDateTaken {
@@ -151,6 +160,24 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Search cancelled: only the groups already confirmed are shown..
+        /// </summary>
+        internal static string DupCancelled {
+            get {
+                return ResourceManager.GetString("DupCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search cancelled before any duplicate was confirmed..
+        /// </summary>
+        internal static string DupCancelledNoResults {
+            get {
+                return ResourceManager.GetString("DupCancelledNoResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to (created {0}).
         /// </summary>
         internal static string DupCreated {
@@ -165,6 +192,42 @@ namespace PhotoJanitor.Properties {
         internal static string DupDeleted {
             get {
                 return ResourceManager.GetString("DupDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All files.
+        /// </summary>
+        internal static string DupFileTypeAll {
+            get {
+                return ResourceManager.GetString("DupFileTypeAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Photos.
+        /// </summary>
+        internal static string DupFileTypePhotos {
+            get {
+                return ResourceManager.GetString("DupFileTypePhotos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Photos and videos.
+        /// </summary>
+        internal static string DupFileTypePhotosAndVideos {
+            get {
+                return ResourceManager.GetString("DupFileTypePhotosAndVideos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Videos.
+        /// </summary>
+        internal static string DupFileTypeVideos {
+            get {
+                return ResourceManager.GetString("DupFileTypeVideos", resourceCulture);
             }
         }
         
@@ -264,6 +327,60 @@ namespace PhotoJanitor.Properties {
         internal static string ExifConfirmLocation {
             get {
                 return ResourceManager.GetString("ExifConfirmLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} pictures · {1} checked · {2} without location · {3} without date.
+        /// </summary>
+        internal static string ExifCount {
+            get {
+                return ResourceManager.GetString("ExifCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {4} of {0} pictures · {1} checked · {2} without location · {3} without date.
+        /// </summary>
+        internal static string ExifCountFiltered {
+            get {
+                return ResourceManager.GetString("ExifCountFiltered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All pictures.
+        /// </summary>
+        internal static string ExifFilterAll {
+            get {
+                return ResourceManager.GetString("ExifFilterAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only with location.
+        /// </summary>
+        internal static string ExifFilterWithLocation {
+            get {
+                return ResourceManager.GetString("ExifFilterWithLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only without date.
+        /// </summary>
+        internal static string ExifFilterWithoutDate {
+            get {
+                return ResourceManager.GetString("ExifFilterWithoutDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only without location.
+        /// </summary>
+        internal static string ExifFilterWithoutLocation {
+            get {
+                return ResourceManager.GetString("ExifFilterWithoutLocation", resourceCulture);
             }
         }
         
@@ -435,6 +552,15 @@ namespace PhotoJanitor.Properties {
         internal static string FavoriteTitle {
             get {
                 return ResourceManager.GetString("FavoriteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files that could not be read: {0}.
+        /// </summary>
+        internal static string FilesNotRead {
+            get {
+                return ResourceManager.GetString("FilesNotRead", resourceCulture);
             }
         }
         
@@ -691,11 +817,29 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Comparing {0} of {1}.
+        ///   Looks up a localized string similar to Step 2 of 2: reading {0} of {1}.
         /// </summary>
-        internal static string ProgressDuplicates {
+        internal static string ProgressDupRead {
             get {
-                return ResourceManager.GetString("ProgressDuplicates", resourceCulture);
+                return ResourceManager.GetString("ProgressDupRead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Step 1 of 2: comparing {0} of {1}.
+        /// </summary>
+        internal static string ProgressDupSample {
+            get {
+                return ResourceManager.GetString("ProgressDupSample", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1}/s · {2} left.
+        /// </summary>
+        internal static string ProgressDupSpeed {
+            get {
+                return ResourceManager.GetString("ProgressDupSpeed", resourceCulture);
             }
         }
         
@@ -790,6 +934,15 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} screenshots · {1} checked.
+        /// </summary>
+        internal static string ScreenshotsCount {
+            get {
+                return ResourceManager.GetString("ScreenshotsCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} files moved to {1}. Errors: {2}..
         /// </summary>
         internal static string ScreenshotsMoved {
@@ -808,7 +961,7 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} files processed ({1} screenshots separated). Errors: {2}. See the log for details..
+        ///   Looks up a localized string similar to {0} files processed ({1} screenshots separated). Errors: {2}..
         /// </summary>
         internal static string SortCompleted {
             get {
@@ -831,6 +984,15 @@ namespace PhotoJanitor.Properties {
         internal static string UncheckAll {
             get {
                 return ResourceManager.GetString("UncheckAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View log.
+        /// </summary>
+        internal static string ViewLog {
+            get {
+                return ResourceManager.GetString("ViewLog", resourceCulture);
             }
         }
     }

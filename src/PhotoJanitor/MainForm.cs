@@ -8,7 +8,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -44,7 +43,7 @@ namespace PhotoJanitor
         {
             public int Processed;
             public int Screenshots;
-            public int Errors;
+            public readonly List<FileError> Errors = new List<FileError>();
         }
 
         private class ScreenshotSearch
@@ -58,8 +57,8 @@ namespace PhotoJanitor
         public MainForm()
         {
             InitializeComponent();
-            txtSrcFolder.Text = ConfigurationManager.AppSettings["DefaultSrcFolder"];
-            txtDestFolder.Text = ConfigurationManager.AppSettings["DefaultDestFolder"];
+            cmbSrcFolder.Text = ConfigurationManager.AppSettings["DefaultSrcFolder"];
+            cmbDestFolder.Text = ConfigurationManager.AppSettings["DefaultDestFolder"];
             CultureChanged += (s, e) => UpdateColumnHeaders();
             UpdateColumnHeaders();
             AddListCommands(lvScreenshots);
@@ -69,6 +68,8 @@ namespace PhotoJanitor
             lvScreenshots.Resize += (s, e) => FillFirstColumn(lvScreenshots);
             lvScreenshots.SelectedIndexChanged += (s, e) => UpdateScreenshotPreview();
             lvExif.Resize += (s, e) => FillFirstColumn(lvExif);
+            AddListSortingAndCounters();
+            AddFolderDragAndDrop();
             _frmProgBar.CancelRequested += (s, e) =>
             {
                 foreach (var worker in new[] { backGroundWorkerFileProcessing, backGroundWDupFiles, backGroundWDeleteDups, backGroundWScreenshots, backGroundWMoveScreenshots, backGroundWExifLoad, backGroundWExifApply })
@@ -155,16 +156,32 @@ namespace PhotoJanitor
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
+        /// <summary>
+        /// The summary of an operation, with the list of the files that failed if there are any.
+        /// </summary>
+        private void ShowResult(string summary, List<FileError> errors)
+        {
+            if (errors.Count == 0)
+            {
+                MessageBox.Show(summary, Text);
+                return;
+            }
+            using (var form = new ErrorsForm(Text, summary, errors, GetString))
+            {
+                form.ShowDialog(this);
+            }
+        }
+
         #region Sort and Renaming
 
         private void btnStart_Click(object sender, EventArgs e)
         {
-            if (!Directory.Exists(txtSrcFolder.Text))
+            if (!Directory.Exists(cmbSrcFolder.Text))
             {
                 MessageBox.Show(GetString("PathNotExist"));
                 return;
             }
-            if (string.IsNullOrWhiteSpace(txtDestFolder.Text))
+            if (string.IsNullOrWhiteSpace(cmbDestFolder.Text))
             {
                 MessageBox.Show(GetString("DestFolderRequired"));
                 return;
@@ -173,8 +190,8 @@ namespace PhotoJanitor
             // The worker runs in another thread, so the options are read from the controls here
             var options = new SortOptions
             {
-                SourceFolder = txtSrcFolder.Text,
-                DestFolder = txtDestFolder.Text,
+                SourceFolder = cmbSrcFolder.Text,
+                DestFolder = cmbDestFolder.Text,
                 IsPictures = rdbPictures.Checked,
                 Extensions = GetConfiguredExtensions(rdbPictures.Checked ? "ImageExtensions" : "VideoExtensions"),
                 IncludeSubdirectories = chkIncludeSubdirectories.Checked,
@@ -184,6 +201,8 @@ namespace PhotoJanitor
                 SeparateScreenshots = rdbPictures.Checked && chkSeparateScreenshots.Checked
             };
 
+            RememberFolder(cmbSrcFolder);
+            RememberFolder(cmbDestFolder);
             btnStart.Enabled = false;
             backGroundWorkerFileProcessing.RunWorkerAsync(options);
             ShowProgressDialog();
@@ -191,18 +210,12 @@ namespace PhotoJanitor
 
         private void btnSelectFolder_Click(object sender, EventArgs e)
         {
-            if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
-            {
-                txtSrcFolder.Text = folderBrowserDialog1.SelectedPath;
-            }
+            SelectFolder(cmbSrcFolder);
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
-            {
-                txtDestFolder.Text = folderBrowserDialog1.SelectedPath;
-            }
+            SelectFolder(cmbDestFolder);
         }
 
         internal static DateTime GetDateTimeFromFile(FileInfo file)
@@ -309,7 +322,7 @@ namespace PhotoJanitor
                 }
                 catch (Exception ex)
                 {
-                    result.Errors++;
+                    result.Errors.Add(new FileError(file.FullName, ex.Message));
                     Log.Error($"Error processing {file.FullName}", ex);
                 }
             }
@@ -332,7 +345,8 @@ namespace PhotoJanitor
             }
 
             var result = (SortResult) e.Result;
-            MessageBox.Show(string.Format(GetString("SortCompleted"), result.Processed, result.Screenshots, result.Errors));
+            ShowResult(string.Format(GetString("SortCompleted"), result.Processed, result.Screenshots, result.Errors.Count),
+                result.Errors);
         }
 
         private void myBGWorker_DoWork(object sender, DoWorkEventArgs e)
@@ -381,20 +395,27 @@ namespace PhotoJanitor
         {
             public bool DatesChanged;
             public readonly List<ExifPhoto> Updated = new List<ExifPhoto>();
-            public int Errors;
+            public readonly List<FileError> Errors = new List<FileError>();
+        }
+
+        private class ExifLoadResult
+        {
+            public readonly List<ExifPhoto> Photos = new List<ExifPhoto>();
+            public readonly List<FileError> Errors = new List<FileError>();
         }
 
         private void btnLoadExif_Click(object sender, EventArgs e)
         {
-            if (!Directory.Exists(txtSrcFolder.Text))
+            if (!Directory.Exists(cmbSrcFolder.Text))
             {
                 MessageBox.Show(GetString("PathNotExist"));
                 return;
             }
 
-            lvExif.Items.Clear();
-            UpdateExifReference();
-            backGroundWExifLoad.RunWorkerAsync(Tuple.Create(txtSrcFolder.Text, chkExifSubdirs.Checked));
+            RememberFolder(cmbSrcFolder);
+            _exifItems.Clear();
+            ShowExifItems();
+            backGroundWExifLoad.RunWorkerAsync(Tuple.Create(cmbSrcFolder.Text, chkExifSubdirs.Checked));
             ShowProgressDialog();
         }
 
@@ -405,7 +426,7 @@ namespace PhotoJanitor
             // Only JPG and PNG pictures can be modified without recompressing them
             var files = GetFiles(args.Item1, new[] { "jpg", "jpeg", "png" }, args.Item2);
 
-            var photos = new List<ExifPhoto>();
+            var result = new ExifLoadResult();
             for (var i = 0; i < files.Count && !backGroundWExifLoad.CancellationPending; i++)
             {
                 backGroundWExifLoad.ReportProgress((i + 1) * 100 / files.Count, Tuple.Create(
@@ -413,14 +434,15 @@ namespace PhotoJanitor
                     GetRelativePath(args.Item1, files[i].FullName)));
                 try
                 {
-                    photos.Add(ExifEditor.Read(files[i].FullName));
+                    result.Photos.Add(ExifEditor.Read(files[i].FullName));
                 }
                 catch (Exception ex)
                 {
                     Log.Error($"Could not read the EXIF of {files[i].FullName}", ex);
+                    result.Errors.Add(new FileError(files[i].FullName, ex.Message));
                 }
             }
-            e.Result = photos;
+            e.Result = result;
         }
 
         private void backGroundWExifLoad_ProgressChanged(object sender, ProgressChangedEventArgs e)
@@ -438,18 +460,17 @@ namespace PhotoJanitor
                 return;
             }
 
-            var photos = (List<ExifPhoto>) e.Result;
-            if (photos.Count == 0)
+            var result = (ExifLoadResult) e.Result;
+            if (result.Photos.Count == 0 && result.Errors.Count == 0)
             {
-                MessageBox.Show(string.Format(GetString("MesDialogNoFiles"), txtSrcFolder.Text));
+                MessageBox.Show(string.Format(GetString("MesDialogNoFiles"), cmbSrcFolder.Text));
                 return;
             }
 
-            lvExif.BeginUpdate();
             // Sorted by date, so the pictures of the same camera and day stay together
-            foreach (var photo in photos.OrderBy(p => p.DateTaken ?? DateTime.MaxValue).ThenBy(p => p.Path))
+            foreach (var photo in result.Photos.OrderBy(p => p.DateTaken ?? DateTime.MaxValue).ThenBy(p => p.Path))
             {
-                var item = new ListViewItem(GetRelativePath(txtSrcFolder.Text, photo.Path))
+                var item = new ListViewItem(GetRelativePath(cmbSrcFolder.Text, photo.Path))
                 {
                     ToolTipText = photo.Path
                 };
@@ -458,9 +479,14 @@ namespace PhotoJanitor
                 item.SubItems.Add(string.Empty);
                 SetExifItem(item, photo);
                 item.Checked = true;
-                lvExif.Items.Add(item);
+                _exifItems.Add(item);
             }
-            lvExif.EndUpdate();
+            ShowExifItems();
+
+            if (result.Errors.Count > 0)
+            {
+                ShowResult(string.Format(GetString("FilesNotRead"), result.Errors.Count), result.Errors);
+            }
         }
 
         private void SetExifItem(ListViewItem item, ExifPhoto photo)
@@ -522,11 +548,13 @@ namespace PhotoJanitor
                 lblExifReference.Text = string.Format(GetString("ExifReferenceNoDate"), Path.GetFileName(reference.Path));
             }
 
-            // The real date starts as the current one, so the offset is zero until the user changes it
-            if (hasDate)
+            // The real date starts as the current one, so the offset is zero until the user changes it. It is kept
+            // while the reference is the same picture, e.g. after filtering or sorting the list
+            if (hasDate && !ReferenceEquals(reference, _exifReference))
             {
                 dtpExifCorrectDate.Value = reference.DateTaken.Value;
             }
+            _exifReference = reference;
             dtpExifCorrectDate.Enabled = hasDate;
             btnExifApplyDate.Enabled = hasDate;
             previewExif.ShowFile(reference?.Path);
@@ -571,7 +599,11 @@ namespace PhotoJanitor
 
         private void lvExif_ItemChecked(object sender, ItemCheckedEventArgs e)
         {
-            UpdateExifNewDate(e.Item);
+            // All the rows are updated at once after filling the list
+            if (!_fillingList)
+            {
+                UpdateExifNewDate(e.Item);
+            }
         }
 
         private void dtpExifCorrectDate_ValueChanged(object sender, EventArgs e)
@@ -610,6 +642,10 @@ namespace PhotoJanitor
 
         private void ExifLocation_DragDrop(object sender, DragEventArgs e)
         {
+            if (UseDroppedFolder(e))
+            {
+                return;
+            }
             var files = e.Data.GetData(DataFormats.FileDrop) as string[];
             if (files != null && files.Length > 0)
             {
@@ -910,7 +946,7 @@ namespace PhotoJanitor
                 }
                 catch (Exception ex)
                 {
-                    result.Errors++;
+                    result.Errors.Add(new FileError(path, ex.Message));
                     Log.Error($"Could not update the EXIF of {path}", ex);
                 }
             }
@@ -935,7 +971,7 @@ namespace PhotoJanitor
             var result = (ExifUpdateResult) e.Result;
             var updated = result.Updated.ToDictionary(p => p.Path, StringComparer.OrdinalIgnoreCase);
             lvExif.BeginUpdate();
-            foreach (ListViewItem item in lvExif.Items)
+            foreach (var item in _exifItems)
             {
                 if (updated.TryGetValue(((ExifPhoto) item.Tag).Path, out var photo))
                 {
@@ -949,8 +985,9 @@ namespace PhotoJanitor
                 // The reference now has the corrected date, so the offset goes back to zero
                 UpdateExifReference();
             }
+            UpdateCounts();
 
-            MessageBox.Show(string.Format(GetString("ExifCompleted"), result.Updated.Count, result.Errors));
+            ShowResult(string.Format(GetString("ExifCompleted"), result.Updated.Count, result.Errors.Count), result.Errors);
         }
 
         #endregion
@@ -1067,10 +1104,7 @@ namespace PhotoJanitor
 
         private void btnDupKeepFolder_Click(object sender, EventArgs e)
         {
-            if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
-            {
-                txtDupKeepFolder.Text = folderBrowserDialog1.SelectedPath;
-            }
+            SelectFolder(txtDupKeepFolder);
         }
 
         private void btnDupUncheckAll_Click(object sender, EventArgs e)
@@ -1170,34 +1204,73 @@ namespace PhotoJanitor
             cmbDupKeep.SelectedIndex = selected;
         }
 
+        /// <summary>
+        /// Fills the file types in the current language, keeping the selected one.
+        /// </summary>
+        private void UpdateDupFileTypes()
+        {
+            var selected = Math.Max(cmbDupFileType.SelectedIndex, 0);
+            cmbDupFileType.Items.Clear();
+            foreach (DuplicateFileType type in Enum.GetValues(typeof(DuplicateFileType)))
+            {
+                cmbDupFileType.Items.Add(GetString("DupFileType" + type));
+            }
+            cmbDupFileType.SelectedIndex = selected;
+        }
+
         #endregion
 
         #region Duplicate Finder
+
+        private class DupSearch
+        {
+            public string Folder;
+            public string[] Extensions;
+            public bool IncludeSubdirectories;
+        }
+
+        private class DupSearchResult
+        {
+            public List<DupFile> Groups;
+            public readonly List<FileError> Errors = new List<FileError>();
+            public bool Cancelled;
+        }
+
+        // Null means every file
+        private static string[] GetDupExtensions(DuplicateFileType type)
+        {
+            switch (type)
+            {
+                case DuplicateFileType.Photos:
+                    return GetConfiguredExtensions("ImageExtensions");
+                case DuplicateFileType.Videos:
+                    return GetConfiguredExtensions("VideoExtensions");
+                case DuplicateFileType.PhotosAndVideos:
+                    return GetConfiguredExtensions("ImageExtensions").Concat(GetConfiguredExtensions("VideoExtensions")).ToArray();
+                default:
+                    return null;
+            }
+        }
 
         private void btnFindDuplicates_Click(object sender, EventArgs e)
         {
             tvDups.Nodes.Clear();
             UpdateDupSummary();
             UpdateDupPreview();
-            if (Directory.Exists(txtSrcFolder.Text))
-            {
-                backGroundWDupFiles.RunWorkerAsync(Tuple.Create(txtSrcFolder.Text, txtSearchPattern.Text, chkDupSubdirs.Checked));
-                ShowProgressDialog();
-            }
-            else
+            if (!Directory.Exists(cmbSrcFolder.Text))
             {
                 MessageBox.Show(GetString("PathNotExist"));
+                return;
             }
-        }
 
-        public static string GetFileHash(string fullPath)
-        {
-            using (var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-            using (var sha1 = SHA1.Create())
+            RememberFolder(cmbSrcFolder);
+            backGroundWDupFiles.RunWorkerAsync(new DupSearch
             {
-                // Hex string: decoding the raw bytes as UTF-8 made different hashes look equal
-                return BitConverter.ToString(sha1.ComputeHash(fs));
-            }
+                Folder = cmbSrcFolder.Text,
+                Extensions = GetDupExtensions((DuplicateFileType) Math.Max(cmbDupFileType.SelectedIndex, 0)),
+                IncludeSubdirectories = chkDupSubdirs.Checked
+            });
+            ShowProgressDialog();
         }
 
         private IEnumerable<TreeNode> GetCheckedDuplicates()
@@ -1239,7 +1312,7 @@ namespace PhotoJanitor
         {
             var paths = (List<string>) e.Argument;
             var deleted = new List<string>();
-            var errors = 0;
+            var errors = new List<FileError>();
 
             // The shell (Recycle Bin) must be called from an STA thread, and BackgroundWorker threads are MTA
             var thread = new Thread(() =>
@@ -1268,7 +1341,7 @@ namespace PhotoJanitor
                         }
                         catch (Exception ex)
                         {
-                            errors++;
+                            errors.Add(new FileError(path, ex.Message));
                             Log.Error($"Could not delete {path}", ex);
                         }
                     }
@@ -1296,7 +1369,7 @@ namespace PhotoJanitor
                 return;
             }
 
-            var result = (Tuple<List<string>, int>) e.Result;
+            var result = (Tuple<List<string>, List<FileError>>) e.Result;
             var deleted = new HashSet<string>(result.Item1, StringComparer.OrdinalIgnoreCase);
             tvDups.BeginUpdate();
             foreach (var group in tvDups.Nodes.Cast<TreeNode>().ToList())
@@ -1318,46 +1391,65 @@ namespace PhotoJanitor
             UpdateDupSummary();
             UpdateDupPreview();
 
-            MessageBox.Show(string.Format(GetString("DupDeleted"), deleted.Count, result.Item2));
+            ShowResult(string.Format(GetString("DupDeleted"), deleted.Count, result.Item2.Count), result.Item2);
         }
 
         private void backGroundWDupFiles_DoWork(object sender, DoWorkEventArgs e)
         {
-            var args = (Tuple<string, string, bool>) e.Argument;
-            ReportSearchingFiles(backGroundWDupFiles, args.Item1);
-            var files = new DirectoryInfo(args.Item1).GetFiles(args.Item2,
-                args.Item3 ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
+            var search = (DupSearch) e.Argument;
+            var result = new DupSearchResult();
+            Func<bool> cancel = () => backGroundWDupFiles.CancellationPending;
+            ReportSearchingFiles(backGroundWDupFiles, search.Folder);
+            var files = DuplicateFinder.GetFiles(search.Folder, search.Extensions, search.IncludeSubdirectories, cancel);
 
-            // Only files with the same size can be identical, the rest do not need to be hashed
-            var candidates = files.GroupBy(f => f.Length)
-                .Where(g => g.Count() > 1)
-                .SelectMany(g => g)
-                .ToList();
-
-            var lFileHashes = new List<FileHash>();
-            for (var j = 0; j < candidates.Count && !backGroundWDupFiles.CancellationPending; j++)
+            var step = 0;
+            var sinceStep = new Stopwatch();
+            var sinceReport = new Stopwatch();
+            result.Groups = DuplicateFinder.Find(files, progress =>
             {
-                backGroundWDupFiles.ReportProgress((j + 1) * 100 / candidates.Count, Tuple.Create(
-                    string.Format(GetString("ProgressDuplicates"), j + 1, candidates.Count),
-                    GetRelativePath(args.Item1, candidates[j].FullName)));
-                try
+                if (progress.Step != step)
                 {
-                    lFileHashes.Add(new FileHash
-                    {
-                        FileInfo = candidates[j],
-                        HashSha1 = candidates[j].Length + "-" + GetFileHash(candidates[j].FullName)
-                    });
+                    step = progress.Step;
+                    sinceStep.Restart();
                 }
-                catch (Exception ex)
+                else if (sinceReport.ElapsedMilliseconds < 250)
                 {
-                    Log.Error($"Could not read {candidates[j].FullName}", ex);
+                    return;
                 }
+                sinceReport.Restart();
+                var status = GetDupStatus(progress, sinceStep.Elapsed, out var percentage);
+                backGroundWDupFiles.ReportProgress(percentage,
+                    Tuple.Create(status, GetRelativePath(search.Folder, progress.File)));
+            }, cancel, result.Errors);
+
+            // e.Cancel is not set: the groups already confirmed are shown
+            result.Cancelled = backGroundWDupFiles.CancellationPending;
+            e.Result = result;
+        }
+
+        /// <summary>
+        /// The first step advances by files and the second one, which reads them, by bytes.
+        /// </summary>
+        private string GetDupStatus(DuplicateProgress progress, TimeSpan elapsed, out int percentage)
+        {
+            var current = Math.Min(progress.FilesDone + 1, progress.FilesTotal);
+            if (progress.Step == 1)
+            {
+                percentage = progress.FilesTotal == 0 ? 0 : Math.Min(100, progress.FilesDone * 100 / progress.FilesTotal);
+                return string.Format(GetString("ProgressDupSample"), current, progress.FilesTotal);
             }
 
-            e.Result = lFileHashes.GroupBy(f => f.HashSha1)
-                .Select(g => new DupFile { HashSha1 = g.Key, FilesInfos = g.Select(z => z.FileInfo).ToList() })
-                .Where(z => z.FilesInfos.Count > 1)
-                .ToList();
+            percentage = progress.BytesTotal == 0 ? 0 : (int) Math.Min(100, progress.BytesDone * 100 / progress.BytesTotal);
+            var status = string.Format(GetString("ProgressDupRead"), current, progress.FilesTotal);
+            // The speed of the first seconds says little about the time left
+            if (elapsed.TotalSeconds < 3 || progress.BytesDone == 0)
+            {
+                return status;
+            }
+            var bytesPerSecond = progress.BytesDone / elapsed.TotalSeconds;
+            var left = TimeSpan.FromSeconds(Math.Max(0, progress.BytesTotal - progress.BytesDone) / bytesPerSecond);
+            return string.Format(GetString("ProgressDupSpeed"), status,
+                DuplicateKeeper.FormatSize((long) bytesPerSecond, Culture), DuplicateFinder.FormatDuration(left));
         }
 
         private void backGroundWDupFiles_ProgressChanged(object sender, ProgressChangedEventArgs e)
@@ -1375,10 +1467,11 @@ namespace PhotoJanitor
                 return;
             }
 
-            var dupFiles = (List<DupFile>) e.Result;
+            var result = (DupSearchResult) e.Result;
+            var dupFiles = result.Groups;
             if (dupFiles.Count == 0)
             {
-                MessageBox.Show(GetString("DupNoneFound"));
+                ShowResult(GetString(result.Cancelled ? "DupCancelledNoResults" : "DupNoneFound"), result.Errors);
                 return;
             }
 
@@ -1391,7 +1484,7 @@ namespace PhotoJanitor
                 foreach (var file in dupFile.FilesInfos)
                 {
                     // The creation date tells the original from the copies (the modified date is the same in all)
-                    var node = group.Nodes.Add(GetRelativePath(txtSrcFolder.Text, file.FullName) + "   " +
+                    var node = group.Nodes.Add(GetRelativePath(cmbSrcFolder.Text, file.FullName) + "   " +
                         string.Format(GetString("DupCreated"), file.CreationTime.ToString("yyyy-MM-dd HH:mm")));
                     node.Tag = file;
                     node.ToolTipText = file.FullName;
@@ -1402,6 +1495,15 @@ namespace PhotoJanitor
             tvDups.ExpandAll();
             tvDups.EndUpdate();
             UpdateDupSummary();
+
+            if (result.Cancelled)
+            {
+                ShowResult(GetString("DupCancelled"), result.Errors);
+            }
+            else if (result.Errors.Count > 0)
+            {
+                ShowResult(string.Format(GetString("FilesNotRead"), result.Errors.Count), result.Errors);
+            }
         }
 
         /// <summary>
@@ -1457,13 +1559,7 @@ namespace PhotoJanitor
 
         private void UpdateColumnHeaders()
         {
-            colScreenshotFile.Text = GetString("ColumnFile");
-            colScreenshotReason.Text = GetString("ColumnReason");
-            colScreenshotLocation.Text = GetString("ColumnLocation");
-            colExifFile.Text = GetString("ColumnFile");
-            colExifDate.Text = GetString("ColumnDateTaken");
-            colExifNewDate.Text = GetString("ColumnNewDate");
-            colExifLocation.Text = GetString("ColumnLocation");
+            SetColumnHeaders();
             if (lvExif.Items.Count == 0)
             {
                 lblExifReference.Text = GetString("ExifSelectReference");
@@ -1474,6 +1570,9 @@ namespace PhotoJanitor
             toolTip.SetToolTip(btnExifDeleteFavorite, GetString("FavoriteDeleteTooltip"));
             toolTip.SetToolTip(cmbExifFavorites, string.Format(GetString("FavoritesFileTooltip"), FavoriteLocations.DefaultPath));
             UpdateDupKeepRules();
+            UpdateDupFileTypes();
+            UpdateExifFilters();
+            UpdateCounts();
             UpdateDupSummary();
             foreach (TreeNode group in tvDups.Nodes)
             {
@@ -1511,31 +1610,37 @@ namespace PhotoJanitor
 
         private void btnSelectScreenshotsFolder_Click(object sender, EventArgs e)
         {
-            if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
-            {
-                txtScreenshotsFolder.Text = folderBrowserDialog1.SelectedPath;
-            }
+            SelectFolder(txtScreenshotsFolder);
+        }
+
+        // Source folder of the screenshots listed, which can no longer be the one of the box when they are moved
+        private string _screenshotsSource;
+
+        private string GetScreenshotsFolder()
+        {
+            return string.IsNullOrWhiteSpace(txtScreenshotsFolder.Text)
+                ? Path.Combine(_screenshotsSource, ScreenshotsFolderName)
+                : txtScreenshotsFolder.Text;
         }
 
         private void btnFindScreenshots_Click(object sender, EventArgs e)
         {
-            if (!Directory.Exists(txtSrcFolder.Text))
+            if (!Directory.Exists(cmbSrcFolder.Text))
             {
                 MessageBox.Show(GetString("PathNotExist"));
                 return;
             }
-            if (string.IsNullOrWhiteSpace(txtScreenshotsFolder.Text))
-            {
-                txtScreenshotsFolder.Text = Path.Combine(txtSrcFolder.Text, ScreenshotsFolderName);
-            }
 
+            RememberFolder(cmbSrcFolder);
+            _screenshotsSource = cmbSrcFolder.Text;
             lvScreenshots.Items.Clear();
+            UpdateCounts();
             UpdateScreenshotPreview();
             btnFindScreenshots.Enabled = false;
             backGroundWScreenshots.RunWorkerAsync(new ScreenshotSearch
             {
-                SourceFolder = txtSrcFolder.Text,
-                ScreenshotsFolder = txtScreenshotsFolder.Text,
+                SourceFolder = _screenshotsSource,
+                ScreenshotsFolder = GetScreenshotsFolder(),
                 Extensions = GetConfiguredExtensions("ImageExtensions"),
                 IncludeSubdirectories = chkScreenshotsSubdirs.Checked
             });
@@ -1586,17 +1691,17 @@ namespace PhotoJanitor
             var found = (List<Tuple<FileInfo, ScreenshotMatch>>) e.Result;
             if (found.Count == 0)
             {
-                MessageBox.Show(string.Format(GetString("ScreenshotsNoneFound"), txtSrcFolder.Text));
+                MessageBox.Show(string.Format(GetString("ScreenshotsNoneFound"), _screenshotsSource));
                 return;
             }
 
-            lvScreenshots.BeginUpdate();
+            var items = new List<ListViewItem>();
             foreach (var screenshot in found)
             {
                 // The path relative to the source folder keeps the file name visible; the full path is in Tag
                 var file = screenshot.Item1;
                 var match = screenshot.Item2;
-                var item = new ListViewItem(GetRelativePath(txtSrcFolder.Text, file.FullName))
+                var item = new ListViewItem(GetRelativePath(_screenshotsSource, file.FullName))
                 {
                     Tag = file.FullName,
                     ToolTipText = file.FullName,
@@ -1607,20 +1712,20 @@ namespace PhotoJanitor
                 item.SubItems.Add(match.HasLocation
                     ? ExifEditor.FormatCoordinates(match.Latitude.Value, match.Longitude.Value)
                     : "-");
-                lvScreenshots.Items.Add(item);
+                items.Add(item);
             }
-            lvScreenshots.EndUpdate();
+            FillList(lvScreenshots, items.ToArray());
         }
 
         private void btnMoveScreenshots_Click(object sender, EventArgs e)
         {
             var selected = lvScreenshots.CheckedItems.Cast<ListViewItem>().Select(i => (string) i.Tag).ToList();
-            if (selected.Count == 0 || string.IsNullOrWhiteSpace(txtScreenshotsFolder.Text))
+            if (selected.Count == 0)
             {
                 return;
             }
 
-            var destination = txtScreenshotsFolder.Text;
+            var destination = GetScreenshotsFolder();
             if (MessageBox.Show(string.Format(GetString("ScreenshotsConfirmMove"), selected.Count, destination), Text,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             {
@@ -1639,7 +1744,7 @@ namespace PhotoJanitor
             Directory.CreateDirectory(destination);
 
             var moved = new List<string>();
-            var errors = 0;
+            var errors = new List<FileError>();
             for (var i = 0; i < files.Count && !backGroundWMoveScreenshots.CancellationPending; i++)
             {
                 var source = files[i];
@@ -1655,7 +1760,7 @@ namespace PhotoJanitor
                 }
                 catch (Exception ex)
                 {
-                    errors++;
+                    errors.Add(new FileError(source, ex.Message));
                     Log.Error($"Could not move {source}", ex);
                 }
             }
@@ -1677,7 +1782,7 @@ namespace PhotoJanitor
                 return;
             }
 
-            var result = (Tuple<string, List<string>, int>) e.Result;
+            var result = (Tuple<string, List<string>, List<FileError>>) e.Result;
             var moved = new HashSet<string>(result.Item2, StringComparer.OrdinalIgnoreCase);
             // Removing the rows one by one repaints the list each time, which is very slow with many files
             lvScreenshots.BeginUpdate();
@@ -1687,8 +1792,9 @@ namespace PhotoJanitor
             }
             lvScreenshots.EndUpdate();
             UpdateScreenshotPreview();
+            UpdateCounts();
 
-            MessageBox.Show(string.Format(GetString("ScreenshotsMoved"), moved.Count, result.Item1, result.Item3));
+            ShowResult(string.Format(GetString("ScreenshotsMoved"), moved.Count, result.Item1, result.Item3.Count), result.Item3);
         }
 
         private void lvScreenshots_DoubleClick(object sender, EventArgs e)

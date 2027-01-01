@@ -27,8 +27,14 @@ namespace PhotoJanitor
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            var mainFrm = new MainForm();
-            mainFrm.GlobalUICulture = new CultureInfo(ConfigurationManager.AppSettings["DefaultCultureInfo"]);
+            var settings = UserSettings.Load(UserSettings.DefaultPath);
+            var mainFrm = new MainForm { Settings = settings };
+            var language = settings.Get("Language");
+            if (language != "es-ES" && language != "en-US")
+            {
+                language = ConfigurationManager.AppSettings["DefaultCultureInfo"];
+            }
+            mainFrm.GlobalUICulture = new CultureInfo(language);
             Application.Run(mainFrm);
         }
     }

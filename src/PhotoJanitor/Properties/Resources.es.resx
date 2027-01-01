@@ -118,25 +118,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutMessage" xml:space="preserve">
-    <value>PhotoJanitor (antes Media Manager) es un programa gratuito y de codigo abierto para ordenar, renombrar y limpiar tus colecciones de fotos.
+    <value>PhotoJanitor (antes Media Manager) es un programa gratuito y de código abierto para ordenar, renombrar y limpiar tus colecciones de fotos.
 
 La herramienta fue publicada por primera vez por Rodrigo Garcia en 2015, y desde entonces ha recibido muchas mejoras.
 
-Organiza tus fotos en carpetas por el año y mes en que fueron hechas, corrige su fecha y ubicacion EXIF, detecta duplicados y separa las capturas de pantalla.
+Organiza tus fotos en carpetas por el año y mes en que fueron hechas, corrige su fecha y ubicación EXIF, detecta duplicados y separa las capturas de pantalla.
 
-Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
+Licencia MIT. Código fuente: https://github.com/rodpedja/PhotoJanitor</value>
   </data>
   <data name="MesDialogExifDateModification" xml:space="preserve">
-    <value>Se aplicara un desfase de {0} a {1} fotos. Se modificaran los ficheros originales. Desea continuar?</value>
+    <value>Se aplicará un desfase de {0} a {1} fotos. Se modificarán los ficheros originales. ¿Desea continuar?</value>
   </data>
   <data name="MesDialogNoFiles" xml:space="preserve">
-    <value>No se encontraron ficheros con la extension .jpg en la carpeta {0}</value>
+    <value>No se encontraron ficheros con la extensión .jpg en la carpeta {0}</value>
   </data>
   <data name="PathNotExist" xml:space="preserve">
     <value>La ruta especificada no existe</value>
   </data>
   <data name="TitleExifDateConfirmation" xml:space="preserve">
-    <value>Confirmacion Cambio de Fecha Exif</value>
+    <value>Confirmación Cambio de Fecha Exif</value>
   </data>
   <data name="DestFolderRequired" xml:space="preserve">
     <value>Selecciona una carpeta de destino</value>
@@ -145,16 +145,16 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Se produjo un error: {0}</value>
   </data>
   <data name="SortCompleted" xml:space="preserve">
-    <value>{0} ficheros procesados ({1} capturas de pantalla separadas). Errores: {2}. Consulta el log para mas detalles.</value>
+    <value>{0} ficheros procesados ({1} capturas de pantalla separadas). Errores: {2}.</value>
   </data>
   <data name="ExifCompleted" xml:space="preserve">
     <value>{0} fotos actualizadas. Errores: {1}.</value>
   </data>
   <data name="MesDialogConfirmDelete" xml:space="preserve">
-    <value>Se enviaran {0} ficheros a la Papelera de reciclaje. Desea continuar?</value>
+    <value>Se enviarán {0} ficheros a la Papelera de reciclaje. ¿Desea continuar?</value>
   </data>
   <data name="DupAllCopiesSelected" xml:space="preserve">
-    <value>Estan seleccionadas todas las copias de un fichero. Deja al menos una copia sin seleccionar en cada grupo.</value>
+    <value>Están seleccionadas todas las copias de un fichero. Deja al menos una copia sin seleccionar en cada grupo.</value>
   </data>
   <data name="DupNoneFound" xml:space="preserve">
     <value>No se encontraron duplicados</value>
@@ -163,7 +163,7 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>No se encontraron capturas de pantalla en {0}</value>
   </data>
   <data name="ScreenshotsConfirmMove" xml:space="preserve">
-    <value>Se moveran {0} ficheros a {1}. Desea continuar?</value>
+    <value>Se moverán {0} ficheros a {1}. ¿Desea continuar?</value>
   </data>
   <data name="ScreenshotsMoved" xml:space="preserve">
     <value>{0} ficheros movidos a {1}. Errores: {2}.</value>
@@ -181,7 +181,7 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Metadatos de captura</value>
   </data>
   <data name="ScreenshotReasonScreenFormat" xml:space="preserve">
-    <value>Sin datos de camara, tamaño de pantalla {0} (revisar)</value>
+    <value>Sin datos de cámara, tamaño de pantalla {0} (revisar)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -194,9 +194,6 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
   </data>
   <data name="ProgressSorting" xml:space="preserve">
     <value>Procesando {0} de {1}</value>
-  </data>
-  <data name="ProgressDuplicates" xml:space="preserve">
-    <value>Comparando {0} de {1}</value>
   </data>
   <data name="ProgressScreenshots" xml:space="preserve">
     <value>Comprobando {0} de {1} ({2} capturas encontradas)</value>
@@ -226,10 +223,10 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>No hay nada que cambiar en las fotos marcadas</value>
   </data>
   <data name="InvalidCoordinates" xml:space="preserve">
-    <value>Las coordenadas no son validas. Copialas de Google Maps, por ejemplo: 40.4168, -3.7038</value>
+    <value>Las coordenadas no son válidas. Cópialas de Google Maps, por ejemplo: 40.4168, -3.7038</value>
   </data>
   <data name="ExifConfirmLocation" xml:space="preserve">
-    <value>Se anadira la ubicacion {0} a {1} fotos. Se modificaran los ficheros originales. Desea continuar?</value>
+    <value>Se añadirá la ubicación {0} a {1} fotos. Se modificarán los ficheros originales. ¿Desea continuar?</value>
   </data>
   <data name="ColumnDateTaken" xml:space="preserve">
     <value>Fecha</value>
@@ -238,7 +235,7 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Nueva fecha</value>
   </data>
   <data name="ColumnLocation" xml:space="preserve">
-    <value>Ubicacion</value>
+    <value>Ubicación</value>
   </data>
   <data name="ProgressMovingScreenshots" xml:space="preserve">
     <value>Moviendo {0} de {1}</value>
@@ -259,7 +256,7 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Copiar coordenadas</value>
   </data>
   <data name="MenuUseLocation" xml:space="preserve">
-    <value>Usar esta ubicacion</value>
+    <value>Usar esta ubicación</value>
   </data>
   <data name="MenuShowMap" xml:space="preserve">
     <value>Ver en el mapa</value>
@@ -271,7 +268,7 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Desmarcar todos</value>
   </data>
   <data name="MesDialogConfirmDeletePermanent" xml:space="preserve">
-    <value>Se borraran {0} ficheros. {1} de ellos estan en una carpeta de red o extraible, que no tiene Papelera de reciclaje, asi que se borraran definitivamente. Desea continuar?</value>
+    <value>Se borrarán {0} ficheros. {1} de ellos están en una carpeta de red o extraíble, que no tiene Papelera de reciclaje, así que se borrarán definitivamente. ¿Desea continuar?</value>
   </data>
   <data name="ProgressDeletingDuplicates" xml:space="preserve">
     <value>Borrando {0} de {1}</value>
@@ -289,22 +286,22 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>No se puede mostrar la vista previa</value>
   </data>
   <data name="ExifLocationFrom" xml:space="preserve">
-    <value>Ubicacion de {0}</value>
+    <value>Ubicación de {0}</value>
   </data>
   <data name="ExifPhotoWithoutLocation" xml:space="preserve">
-    <value>{0} no tiene ubicacion GPS</value>
+    <value>{0} no tiene ubicación GPS</value>
   </data>
   <data name="ExifSelectLocationPhoto" xml:space="preserve">
-    <value>Selecciona una foto con ubicacion</value>
+    <value>Selecciona una foto con ubicación</value>
   </data>
   <data name="PictureFilesFilter" xml:space="preserve">
     <value>Fotos|*.jpg;*.jpeg;*.heic;*.heif;*.png;*.tif;*.tiff;*.dng;*.cr2;*.cr3;*.nef;*.arw|Todos los ficheros|*.*</value>
   </data>
   <data name="ExifConfirmDateFromName" xml:space="preserve">
-    <value>Se pondra la fecha del nombre del fichero a {0} fotos sin fecha EXIF. Se modificaran los ficheros originales. Desea continuar?</value>
+    <value>Se pondrá la fecha del nombre del fichero a {0} fotos sin fecha EXIF. Se modificarán los ficheros originales. ¿Desea continuar?</value>
   </data>
   <data name="ExifSomeWithoutDateInName" xml:space="preserve">
-    <value>{0} fotos marcadas sin fecha no tienen la fecha en el nombre y no se cambiaran.</value>
+    <value>{0} fotos marcadas sin fecha no tienen la fecha en el nombre y no se cambiarán.</value>
   </data>
   <data name="ExifNoDateInNames" xml:space="preserve">
     <value>Ninguna de las fotos marcadas sin fecha EXIF tiene la fecha en el nombre</value>
@@ -316,13 +313,13 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>{0} grupos · {1} marcadas · {2} a liberar</value>
   </data>
   <data name="DupKeepOldest" xml:space="preserve">
-    <value>La mas antigua</value>
+    <value>La más antigua</value>
   </data>
   <data name="DupKeepShortestPath" xml:space="preserve">
-    <value>La de ruta mas corta</value>
+    <value>La de ruta más corta</value>
   </data>
   <data name="DupKeepInFolder" xml:space="preserve">
-    <value>La que este en la carpeta:</value>
+    <value>La que esté en la carpeta:</value>
   </data>
   <data name="DupKeepFirstFound" xml:space="preserve">
     <value>La primera encontrada</value>
@@ -337,16 +334,16 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>(creado {0})</value>
   </data>
   <data name="FavoriteTitle" xml:space="preserve">
-    <value>Ubicacion favorita</value>
+    <value>Ubicación favorita</value>
   </data>
   <data name="FavoriteNamePrompt" xml:space="preserve">
     <value>Nombre del lugar (p. ej. Casa):</value>
   </data>
   <data name="FavoriteReplace" xml:space="preserve">
-    <value>Ya hay una favorita llamada {0}. Desea cambiar sus coordenadas?</value>
+    <value>Ya hay una favorita llamada {0}. ¿Desea cambiar sus coordenadas?</value>
   </data>
   <data name="FavoriteDeleteConfirm" xml:space="preserve">
-    <value>Borrar la favorita {0}?</value>
+    <value>¿Borrar la favorita {0}?</value>
   </data>
   <data name="FavoriteSelect" xml:space="preserve">
     <value>Selecciona una favorita de la lista</value>
@@ -379,6 +376,63 @@ Licencia MIT. Codigo fuente: https://github.com/rodpedja/PhotoJanitor</value>
     <value>Tamaño</value>
   </data>
   <data name="PreviewResolution" xml:space="preserve">
-    <value>Resolucion</value>
+    <value>Resolución</value>
+  </data>
+  <data name="DupFileTypePhotos" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="DupFileTypeVideos" xml:space="preserve">
+    <value>Vídeos</value>
+  </data>
+  <data name="DupFileTypePhotosAndVideos" xml:space="preserve">
+    <value>Fotos y vídeos</value>
+  </data>
+  <data name="DupFileTypeAll" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="ProgressDupSample" xml:space="preserve">
+    <value>Paso 1 de 2: comparando {0} de {1}</value>
+  </data>
+  <data name="ProgressDupRead" xml:space="preserve">
+    <value>Paso 2 de 2: leyendo {0} de {1}</value>
+  </data>
+  <data name="ProgressDupSpeed" xml:space="preserve">
+    <value>{0} · {1}/s · quedan {2}</value>
+  </data>
+  <data name="DupCancelled" xml:space="preserve">
+    <value>Búsqueda cancelada: solo se muestran los grupos ya confirmados.</value>
+  </data>
+  <data name="DupCancelledNoResults" xml:space="preserve">
+    <value>Búsqueda cancelada antes de confirmar ningún duplicado.</value>
+  </data>
+  <data name="FilesNotRead" xml:space="preserve">
+    <value>Ficheros que no se pudieron leer: {0}</value>
+  </data>
+  <data name="ViewLog" xml:space="preserve">
+    <value>Ver log</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="ExifFilterAll" xml:space="preserve">
+    <value>Todas las fotos</value>
+  </data>
+  <data name="ExifFilterWithoutLocation" xml:space="preserve">
+    <value>Solo sin ubicación</value>
+  </data>
+  <data name="ExifFilterWithoutDate" xml:space="preserve">
+    <value>Solo sin fecha</value>
+  </data>
+  <data name="ExifFilterWithLocation" xml:space="preserve">
+    <value>Solo con ubicación</value>
+  </data>
+  <data name="ExifCount" xml:space="preserve">
+    <value>{0} fotos · {1} marcadas · {2} sin ubicación · {3} sin fecha</value>
+  </data>
+  <data name="ExifCountFiltered" xml:space="preserve">
+    <value>{4} de {0} fotos · {1} marcadas · {2} sin ubicación · {3} sin fecha</value>
+  </data>
+  <data name="ScreenshotsCount" xml:space="preserve">
+    <value>{0} capturas · {1} marcadas</value>
   </data>
 </root>

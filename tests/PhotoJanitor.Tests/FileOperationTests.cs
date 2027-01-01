@@ -34,7 +34,7 @@ namespace PhotoJanitor.Tests
             File.WriteAllBytes(PathOf("a.bin"), new byte[] { 1, 2, 3 });
             File.WriteAllBytes(PathOf("b.bin"), new byte[] { 1, 2, 4 });
 
-            Assert.AreNotEqual(MainForm.GetFileHash(PathOf("a.bin")), MainForm.GetFileHash(PathOf("b.bin")));
+            Assert.AreNotEqual(DuplicateFinder.ComputeHash(PathOf("a.bin")), DuplicateFinder.ComputeHash(PathOf("b.bin")));
         }
 
         [TestMethod]
@@ -43,7 +43,7 @@ namespace PhotoJanitor.Tests
             File.WriteAllBytes(PathOf("a.bin"), new byte[] { 1, 2, 3 });
             File.WriteAllBytes(PathOf("c.bin"), new byte[] { 1, 2, 3 });
 
-            Assert.AreEqual(MainForm.GetFileHash(PathOf("a.bin")), MainForm.GetFileHash(PathOf("c.bin")));
+            Assert.AreEqual(DuplicateFinder.ComputeHash(PathOf("a.bin")), DuplicateFinder.ComputeHash(PathOf("c.bin")));
         }
 
         [TestMethod]
@@ -53,7 +53,7 @@ namespace PhotoJanitor.Tests
             // so files with different hashes could be reported as duplicates
             File.WriteAllBytes(PathOf("a.bin"), new byte[] { 1, 2, 3 });
 
-            StringAssert.Matches(MainForm.GetFileHash(PathOf("a.bin")), new Regex("^([0-9A-F]{2}-){19}[0-9A-F]{2}$"));
+            StringAssert.Matches(DuplicateFinder.ComputeHash(PathOf("a.bin")), new Regex("^([0-9A-F]{2}-){19}[0-9A-F]{2}$"));
         }
 
         [TestMethod]
