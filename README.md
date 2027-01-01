@@ -19,12 +19,12 @@ Download the zip of the latest version from [Releases](https://github.com/rodped
 Moves or copies pictures and videos from a source folder to a destination folder:
 - Renames each file with the date it was taken (`yyyyMMdd_HHmmss.ext`), read from the EXIF metadata or, if missing, from the file name (`IMG-20190714-WA0001.jpg`, `IMG_20190714_123456.jpg`...) or the file's last write time.
 - Optionally puts the files in `Year\Month` folders.
-- Optionally searches the subfolders of the source folder.
+- Optionally searches the subfolders of the source folder (*Include subfolders*, next to the folder, applies to all the tabs).
 - Optionally puts the screenshots in a separate `Screenshots` folder, so they do not get mixed with the photos.
 - Never overwrites a file: name collisions get a `_01`, `_02`... suffix.
 
 ### Exif Date and Location
-Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality. Pictures edited without a *Software* value (e.g. received by WhatsApp) get `PhotoJanitor <version>` there (shown by Windows as *Program name*), so you know they were edited; the value of phones and cameras is kept.
+Fixes the JPG and PNG pictures of the source folder. Only the metadata is rewritten, so the pictures do not lose quality. HEIC pictures are listed as **read only**: their date and location are shown and can be used as reference or copied to other pictures, but they cannot be changed. Pictures edited without a *Software* value (e.g. received by WhatsApp) get `PhotoJanitor <version>` there (shown by Windows as *Program name*), so you know they were edited; the value of phones and cameras is kept.
 - **Date:** for pictures taken with a camera that had the wrong clock. Select a picture whose real date you know and enter that date; the same offset is applied to all the checked pictures, so they keep their order and the time between them. The list shows the new date of each picture before applying it.
 - **Date from the file name:** pictures received by WhatsApp have no EXIF date, but their name has the day (`IMG-20190714-WA0001.jpg`). *Use the date in the file name* writes it in the checked pictures without date. It also understands the names of Android, Pixel, Samsung, Telegram, Signal and WhatsApp desktop; when the name has no time, the time of the file is used if it is from the same day, otherwise midday.
 - **Location:** adds GPS coordinates to the checked pictures that do not have them (optionally also replacing existing ones). Copy the coordinates from Google Maps (right click on the map), e.g. `40.4168, -3.7038`. Double click a picture in the list to open its location on the map.

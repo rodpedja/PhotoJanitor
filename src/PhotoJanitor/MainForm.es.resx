@@ -173,8 +173,8 @@
   <data name="chkFoldersYearMonth.Text" xml:space="preserve">
     <value>Poner los ficheros en carpetas por año y mes</value>
   </data>
-  <data name="chkIncludeSubdirectories.Text" xml:space="preserve">
-    <value>Incluir subdirectorios al buscar en la carpeta Origen</value>
+  <data name="chkSubdirectories.Text" xml:space="preserve">
+    <value>Incluir subcarpetas</value>
   </data>
   <data name="chkRename.Text" xml:space="preserve">
     <value>Renombrar ficheros con información sobre la fecha</value>
@@ -203,9 +203,6 @@
   <data name="btnSelectScreenshotsFolder.Text" xml:space="preserve">
     <value>Seleccionar carpeta...</value>
   </data>
-  <data name="chkScreenshotsSubdirs.Text" xml:space="preserve">
-    <value>Incluir subcarpetas al buscar en la carpeta origen</value>
-  </data>
   <data name="btnFindScreenshots.Text" xml:space="preserve">
     <value>Buscar capturas</value>
   </data>
@@ -214,9 +211,6 @@
   </data>
   <data name="btnLoadExif.Text" xml:space="preserve">
     <value>Cargar fotos</value>
-  </data>
-  <data name="chkExifSubdirs.Text" xml:space="preserve">
-    <value>Incluir subcarpetas</value>
   </data>
   <data name="gbExifDate.Text" xml:space="preserve">
     <value>Corregir la fecha</value>
@@ -265,9 +259,6 @@
   </data>
   <data name="btnSelectAll.Text" xml:space="preserve">
     <value>Marcar copias</value>
-  </data>
-  <data name="chkDupSubdirs.Text" xml:space="preserve">
-    <value>Incluir subcarpetas</value>
   </data>
   <data name="lblDupKeep.Text" xml:space="preserve">
     <value>Conservar en cada grupo:</value>

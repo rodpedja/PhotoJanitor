@@ -439,6 +439,15 @@ namespace PhotoJanitor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to read-only.
+        /// </summary>
+        internal static string ExifReadOnly {
+            get {
+                return ResourceManager.GetString("ExifReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reference: {0} ({1}).
         /// </summary>
         internal static string ExifReference {

@@ -7,6 +7,7 @@ using ExifLibrary;
 // MetadataExtractor reads more formats than ExifLibrary (HEIC), but it is only used to read
 using GpsDirectory = MetadataExtractor.Formats.Exif.GpsDirectory;
 using ImageMetadataReader = MetadataExtractor.ImageMetadataReader;
+using MetadataDirectories = MetadataExtractor.Formats.Exif;
 
 namespace PhotoJanitor
 {
@@ -21,11 +22,13 @@ namespace PhotoJanitor
         public double? Longitude { get; set; }
 
         public bool HasLocation => Latitude.HasValue && Longitude.HasValue;
+
+        public bool IsReadOnly => ExifEditor.IsReadOnly(Path);
     }
 
     /// <summary>
-    /// Reads and changes the EXIF date and location of JPG pictures. Only the metadata is rewritten:
-    /// the compressed image is copied as it is, so the pictures do not lose quality.
+    /// Reads and changes the EXIF date and location of JPG and PNG pictures; HEIC pictures can only be read.
+    /// Only the metadata is rewritten: the compressed image is copied as it is, so the pictures do not lose quality.
     /// </summary>
     public static class ExifEditor
     {
@@ -38,9 +41,47 @@ namespace PhotoJanitor
         private static readonly Regex CoordinatesPattern = new Regex(
             @"^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$", RegexOptions.CultureInvariant);
 
+        /// <summary>
+        /// ExifLibrary cannot write HEIC pictures.
+        /// </summary>
+        public static bool IsReadOnly(string path)
+        {
+            var extension = Path.GetExtension(path);
+            return string.Equals(extension, ".heic", StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(extension, ".heif", StringComparison.OrdinalIgnoreCase);
+        }
+
         public static ExifPhoto Read(string path)
         {
-            return ToPhoto(Open(path, out _), path);
+            return IsReadOnly(path) ? ReadOnlyFormat(path) : ToPhoto(Open(path, out _), path);
+        }
+
+        private static ExifPhoto ReadOnlyFormat(string path)
+        {
+            var photo = new ExifPhoto { Path = path };
+            var directories = ImageMetadataReader.ReadMetadata(path);
+
+            var taken = directories.OfType<MetadataDirectories.ExifSubIfdDirectory>()
+                .Select(d => GetDate(d, MetadataDirectories.ExifDirectoryBase.TagDateTimeOriginal))
+                .FirstOrDefault(d => d.HasValue);
+            photo.DateTaken = taken ?? directories.OfType<MetadataDirectories.ExifIfd0Directory>()
+                .Select(d => GetDate(d, MetadataDirectories.ExifDirectoryBase.TagDateTime))
+                .FirstOrDefault(d => d.HasValue);
+
+            var gps = directories.OfType<GpsDirectory>().FirstOrDefault();
+            if (gps != null && gps.TryGetGeoLocation(out var location) && !location.IsZero)
+            {
+                photo.Latitude = location.Latitude;
+                photo.Longitude = location.Longitude;
+            }
+            return photo;
+        }
+
+        private static DateTime? GetDate(MetadataExtractor.Directory directory, int tag)
+        {
+            return MetadataExtractor.DirectoryExtensions.TryGetDateTime(directory, tag, out var date)
+                ? date
+                : (DateTime?) null;
         }
 
         private static ExifPhoto ToPhoto(ImageFile file, string path)

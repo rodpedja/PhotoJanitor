@@ -77,7 +77,7 @@ namespace PhotoJanitor.Tests
                     form.GlobalUICulture = new CultureInfo("es-ES");
                     Field<ComboBox>(form, "cmbSrcFolder").Text = @"D:\photos";
                     Field<ComboBox>(form, "cmbDupFileType").SelectedIndex = (int) DuplicateFileType.Videos;
-                    Field<CheckBox>(form, "chkDupSubdirs").Checked = true;
+                    Field<CheckBox>(form, "chkSubdirectories").Checked = false;
                     Field<TabControl>(form, "tabControl1").SelectedIndex = 2;
                     form.SaveSettings();
                 }
@@ -89,7 +89,7 @@ namespace PhotoJanitor.Tests
 
                     Assert.AreEqual(@"D:\photos", Field<ComboBox>(form, "cmbSrcFolder").Text);
                     Assert.AreEqual((int) DuplicateFileType.Videos, Field<ComboBox>(form, "cmbDupFileType").SelectedIndex);
-                    Assert.IsTrue(Field<CheckBox>(form, "chkDupSubdirs").Checked);
+                    Assert.IsFalse(Field<CheckBox>(form, "chkSubdirectories").Checked);
                     Assert.AreEqual(2, Field<TabControl>(form, "tabControl1").SelectedIndex);
                     Assert.AreEqual("es-ES", form.Settings.Get("Language"));
                 }

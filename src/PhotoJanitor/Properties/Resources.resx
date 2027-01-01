@@ -432,6 +432,9 @@ MIT license. Source code: https://github.com/rodpedja/PhotoJanitor</value>
   <data name="ExifCountFiltered" xml:space="preserve">
     <value>{4} of {0} pictures · {1} checked · {2} without location · {3} without date</value>
   </data>
+  <data name="ExifReadOnly" xml:space="preserve">
+    <value>read-only</value>
+  </data>
   <data name="ScreenshotsCount" xml:space="preserve">
     <value>{0} screenshots · {1} checked</value>
   </data>

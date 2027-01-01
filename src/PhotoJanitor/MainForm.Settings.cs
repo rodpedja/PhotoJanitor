@@ -22,12 +22,9 @@ namespace PhotoJanitor
         {
             { "Rename", chkRename },
             { "CopyFiles", chkCopyFiles },
-            { "SortSubdirectories", chkIncludeSubdirectories },
+            { "Subdirectories", chkSubdirectories },
             { "FoldersYearMonth", chkFoldersYearMonth },
-            { "SeparateScreenshots", chkSeparateScreenshots },
-            { "ExifSubdirectories", chkExifSubdirs },
-            { "DupSubdirectories", chkDupSubdirs },
-            { "ScreenshotsSubdirectories", chkScreenshotsSubdirs }
+            { "SeparateScreenshots", chkSeparateScreenshots }
         };
 
         private Dictionary<string, SplitContainer> RememberedSplitters => new Dictionary<string, SplitContainer>

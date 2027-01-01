@@ -42,10 +42,9 @@
             this.rdbVideos = new System.Windows.Forms.RadioButton();
             this.chkFoldersYearMonth = new System.Windows.Forms.CheckBox();
             this.rdbPictures = new System.Windows.Forms.RadioButton();
-            this.chkIncludeSubdirectories = new System.Windows.Forms.CheckBox();
+            this.chkSubdirectories = new System.Windows.Forms.CheckBox();
             this.tabExifDateChange = new System.Windows.Forms.TabPage();
             this.btnLoadExif = new System.Windows.Forms.Button();
-            this.chkExifSubdirs = new System.Windows.Forms.CheckBox();
             this.lvExif = new System.Windows.Forms.ListView();
             this.splitExif = new System.Windows.Forms.SplitContainer();
             this.previewExif = new PhotoJanitor.PreviewPanel();
@@ -81,7 +80,6 @@
             this.btnDeleteDups = new System.Windows.Forms.Button();
             this.tvDups = new System.Windows.Forms.TreeView();
             this.btnFindDuplicates = new System.Windows.Forms.Button();
-            this.chkDupSubdirs = new System.Windows.Forms.CheckBox();
             this.lblDupKeep = new System.Windows.Forms.Label();
             this.cmbDupKeep = new System.Windows.Forms.ComboBox();
             this.txtDupKeepFolder = new System.Windows.Forms.TextBox();
@@ -106,7 +104,6 @@
             this.lblScreenshotsFolder = new System.Windows.Forms.Label();
             this.txtScreenshotsFolder = new System.Windows.Forms.TextBox();
             this.btnSelectScreenshotsFolder = new System.Windows.Forms.Button();
-            this.chkScreenshotsSubdirs = new System.Windows.Forms.CheckBox();
             this.btnFindScreenshots = new System.Windows.Forms.Button();
             this.lvScreenshots = new System.Windows.Forms.ListView();
             this.splitScreenshots = new System.Windows.Forms.SplitContainer();
@@ -150,7 +147,7 @@
             // btnSelectFolderSrc
             // 
             this.btnSelectFolderSrc.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
-            this.btnSelectFolderSrc.Location = new System.Drawing.Point(368, 4);
+            this.btnSelectFolderSrc.Location = new System.Drawing.Point(308, 4);
             this.btnSelectFolderSrc.Margin = new System.Windows.Forms.Padding(2);
             this.btnSelectFolderSrc.Name = "btnSelectFolderSrc";
             this.btnSelectFolderSrc.Size = new System.Drawing.Size(181, 27);
@@ -165,13 +162,26 @@
             this.cmbSrcFolder.Location = new System.Drawing.Point(4, 8);
             this.cmbSrcFolder.Margin = new System.Windows.Forms.Padding(2);
             this.cmbSrcFolder.Name = "cmbSrcFolder";
-            this.cmbSrcFolder.Size = new System.Drawing.Size(361, 21);
+            this.cmbSrcFolder.Size = new System.Drawing.Size(300, 21);
             this.cmbSrcFolder.TabIndex = 1;
             this.cmbSrcFolder.Text = "c:\\temp";
             // 
+            // chkSubdirectories
+            //
+            this.chkSubdirectories.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
+            this.chkSubdirectories.AutoSize = true;
+            this.chkSubdirectories.Checked = true;
+            this.chkSubdirectories.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkSubdirectories.Location = new System.Drawing.Point(497, 10);
+            this.chkSubdirectories.Name = "chkSubdirectories";
+            this.chkSubdirectories.Size = new System.Drawing.Size(115, 17);
+            this.chkSubdirectories.TabIndex = 2;
+            this.chkSubdirectories.Text = "Include subfolders";
+            this.chkSubdirectories.UseVisualStyleBackColor = true;
+            //
             // btnStart
             // 
-            this.btnStart.Location = new System.Drawing.Point(13, 180);
+            this.btnStart.Location = new System.Drawing.Point(13, 159);
             this.btnStart.Margin = new System.Windows.Forms.Padding(2);
             this.btnStart.Name = "btnStart";
             this.btnStart.Size = new System.Drawing.Size(113, 25);
@@ -254,7 +264,6 @@
             this.tabSortRenaming.Controls.Add(this.rdbVideos);
             this.tabSortRenaming.Controls.Add(this.chkFoldersYearMonth);
             this.tabSortRenaming.Controls.Add(this.rdbPictures);
-            this.tabSortRenaming.Controls.Add(this.chkIncludeSubdirectories);
             this.tabSortRenaming.Controls.Add(this.btnStart);
             this.tabSortRenaming.Controls.Add(this.chkCopyFiles);
             this.tabSortRenaming.Controls.Add(this.btnSelectFolderDest);
@@ -284,7 +293,7 @@
             this.chkFoldersYearMonth.AutoSize = true;
             this.chkFoldersYearMonth.Checked = true;
             this.chkFoldersYearMonth.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkFoldersYearMonth.Location = new System.Drawing.Point(13, 130);
+            this.chkFoldersYearMonth.Location = new System.Drawing.Point(13, 109);
             this.chkFoldersYearMonth.Margin = new System.Windows.Forms.Padding(2);
             this.chkFoldersYearMonth.Name = "chkFoldersYearMonth";
             this.chkFoldersYearMonth.Size = new System.Drawing.Size(219, 17);
@@ -304,25 +313,11 @@
             this.rdbPictures.Text = "Pictures";
             this.rdbPictures.UseVisualStyleBackColor = true;
             // 
-            // chkIncludeSubdirectories
-            // 
-            this.chkIncludeSubdirectories.AutoSize = true;
-            this.chkIncludeSubdirectories.Checked = true;
-            this.chkIncludeSubdirectories.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkIncludeSubdirectories.Location = new System.Drawing.Point(13, 109);
-            this.chkIncludeSubdirectories.Margin = new System.Windows.Forms.Padding(2);
-            this.chkIncludeSubdirectories.Name = "chkIncludeSubdirectories";
-            this.chkIncludeSubdirectories.Size = new System.Drawing.Size(302, 17);
-            this.chkIncludeSubdirectories.TabIndex = 10;
-            this.chkIncludeSubdirectories.Text = "Include Subdirectories when searching in the source folder";
-            this.chkIncludeSubdirectories.UseVisualStyleBackColor = true;
-            // 
             // tabExifDateChange
             // 
             this.tabExifDateChange.Controls.Add(this.gbExifLocation);
             this.tabExifDateChange.Controls.Add(this.gbExifDate);
             this.tabExifDateChange.Controls.Add(this.splitExif);
-            this.tabExifDateChange.Controls.Add(this.chkExifSubdirs);
             this.tabExifDateChange.Controls.Add(this.btnExifUncheckAll);
             this.tabExifDateChange.Controls.Add(this.btnExifCheckAll);
             this.tabExifDateChange.Controls.Add(this.btnLoadExif);
@@ -346,18 +341,6 @@
             this.btnLoadExif.Text = "Load Pictures";
             this.btnLoadExif.UseVisualStyleBackColor = true;
             this.btnLoadExif.Click += new System.EventHandler(this.btnLoadExif_Click);
-            //
-            // chkExifSubdirs
-            //
-            this.chkExifSubdirs.AutoSize = true;
-            this.chkExifSubdirs.Checked = true;
-            this.chkExifSubdirs.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkExifSubdirs.Location = new System.Drawing.Point(185, 12);
-            this.chkExifSubdirs.Name = "chkExifSubdirs";
-            this.chkExifSubdirs.Size = new System.Drawing.Size(135, 17);
-            this.chkExifSubdirs.TabIndex = 1;
-            this.chkExifSubdirs.Text = "Include Subdirectories";
-            this.chkExifSubdirs.UseVisualStyleBackColor = true;
             //
             // splitExif
             //
@@ -662,7 +645,7 @@
             //
             this.lblScreenshotsCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.lblScreenshotsCount.AutoEllipsis = true;
-            this.lblScreenshotsCount.Location = new System.Drawing.Point(182, 80);
+            this.lblScreenshotsCount.Location = new System.Drawing.Point(182, 56);
             this.lblScreenshotsCount.Name = "lblScreenshotsCount";
             this.lblScreenshotsCount.Size = new System.Drawing.Size(431, 25);
             this.lblScreenshotsCount.TabIndex = 9;
@@ -695,7 +678,6 @@
             this.tabDupFinder.Controls.Add(this.txtDupKeepFolder);
             this.tabDupFinder.Controls.Add(this.cmbDupKeep);
             this.tabDupFinder.Controls.Add(this.lblDupKeep);
-            this.tabDupFinder.Controls.Add(this.chkDupSubdirs);
             this.tabDupFinder.Controls.Add(this.cmbDupFileType);
             this.tabDupFinder.Controls.Add(this.lblDupFileType);
             this.tabDupFinder.Controls.Add(this.btnFindDuplicates);
@@ -733,18 +715,6 @@
             this.cmbDupFileType.Size = new System.Drawing.Size(110, 21);
             this.cmbDupFileType.TabIndex = 2;
             this.cmbDupFileType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            //
-            // chkDupSubdirs
-            //
-            this.chkDupSubdirs.AutoSize = true;
-            this.chkDupSubdirs.Checked = true;
-            this.chkDupSubdirs.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkDupSubdirs.Location = new System.Drawing.Point(385, 12);
-            this.chkDupSubdirs.Name = "chkDupSubdirs";
-            this.chkDupSubdirs.Size = new System.Drawing.Size(135, 17);
-            this.chkDupSubdirs.TabIndex = 3;
-            this.chkDupSubdirs.Text = "Include Subdirectories";
-            this.chkDupSubdirs.UseVisualStyleBackColor = true;
             //
             // lblDupKeep
             //
@@ -875,6 +845,7 @@
             // 
             this.panel1.Controls.Add(this.cmbSrcFolder);
             this.panel1.Controls.Add(this.btnSelectFolderSrc);
+            this.panel1.Controls.Add(this.chkSubdirectories);
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
             this.panel1.Location = new System.Drawing.Point(8, 24);
             this.panel1.Name = "panel1";
@@ -963,7 +934,7 @@
             // chkSeparateScreenshots
             // 
             this.chkSeparateScreenshots.AutoSize = true;
-            this.chkSeparateScreenshots.Location = new System.Drawing.Point(13, 151);
+            this.chkSeparateScreenshots.Location = new System.Drawing.Point(13, 130);
             this.chkSeparateScreenshots.Margin = new System.Windows.Forms.Padding(2);
             this.chkSeparateScreenshots.Name = "chkSeparateScreenshots";
             this.chkSeparateScreenshots.Size = new System.Drawing.Size(296, 17);
@@ -978,7 +949,6 @@
             this.tabScreenshots.Controls.Add(this.btnMoveScreenshots);
             this.tabScreenshots.Controls.Add(this.splitScreenshots);
             this.tabScreenshots.Controls.Add(this.btnFindScreenshots);
-            this.tabScreenshots.Controls.Add(this.chkScreenshotsSubdirs);
             this.tabScreenshots.Controls.Add(this.btnSelectScreenshotsFolder);
             this.tabScreenshots.Controls.Add(this.txtScreenshotsFolder);
             this.tabScreenshots.Controls.Add(this.lblScreenshotsFolder);
@@ -1022,22 +992,9 @@
             this.btnSelectScreenshotsFolder.UseVisualStyleBackColor = true;
             this.btnSelectScreenshotsFolder.Click += new System.EventHandler(this.btnSelectScreenshotsFolder_Click);
             // 
-            // chkScreenshotsSubdirs
-            // 
-            this.chkScreenshotsSubdirs.AutoSize = true;
-            this.chkScreenshotsSubdirs.Checked = true;
-            this.chkScreenshotsSubdirs.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkScreenshotsSubdirs.Location = new System.Drawing.Point(13, 56);
-            this.chkScreenshotsSubdirs.Margin = new System.Windows.Forms.Padding(2);
-            this.chkScreenshotsSubdirs.Name = "chkScreenshotsSubdirs";
-            this.chkScreenshotsSubdirs.Size = new System.Drawing.Size(302, 17);
-            this.chkScreenshotsSubdirs.TabIndex = 3;
-            this.chkScreenshotsSubdirs.Text = "Include Subdirectories when searching in the source folder";
-            this.chkScreenshotsSubdirs.UseVisualStyleBackColor = true;
-            // 
             // btnFindScreenshots
             // 
-            this.btnFindScreenshots.Location = new System.Drawing.Point(13, 80);
+            this.btnFindScreenshots.Location = new System.Drawing.Point(13, 56);
             this.btnFindScreenshots.Margin = new System.Windows.Forms.Padding(2);
             this.btnFindScreenshots.Name = "btnFindScreenshots";
             this.btnFindScreenshots.Size = new System.Drawing.Size(162, 25);
@@ -1051,7 +1008,7 @@
             this.splitScreenshots.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitScreenshots.Location = new System.Drawing.Point(13, 110);
+            this.splitScreenshots.Location = new System.Drawing.Point(13, 86);
             this.splitScreenshots.Name = "splitScreenshots";
             //
             // splitScreenshots.Panel1
@@ -1063,7 +1020,7 @@
             //
             this.splitScreenshots.Panel2.Controls.Add(this.previewScreenshot);
             this.splitScreenshots.Panel2MinSize = 100;
-            this.splitScreenshots.Size = new System.Drawing.Size(600, 260);
+            this.splitScreenshots.Size = new System.Drawing.Size(600, 284);
             this.splitScreenshots.SplitterDistance = 370;
             this.splitScreenshots.TabIndex = 5;
             //
@@ -1228,6 +1185,7 @@
 
         private System.Windows.Forms.Button btnSelectFolderSrc;
         private System.Windows.Forms.ComboBox cmbSrcFolder;
+        private System.Windows.Forms.CheckBox chkSubdirectories;
         private System.Windows.Forms.Button btnStart;
         private System.Windows.Forms.ComboBox cmbDestFolder;
         private System.Windows.Forms.Button btnSelectFolderDest;
@@ -1238,7 +1196,6 @@
         private System.Windows.Forms.TabPage tabSortRenaming;
         private System.Windows.Forms.TabPage tabExifDateChange;
         private System.Windows.Forms.Button btnLoadExif;
-        private System.Windows.Forms.CheckBox chkExifSubdirs;
         private System.Windows.Forms.ListView lvExif;
         private System.Windows.Forms.SplitContainer splitExif;
         private PhotoJanitor.PreviewPanel previewExif;
@@ -1267,7 +1224,6 @@
         private System.Windows.Forms.Button btnExifDeleteFavorite;
         private System.ComponentModel.BackgroundWorker backGroundWExifLoad;
         private System.ComponentModel.BackgroundWorker backGroundWExifApply;
-        private System.Windows.Forms.CheckBox chkIncludeSubdirectories;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.CheckBox chkFoldersYearMonth;
         private System.Windows.Forms.RadioButton rdbVideos;
@@ -1289,7 +1245,6 @@
         private System.Windows.Forms.Label lblDupFileType;
         private System.Windows.Forms.ComboBox cmbDupFileType;
         private System.Windows.Forms.Button btnSelectAll;
-        private System.Windows.Forms.CheckBox chkDupSubdirs;
         private System.Windows.Forms.Label lblDupKeep;
         private System.Windows.Forms.ComboBox cmbDupKeep;
         private System.Windows.Forms.TextBox txtDupKeepFolder;
@@ -1303,7 +1258,6 @@
         private System.Windows.Forms.Label lblScreenshotsFolder;
         private System.Windows.Forms.TextBox txtScreenshotsFolder;
         private System.Windows.Forms.Button btnSelectScreenshotsFolder;
-        private System.Windows.Forms.CheckBox chkScreenshotsSubdirs;
         private System.Windows.Forms.Button btnFindScreenshots;
         private System.Windows.Forms.ListView lvScreenshots;
         private System.Windows.Forms.SplitContainer splitScreenshots;

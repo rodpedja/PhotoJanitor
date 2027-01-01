@@ -69,6 +69,14 @@ namespace PhotoJanitor
             lvScreenshots.SelectedIndexChanged += (s, e) => UpdateScreenshotPreview();
             lvExif.Resize += (s, e) => FillFirstColumn(lvExif);
             AddListSortingAndCounters();
+            // The pictures that cannot be modified cannot be checked
+            lvExif.ItemCheck += (s, e) =>
+            {
+                if ((lvExif.Items[e.Index].Tag as ExifPhoto)?.IsReadOnly == true)
+                {
+                    e.NewValue = CheckState.Unchecked;
+                }
+            };
             AddFolderDragAndDrop();
             _frmProgBar.CancelRequested += (s, e) =>
             {
@@ -94,17 +102,6 @@ namespace PhotoJanitor
                 .Select(ext => ext.Trim().TrimStart('.'))
                 .Where(ext => ext.Length > 0)
                 .ToArray();
-        }
-
-        private static List<FileInfo> GetFiles(string folder, IEnumerable<string> extensions, bool includeSubdirectories)
-        {
-            var d = new DirectoryInfo(folder);
-            var searchOption = includeSubdirectories ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly;
-            // "*.jpg" also matches ".jpeg" files on Windows, so the extension is checked again
-            return extensions
-                .SelectMany(ext => d.GetFiles($"*.{ext}", searchOption)
-                    .Where(f => f.Extension.Equals("." + ext, StringComparison.OrdinalIgnoreCase)))
-                .ToList();
         }
 
         /// <summary>
@@ -194,7 +191,7 @@ namespace PhotoJanitor
                 DestFolder = cmbDestFolder.Text,
                 IsPictures = rdbPictures.Checked,
                 Extensions = GetConfiguredExtensions(rdbPictures.Checked ? "ImageExtensions" : "VideoExtensions"),
-                IncludeSubdirectories = chkIncludeSubdirectories.Checked,
+                IncludeSubdirectories = chkSubdirectories.Checked,
                 Rename = chkRename.Checked,
                 Copy = chkCopyFiles.Checked,
                 FoldersYearMonth = chkFoldersYearMonth.Checked,
@@ -283,7 +280,8 @@ namespace PhotoJanitor
         private void ProcessFiles(SortOptions options, SortResult result)
         {
             ReportSearchingFiles(backGroundWorkerFileProcessing, options.SourceFolder);
-            var files = GetFiles(options.SourceFolder, options.Extensions, options.IncludeSubdirectories);
+            var files = DuplicateFinder.GetFiles(options.SourceFolder, options.Extensions, options.IncludeSubdirectories,
+                () => backGroundWorkerFileProcessing.CancellationPending);
 
             for (var i = 0; i < files.Count && !backGroundWorkerFileProcessing.CancellationPending; i++)
             {
@@ -415,7 +413,7 @@ namespace PhotoJanitor
             RememberFolder(cmbSrcFolder);
             _exifItems.Clear();
             ShowExifItems();
-            backGroundWExifLoad.RunWorkerAsync(Tuple.Create(cmbSrcFolder.Text, chkExifSubdirs.Checked));
+            backGroundWExifLoad.RunWorkerAsync(Tuple.Create(cmbSrcFolder.Text, chkSubdirectories.Checked));
             ShowProgressDialog();
         }
 
@@ -423,8 +421,9 @@ namespace PhotoJanitor
         {
             var args = (Tuple<string, bool>) e.Argument;
             ReportSearchingFiles(backGroundWExifLoad, args.Item1);
-            // Only JPG and PNG pictures can be modified without recompressing them
-            var files = GetFiles(args.Item1, new[] { "jpg", "jpeg", "png" }, args.Item2);
+            // Only JPG and PNG pictures can be modified without recompressing them; HEIC ones are only shown
+            var files = DuplicateFinder.GetFiles(args.Item1, new[] { "jpg", "jpeg", "png", "heic", "heif" }, args.Item2,
+                () => backGroundWExifLoad.CancellationPending);
 
             var result = new ExifLoadResult();
             for (var i = 0; i < files.Count && !backGroundWExifLoad.CancellationPending; i++)
@@ -478,7 +477,11 @@ namespace PhotoJanitor
                 item.SubItems.Add(string.Empty);
                 item.SubItems.Add(string.Empty);
                 SetExifItem(item, photo);
-                item.Checked = true;
+                item.Checked = !photo.IsReadOnly;
+                if (photo.IsReadOnly)
+                {
+                    item.ForeColor = SystemColors.GrayText;
+                }
                 _exifItems.Add(item);
             }
             ShowExifItems();
@@ -523,6 +526,11 @@ namespace PhotoJanitor
         private void UpdateExifNewDate(ListViewItem item)
         {
             var photo = (ExifPhoto) item.Tag;
+            if (photo?.IsReadOnly == true)
+            {
+                item.SubItems[2].Text = GetString("ExifReadOnly");
+                return;
+            }
             var offset = GetExifOffset();
             item.SubItems[2].Text = item.Checked && photo?.DateTaken != null && offset != TimeSpan.Zero
                 ? (photo.DateTaken.Value + offset).ToString(ExifDateFormat)
@@ -1268,7 +1276,7 @@ namespace PhotoJanitor
             {
                 Folder = cmbSrcFolder.Text,
                 Extensions = GetDupExtensions((DuplicateFileType) Math.Max(cmbDupFileType.SelectedIndex, 0)),
-                IncludeSubdirectories = chkDupSubdirs.Checked
+                IncludeSubdirectories = chkSubdirectories.Checked
             });
             ShowProgressDialog();
         }
@@ -1642,7 +1650,7 @@ namespace PhotoJanitor
                 SourceFolder = _screenshotsSource,
                 ScreenshotsFolder = GetScreenshotsFolder(),
                 Extensions = GetConfiguredExtensions("ImageExtensions"),
-                IncludeSubdirectories = chkScreenshotsSubdirs.Checked
+                IncludeSubdirectories = chkSubdirectories.Checked
             });
             ShowProgressDialog();
         }
@@ -1653,7 +1661,8 @@ namespace PhotoJanitor
             // Files already moved to the screenshots folder are skipped
             var screenshotsFolder = Path.GetFullPath(search.ScreenshotsFolder).TrimEnd('\\') + "\\";
             ReportSearchingFiles(backGroundWScreenshots, search.SourceFolder);
-            var files = GetFiles(search.SourceFolder, search.Extensions, search.IncludeSubdirectories)
+            var files = DuplicateFinder.GetFiles(search.SourceFolder, search.Extensions, search.IncludeSubdirectories,
+                    () => backGroundWScreenshots.CancellationPending)
                 .Where(f => !f.FullName.StartsWith(screenshotsFolder, StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
