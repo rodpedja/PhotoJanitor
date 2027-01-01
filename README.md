@@ -17,7 +17,7 @@ Download the zip of the latest version from [Releases](https://github.com/rodped
 
 ### Sort and Renaming
 Moves or copies pictures and videos from a source folder to a destination folder:
-- Renames each file with the date it was taken (`yyyyMMdd_HHmmss.ext`), read from the EXIF metadata or, if missing, from the file name (`IMG-20190714-WA0001.jpg`, `IMG_20190714_123456.jpg`...) or the file's last write time.
+- Renames each file with the date it was taken (`yyyyMMdd_HHmmss.ext`). Pictures: read from the EXIF metadata. Videos: the recording date stored inside them (MOV, MP4, AVI). If it is missing, the date is taken from the file name (`IMG-20190714-WA0001.jpg`, `IMG_20190714_123456.jpg`...) or, as a last resort, from the file's last write time.
 - Optionally puts the files in `Year\Month` folders.
 - Optionally searches the subfolders of the source folder (*Include subfolders*, next to the folder, applies to all the tabs).
 - Optionally puts the screenshots in a separate `Screenshots` folder, so they do not get mixed with the photos.

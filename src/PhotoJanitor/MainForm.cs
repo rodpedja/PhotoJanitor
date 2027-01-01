@@ -249,6 +249,23 @@ namespace PhotoJanitor
             return FileNameDate.TryGetDate(file, out var nameDate) ? nameDate : file.LastWriteTime;
         }
 
+        internal static DateTime GetDateTimeFromVideo(FileInfo file)
+        {
+            try
+            {
+                var date = VideoDate.Read(file.FullName);
+                if (date.HasValue)
+                {
+                    return date.Value;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"Could not read the recording date of {file.FullName}: {ex.Message}");
+            }
+            return FileNameDate.TryGetDate(file, out var nameDate) ? nameDate : file.LastWriteTime;
+        }
+
         private static string GetNameBasedOnDate(DateTime dt, string extension)
         {
             return string.Format(FilenameFormat, dt.Year.ToString("D4"), dt.Month.ToString("D2"),
@@ -291,7 +308,7 @@ namespace PhotoJanitor
                     GetRelativePath(options.SourceFolder, file.FullName)));
                 try
                 {
-                    var dt = options.IsPictures ? GetDateTimeFromFile(file) : file.LastWriteTime;
+                    var dt = options.IsPictures ? GetDateTimeFromFile(file) : GetDateTimeFromVideo(file);
 
                     var isScreenshot = options.SeparateScreenshots &&
                                        ScreenshotDetector.Detect(file, false) != ScreenshotReason.None;
